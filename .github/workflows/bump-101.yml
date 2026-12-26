@@ -1,0 +1,43 @@
+name: site-1.0.1
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/bump-101.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Insert 1.0.1 changelog entry
+        run: |
+          python3 - <<'PY'
+          p = 'index.html'
+          s = open(p, encoding='utf-8').read()
+          old = "<div class='lg'><div><b>1.0.0</b>"
+          new = ("<div class='lg'><div><b>1.0.1</b><time>2026-12-26</time></div><div><ul>"
+                 "<li>新增「默认播放器」：本应用会出现在系统默认应用列表里</li>"
+                 "<li>启动时若不是默认播放器会提醒一次，可选设为默认 / 稍后提醒 / 不再提醒</li>"
+                 "<li>双击音频、视频、图片文件可直接用本应用打开并开始播放</li>"
+                 "<li>设置 · 通用 新增「默认播放器」入口</li></ul></div></div>\n"
+                 "<div class='lg'><div><b>1.0.0</b>")
+          if "<b>1.0.1</b>" not in s:
+              s = s.replace(old, new, 1)
+          s = s.replace("<span id='ver'>1.0.0</span>", "<span id='ver'>1.0.1</span>", 1)
+          open(p, 'w', encoding='utf-8').write(s)
+          print('ok')
+          PY
+      - name: Commit
+        run: |
+          git config user.name "GWQdm"
+          git config user.email "GWQdm@users.noreply.github.com"
+          if git diff --quiet; then
+            echo "no change"
+          else
+            git commit -am "site: add 1.0.1 changelog" && git push
+          fi
