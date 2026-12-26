@@ -1,0 +1,48 @@
+name: gwq-browser-site
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/gwq-browser-site.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gwq-browser-site
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 生成 gwq-browser 页面
+        run: |
+          set -euo pipefail
+          mkdir -p gwq-browser/assets
+          curl -fsSL --retry 5 --retry-all-errors -o gwq-browser/index.html "https://aka.doubaocdn.com/s/9nvcNd8B5v"
+          curl -fsSL --retry 5 --retry-all-errors -o gwq-browser/version.json "https://raw.githubusercontent.com/GWQdm/gwq-browser/main/version.json"
+          curl -fsSL --retry 5 --retry-all-errors -o gwq-browser/assets/shot-newtab.png "https://aka.doubaocdn.com/s/PE8HaLalVE"
+          curl -fsSL --retry 5 --retry-all-errors -o gwq-browser/assets/shot-menu.png "https://aka.doubaocdn.com/s/s9abcD2yDu"
+          curl -fsSL --retry 5 --retry-all-errors -o gwq-browser/assets/shot-settings.png "https://aka.doubaocdn.com/s/aPCXUbyQA4"
+          curl -fsSL --retry 5 --retry-all-errors -o gwq-browser/assets/shot-dark.png "https://aka.doubaocdn.com/s/etyJrgGu4H"
+          curl -fsSL --retry 5 --retry-all-errors -o gwq-browser/assets/shot-split.png "https://aka.doubaocdn.com/s/5XV7nuTdQ3"
+          curl -fsSL --retry 5 --retry-all-errors -o gwq-browser/assets/shot-web.png "https://aka.doubaocdn.com/s/c3TRgYRtrH"
+          curl -fsSL --retry 5 --retry-all-errors -o gwq-browser/assets/icon.png "https://aka.doubaocdn.com/s/XU6VsF4rVW"
+          ls -l gwq-browser gwq-browser/assets
+
+      - name: 提交
+        run: |
+          git config user.name "GWQ"
+          git config user.email "gwq@users.noreply.github.com"
+          git add -A gwq-browser
+          if git diff --cached --quiet; then
+            echo "没有变化"
+          else
+            git commit -m "site: 更新 GWQ 浏览器页面与截图"
+            git push
+          fi
