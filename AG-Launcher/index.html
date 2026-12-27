@@ -1053,7 +1053,7 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
     if (!j || !j.version) return;
     var v = String(j.version);
     /* 静态页面已经写好当前版本，旧清单不能把它盖回去 */
-    if (BASE_VERSION && cmpVersion(v, BASE_VERSION) < 0) return;
+    if (BASE_VERSION && cmpVersion(v, BASE_VERSION) <= 0) return;
     ["navVer","dlVer","dlVerText"].forEach(function(id){ var e = document.getElementById(id); if (e) e.textContent = v; });
     var d = String(j.pubDate || j.published || "");
     if (d) {
