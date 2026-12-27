@@ -15,16 +15,18 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Fetch 3.0.2 Beta page
+      - name: Fetch 3.0.3 Beta page
         run: |
-          curl -fsSL 'https://aka.doubaocdn.com/s/H2PKEUILYM?v=5' -o AG-Launcher/index.html
+          curl -fsSL 'https://aka.doubaocdn.com/s/TBkbpTwXSg?v=303' -o AG-Launcher/index.html
           test "$(wc -c < AG-Launcher/index.html)" -gt 50000
-          grep -q '3.0.2 Beta' AG-Launcher/index.html
-          grep -q 'ikYVusIHgF' AG-Launcher/index.html
-          grep -q 'LvUEaIXoP5' AG-Launcher/index.html
-          grep -q 'N0VFjSKX7K' AG-Launcher/index.html
-          grep -q '一键部署 139 个本地模型' AG-Launcher/index.html
-          grep -q '87.7 MB' AG-Launcher/index.html
+          grep -q '3.0.3 Beta' AG-Launcher/index.html
+          grep -q '7UBjvBG9sW' AG-Launcher/index.html
+          grep -q 'cKmlpCz2oy' AG-Launcher/index.html
+          grep -q 'xXLhJOmVZG' AG-Launcher/index.html
+          grep -q 'lndyQ17YPI' AG-Launcher/index.html
+          grep -q '三端设备控制' AG-Launcher/index.html
+          grep -q 'versionCode 3003' AG-Launcher/index.html
+          grep -q '87.0 MB' AG-Launcher/index.html
           grep -q '深海蓝' AG-Launcher/index.html
           ! grep -q '给自己添一条大肥鱼' AG-Launcher/index.html
       - name: Commit page
@@ -33,5 +35,5 @@ jobs:
           git config user.email 'GWQdm@users.noreply.github.com'
           git add AG-Launcher/index.html
           if git diff --cached --quiet; then echo 'no change'; exit 0; fi
-          git commit -m 'Publish AG Launcher 3.0.2 Beta page'
+          git commit -m 'Publish AG Launcher 3.0.3 Beta page'
           git push
