@@ -24,7 +24,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p gwq-browser/assets
-          curl -fsSL --retry 5 --retry-all-errors -o gwq-browser/index.html "https://aka.doubaocdn.com/s/9nvcNd8B5v"
+          curl -fsSL --retry 5 --retry-all-errors -o gwq-browser/index.html "https://aka.doubaocdn.com/s/d9TR7NaLDU"
           curl -fsSL --retry 5 --retry-all-errors -o gwq-browser/version.json "https://raw.githubusercontent.com/GWQdm/gwq-browser/main/version.json"
           curl -fsSL --retry 5 --retry-all-errors -o gwq-browser/assets/shot-newtab.png "https://aka.doubaocdn.com/s/PE8HaLalVE"
           curl -fsSL --retry 5 --retry-all-errors -o gwq-browser/assets/shot-menu.png "https://aka.doubaocdn.com/s/s9abcD2yDu"
