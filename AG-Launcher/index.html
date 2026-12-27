@@ -329,7 +329,9 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
   .dl-head{padding:18px}
   .dl-head .date{margin-left:0;width:100%}
   footer{margin-top:80px}
-  .ver-chip{display:none}
+  .ver-chip{display:inline-flex;font-size:10px;padding:4px 8px}
+  .ver-text{display:none}
+  .ver-chip .state-chip{font-size:9.5px;padding:3px 6px}
 }
 </style>
 </head>
@@ -349,7 +351,7 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
       <a href="#download">下载</a>
     </nav>
     <div class="nav-cta">
-      <span class="ver-chip">最新 <b id="navVer">2.9.8</b><em class="state-chip ok">已更新</em></span>
+      <span class="ver-chip"><span class="ver-text">最新 <b id="navVer">2.9.8</b></span><em class="state-chip ok">已更新</em></span>
       <a class="btn blue" href="#download">下载
         <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v8m0 0l3.2-3.2M8 10L4.8 6.8M3 13h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
       </a>
