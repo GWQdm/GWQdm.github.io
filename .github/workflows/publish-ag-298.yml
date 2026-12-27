@@ -1,0 +1,24 @@
+name: publish-ag-298
+on:
+  push:
+    paths:
+      - '.github/workflows/publish-ag-298.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch page
+        run: |
+          mkdir -p AG-Launcher
+          curl -L --fail --retry 3 -o AG-Launcher/index.html "https://aka.doubaocdn.com/s/fsxFUvCOAP"
+          wc -c AG-Launcher/index.html
+      - name: Commit page
+        run: |
+          git config user.name "GWQ Studio"
+          git config user.email "gwq@example.com"
+          git add AG-Launcher/index.html
+          git diff --cached --quiet || git commit -m "Publish AG Launcher 2.9.8 long page"
+          git push
