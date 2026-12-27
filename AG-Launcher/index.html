@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AG 启动台 2.9.9 · 把电脑交给 AG</title>
+<title>AG 启动台 3.0.0 · 把电脑交给 AG</title>
 <meta name="description" content="AG 启动台是跑在本机的桌面智能体：171 个本地模型一键部署、PC 桌面宠物、本地模型 API、虚拟桌面与键鼠接管、Windows / Android / Linux 三端同步。">
 <meta name="theme-color" content="#f2f2ee">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY4Y2ZmIi8+PHN0b3Agb2Zmc2V0PSIuNTUiIHN0b3AtY29sb3I9IiM4YjVjZjYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmNDcyYjYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExOCIgZmlsbD0idXJsKCNnKSIvPjxwYXRoIGQ9Ik0yNTYgNzhjMTIgMTEwIDY2IDE2NCAxNzYgMTc4LTExMCAxNC0xNjQgNjgtMTc2IDE3OC0xMi0xMTAtNjYtMTY0LTE3Ni0xNzggMTEwLTE0IDE2NC02OCAxNzYtMTc4eiIgZmlsbD0iI2ZmZiIvPjwvc3ZnPg==">
@@ -333,6 +333,15 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
   .ver-text{display:none}
   .ver-chip .state-chip{font-size:9.5px;padding:3px 6px}
 }
+
+/* 3.0 大肥鱼 */
+.pet-kicker{display:inline-flex;align-items:center;gap:7px;margin:0 0 12px;padding:6px 11px;border-radius:999px;background:#122B57;color:#F7F9FC;font-size:11.5px;font-weight:650;letter-spacing:.04em}
+.pet-kicker::before{content:"";width:6px;height:6px;border-radius:50%;background:#54C8FF;box-shadow:0 0 0 4px rgba(84,200,255,.18)}
+.pet-live .shot img{max-height:620px;width:auto;max-width:100%;margin:0 auto;display:block}
+.pet-window-shot{background:linear-gradient(180deg,#eef4ff,#f8fbff);border-radius:12px}
+.pet-window-shot img{max-height:520px;width:auto;max-width:100%;margin:24px auto 8px;display:block;filter:drop-shadow(0 18px 26px rgba(14,30,58,.16))}
+.pet-window-shot figcaption{text-align:center}
+@media (max-width:760px){.pet-kicker{font-size:10.5px}.pet-window-shot img{max-height:380px}}
 </style>
 </head>
 <body>
@@ -346,13 +355,14 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
     </a>
     <nav>
       <a href="#ability">能做什么</a>
+      <a href="#pet">大肥鱼</a>
       <a href="#migrate">对话迁移</a>
       <a href="#models">模型与 API</a>
       <a href="#platforms">三端说明</a>
       <a href="#download">下载</a>
     </nav>
     <div class="nav-cta">
-      <span class="ver-chip"><span class="ver-text">最新 <b id="navVer">2.9.9</b></span><em class="state-chip ok">已更新</em></span>
+      <span class="ver-chip"><span class="ver-text">最新 <b id="navVer">3.0.0</b></span><em class="state-chip ok">已更新</em></span>
       <a class="btn blue" href="#download">下载
         <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v8m0 0l3.2-3.2M8 10L4.8 6.8M3 13h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
       </a>
@@ -366,11 +376,11 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
     <div class="wrap">
       <div class="hero-grid">
         <div>
-          <p class="kicker"><i></i>本地优先的桌面智能体 · 2.9.9</p>
+          <p class="kicker"><i></i>本地优先的桌面智能体 · 3.0.0</p>
           <h1>把电脑<br>交给 <em>AG</em>。</h1>
-          <p class="lead">它跑在你自己的机器上。能读文件、看图片和视频、开一个虚拟桌面、接管鼠标键盘，也能把 <b>171 个本地模型</b>装好，让这台电脑随时当 API 服务器用。2.9.9 把工作模式接到统一的 <b>Computer Use</b>：AI 先截屏看屏幕，再移动、点击、输入、按键、滚动，一次只做一个动作；同时新增<b>对话迁移</b>，可以在同一 Wi-Fi 下自动发现另一台电脑直接传，也可以导出 ZIP 拷过去导入。</p>
+          <p class="lead">它跑在你自己的机器上。能读文件、看图片和视频、开一个虚拟桌面、接管鼠标键盘，也能把 <b>171 个本地模型</b>装好，让这台电脑随时当 API 服务器用。3.0.0 把工作模式接到统一的 <b>Computer Use</b>，并新增内置桌宠<b>大肥鱼</b>：电脑桌面、手机聊天页和 Android 悬浮窗共用同一个形象，任务状态跟着 Agent 的真实事件走。</p>
           <div class="hero-actions">
-            <a class="btn blue" href="#download">下载最新版 2.9.9</a>
+            <a class="btn blue" href="#download">下载最新版 3.0.0</a>
             <a class="btn ghost" href="#ability">先看看它能做什么</a>
           </div>
           <p class="hero-meta">
@@ -522,11 +532,69 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
     </div>
   </section>
 
-  <!-- ===== 03 模型 ===== -->
+
+  <!-- ===== 03 大肥鱼 ===== -->
+  <section class="sec" id="pet">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="sec-no">桌宠<b>03</b></div>
+        <div>
+          <p class="pet-kicker">AG 启动台 3.0.0 · 内置桌宠</p>
+          <h2>她不是一张贴纸。<br>任务到哪，她就到哪。</h2>
+          <p class="sec-sub">大肥鱼是 AG 启动台 3.0.0 的内置桌宠：深海蓝鲸鱼女仆，电脑端有独立悬浮窗，手机端默认待在聊天页右下角，也可以申请「显示在其他应用上层」后常驻桌面。她跟着 Agent 的真实事件切换<b>思考、执行、等待授权、完成、出错</b>，不读取屏幕，也不替你点「允许」。</p>
+        </div>
+      </div>
+
+      <div class="cap-list">
+        <div class="cap-item rv">
+          <em>电脑端</em>
+          <h3>喊一声名字，她就从桌角出来</h3>
+          <p>待机时安静站在桌面角落；喊「大肥鱼」出现彩色跑马灯和语音输入框，说完自动展开小对话。形象大小 0.6×–1.4× 可调，气泡也能单独缩放。</p>
+          <span>Windows / Linux · 独立桌宠窗口</span>
+        </div>
+        <div class="cap-item rv">
+          <em>手机端</em>
+          <h3>页面内先陪着，想要常驻再授权</h3>
+          <p>默认显示在聊天页右下角，不挡输入框；设置 → 大肥鱼桌宠里可以把角色调到 60%–140%、气泡单独调大小。想要她留在其他应用上面，再打开「桌面悬浮窗」。</p>
+          <span>Android · 页面内角色 + 可选悬浮窗</span>
+        </div>
+        <div class="cap-item rv">
+          <em>授权与常驻</em>
+          <h3>先申请「显示在其他应用上层」，再常驻</h3>
+          <p>开启悬浮窗时跳到系统授权页，授权后由前台服务常驻，可拖动位置、暂停状态气泡、点 × 关闭。没有授权就只保留页面内角色，不会偷偷弹窗。</p>
+          <span>危险操作仍走原有授权面板</span>
+        </div>
+      </div>
+
+      <div class="cap-grid">
+        <figure class="shot rv">
+          <img src="https://aka.doubaocdn.com/s/egUscRgFYw" alt="AG 启动台电脑端形象管理：大肥鱼、运行设置与形象大小滑杆" width="1280" height="900" loading="lazy">
+          <figcaption><b>电脑端</b>设置 → 大肥鱼桌宠 → 管理形象；形象大小 0.6×–1.4×、唤醒方式和回答模式都在这里。</figcaption>
+        </figure>
+        <figure class="shot rv d1">
+          <img src="https://aka.doubaocdn.com/s/PVpMIUzdnm" alt="AG 启动台手机端设置 → 大肥鱼桌宠：角色大小、气泡大小、页面内角色与桌面悬浮窗开关" width="780" height="1688" loading="lazy">
+          <figcaption><b>手机端</b>角色大小、气泡大小、页面内角色和悬浮窗开关，都在同一个设置页。</figcaption>
+        </figure>
+      </div>
+
+      <div class="cap-grid pet-live">
+        <figure class="shot rv">
+          <img src="https://aka.doubaocdn.com/s/RfH98ptOs7" alt="AG 启动台手机聊天页右下角的大肥鱼与「忙完了？我一直在这儿。」气泡" width="780" height="1688" loading="lazy">
+          <figcaption><b>页面内角色</b>不挡输入框，先陪在聊天页右下角；点「试一下」可以看她切换五种任务状态。</figcaption>
+        </figure>
+        <figure class="shot rv d1 pet-window-shot">
+          <img src="https://aka.doubaocdn.com/s/D2xiwUtVZ8" alt="AG 启动台电脑桌面上的大肥鱼桌宠窗口：深海蓝鲸鱼女仆与「叫我大肥鱼」气泡" width="250" height="344" loading="lazy">
+          <figcaption><b>电脑桌宠</b>独立透明窗口，始终置顶但不抢任务栏；喊名字才会展开输入框。</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 04 模型 ===== -->
   <section class="sec" id="models">
     <div class="wrap">
       <div class="sec-head rv">
-        <div class="sec-no">模型<b>03</b></div>
+        <div class="sec-no">模型<b>04</b></div>
         <div>
           <h2>模型不藏在<br>菜单深处。</h2>
           <p class="sec-sub">模型选择器里只放<b>真正能用的</b>：内置的 AG 智能体、你配好 Key 的云端模型、本机扫到的 Ollama 模型。没配置的不会假装可用，列表里也不放「推荐」「热门」这类占位的分组。</p>
@@ -562,7 +630,7 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
   <section class="dark" id="api">
     <div class="wrap">
       <div class="sec-head rv">
-        <div class="sec-no">本地 API<b>04</b></div>
+        <div class="sec-no">本地 API<b>05</b></div>
         <div>
           <h2>把自己的电脑，<br>变成 API 服务器。</h2>
           <p class="sec-sub">PC 端专属的独立窗口。选一个本地模型，创建 API，拿到地址、模型名和密钥，同一局域网里的其他设备填上就能调用。密钥<b>只在创建时出现一次</b>，确认后加密保存，再想看要输入 API 密码。</p>
@@ -616,7 +684,7 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
   <section class="sec" id="safe">
     <div class="wrap">
       <div class="sec-head rv">
-        <div class="sec-no">动手<b>05</b></div>
+        <div class="sec-no">动手<b>06</b></div>
         <div>
           <h2>它会动手。<br>钥匙在你手里。</h2>
           <p class="sec-sub">虚拟桌面、实体键鼠、摄像头、麦克风、屏幕读取，全部要你点头。默认状态下<b>一个都没开</b>，在设置里逐项打开；关掉之后，应用这层直接拒绝，不是靠提示。</p>
@@ -642,7 +710,7 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
   <section class="sec" id="platforms">
     <div class="wrap">
       <div class="sec-head rv">
-        <div class="sec-no">三端<b>06</b></div>
+        <div class="sec-no">三端<b>07</b></div>
         <div>
           <h2>同一套东西，<br>装到三种机器上。</h2>
           <p class="sec-sub">Windows 是完整形态：虚拟桌面、键鼠接管、系统权限、就地更新。Android 把同一套对话揣进兜里，随时看进度、发一句、点一下打断。Linux 与桌面端同源，AppImage、deb、tar.gz 三种包。</p>
@@ -655,7 +723,7 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
             <div class="plat-name"><small>WINDOWS · X64</small>Windows</div>
             <p class="plat-desc">完整能力都在这里：<b>虚拟桌面</b>、<b>实体键鼠接管</b>、<b>Computer Use 工作模式</b>、系统权限开关、软件内更新。设置里还能做<b>对话迁移</b>：同网段自动发现，或导出 ZIP 拷到另一台电脑。只提供安装版 Setup，不做免安装压缩包；装完在开始菜单就能找到。</p>
             <div class="plat-actions">
-              <a class="btn blue" href="https://aka.doubaocdn.com/s/2N7Pe1byi9" data-dl="setup">下载 Setup · 80.3 MB</a>
+              <a class="btn blue" href="https://aka.doubaocdn.com/s/IZT82bwbQO" data-dl="setup">下载 Setup · 80.8 MB</a>
             </div>
             <p class="plat-meta">Windows 10 / 11 · x64 · 安装版</p>
           </div>
@@ -672,9 +740,9 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
             <div class="plat-name"><small>ANDROID · APK</small>Android</div>
             <p class="plat-desc">把进度揣在兜里：任务跑到哪、卡在哪一步，手机上直接看；发一句话就能接着干，点一下就能<b>打断</b>。和桌面端是同一套对话，不用重新讲一遍背景；手机端也能通过 ZIP 导入/导出对话，换机不丢上下文。</p>
             <div class="plat-actions">
-              <a class="btn blue" href="https://aka.doubaocdn.com/s/3wjHAM7kLM" data-dl="apk">下载 APK · 6.0 MB</a>
+              <a class="btn blue" href="https://aka.doubaocdn.com/s/LrhCCdYInd" data-dl="apk">下载 APK · 6.5 MB</a>
             </div>
-            <p class="plat-meta">Android 8.0 及以上 · versionCode 2973</p>
+            <p class="plat-meta">Android 8.0 及以上 · versionCode 3000</p>
           </div>
           <div class="plat-shots phone-pair">
             <figure class="shot plain">
@@ -693,9 +761,9 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
             <div class="plat-name"><small>LINUX · X64</small>Linux</div>
             <p class="plat-desc">与桌面端同源：模型、API、对话、权限、Computer Use 与对话迁移都一样。AppImage <b>免安装</b>，deb 给 Debian / Ubuntu，tar.gz 给其他发行版。历史版本按平台单独标注，Linux 只显示 Linux 的记录。</p>
             <div class="plat-actions">
-              <a class="btn blue" href="https://aka.doubaocdn.com/s/QnKEAUEr1A" data-dl="appimage">AppImage · 108.4 MB</a>
-              <a class="btn ghost" href="https://aka.doubaocdn.com/s/Z4XlU8BFO7" data-dl="deb">deb · 75.0 MB</a>
-              <a class="btn ghost" href="https://aka.doubaocdn.com/s/hGXCwjkcNv" data-dl="tar">tar.gz · 84.5 MB</a>
+              <a class="btn blue" href="https://aka.doubaocdn.com/s/u1UpaamEEy" data-dl="appimage">AppImage · 108.9 MB</a>
+              <a class="btn ghost" href="https://aka.doubaocdn.com/s/CkPnQilOOx" data-dl="deb">deb · 75.6 MB</a>
+              <a class="btn ghost" href="https://aka.doubaocdn.com/s/u6sTijL4Kk" data-dl="tar">tar.gz · 85.0 MB</a>
             </div>
             <p class="plat-meta">x86_64 · AppImage / deb / tar.gz</p>
           </div>
@@ -715,7 +783,7 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
   <section class="sec" id="specs">
     <div class="wrap">
       <div class="sec-head rv">
-        <div class="sec-no">说明<b>06.5</b></div>
+        <div class="sec-no">说明<b>07.5</b></div>
         <div>
           <h2>三端界面，<br>逐项写清楚。</h2>
           <p class="sec-sub">不是一句“支持三端”就结束。下面把 Windows、Android、Linux 的界面分区、能做的事、安装步骤分别列出来；三端共用同一套版本号与更新清单，下载链接都在本页。</p>
@@ -752,21 +820,22 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
           <div><h4>界面</h4><ul>
             <li><b>侧栏</b>：主对话固定顶部；新建对话、新建工作任务、新建群聊、通知、下载、产物管理、更多、设置依次排列。</li>
             <li><b>对话</b>：消息内思考区，发送时自动展开，回复完成后自动收起，点标题可再次展开；历史消息同样可展开。</li>
-            <li><b>设置</b>：7 类纵向列表，顶部不再有横排导航；首屏是外观快捷卡，子页返回分类首页。</li>
+            <li><b>设置</b>：8 类纵向列表，顶部不再有横排导航；新增「大肥鱼桌宠」，首屏是外观快捷卡，子页返回分类首页。</li>
             <li><b>更多</b>：新建入口、通知、下载、项目管理、设置、检查更新、使用条款；弹层四角统一为 1/4 圆。</li>
           </ul></div>
           <div><h4>功能</h4><ul>
             <li>与桌面端同一套对话格式：随时看任务进度、补一句话、点一下打断。</li>
             <li>通知列表与详情、下载管理、产物查看；APK 更新在应用内下载。</li>
             <li>对话迁移：手机端可导出 / 导入 ZIP；与桌面端同一套格式，换机后对话、项目、记忆和模型配置一起带走。</li>
+            <li>大肥鱼桌宠：可调角色大小 0.6×–1.4× 与气泡大小，页面内角色随聊天状态切换；可选 Android 悬浮窗，授权「显示在其他应用上层」后常驻。</li>
             <li>内测入口：连续点 6 次「检查测试版」，输入访问码后重新检查内测包；没有内测包提示「未更新」。</li>
           </ul></div>
           <div><h4>安装</h4><ol class="spec-step">
-            <li>下载 APK（约 6 MB）。</li>
+            <li>下载 APK（约 6.5 MB）。</li>
             <li>允许本次安装未知来源应用。</li>
             <li>安装后打开，完成引导并在设置里选择模型。</li>
           </ol></div>
-          <p class="mini">Android 8.0 及以上 · versionCode 2973 · 与 Windows / Linux 同步 2.9.9。</p>
+          <p class="mini">Android 8.0 及以上 · versionCode 3000 · 与 Windows / Linux 同步 3.0.0。</p>
         </article>
 
         <article class="spec-card rv">
@@ -784,10 +853,10 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
           </ul></div>
           <div><h4>安装</h4><ol class="spec-step">
             <li>AppImage：<code>chmod +x</code> 后直接运行。</li>
-            <li>deb：<code>sudo apt install ./AG启动台-2.9.9-amd64.deb</code>。</li>
+            <li>deb：<code>sudo apt install ./AG启动台-3.0.0-amd64.deb</code>。</li>
             <li>tar.gz：解压后运行目录内 <code>ag-launcher</code>。</li>
           </ol></div>
-          <p class="mini">x86_64 · AppImage / deb / tar.gz · 三包同为 2.9.9。</p>
+          <p class="mini">x86_64 · AppImage / deb / tar.gz · 三包同为 3.0.0。</p>
         </article>
       </div>
     </div>
@@ -797,17 +866,17 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
   <section class="download" id="download">
     <div class="wrap">
       <div class="sec-head rv">
-        <div class="sec-no">下载<b>07</b></div>
+        <div class="sec-no">下载<b>08</b></div>
         <div>
           <h2>选一个版本，<br>装到你的机器上。</h2>
-          <p class="sec-sub" id="dlIntro">当前最新版 <b id="dlVerText">2.9.9</b>，发布于 <b id="dlDateText">2026-12-27</b>。Windows 只有安装版 Setup；Android 直接装 APK；Linux 按发行版挑一种。装好之后，版本更新都在软件内完成。</p>
+          <p class="sec-sub" id="dlIntro">当前最新版 <b id="dlVerText">3.0.0</b>，发布于 <b id="dlDateText">2026-12-27</b>。Windows 只有安装版 Setup；Android 直接装 APK；Linux 按发行版挑一种。装好之后，版本更新都在软件内完成。</p>
         </div>
       </div>
 
       <div class="dl-shell rv">
         <div class="dl-head">
           <b>AG 启动台</b>
-          <span class="v">v<span id="dlVer">2.9.9</span></span>
+          <span class="v">v<span id="dlVer">3.0.0</span></span>
           <em class="state-chip ok">已更新</em>
           <span class="date" id="dlDate">2026-12-27 · Windows / Android / Linux</span>
         </div>
@@ -816,44 +885,44 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
         <div class="dl-rows">
           <div class="dl-row">
             <div class="t"><b>Windows 安装版</b><span>Setup · x64 · Windows 10 / 11</span></div>
-            <div class="s"><span id="szSetup">80.3 MB</span> · <code>.exe</code> · 安装版</div>
-            <a class="btn blue sm" href="https://aka.doubaocdn.com/s/2N7Pe1byi9" data-dl="setup">下载</a>
+            <div class="s"><span id="szSetup">80.8 MB</span> · <code>.exe</code> · 安装版</div>
+            <a class="btn blue sm" href="https://aka.doubaocdn.com/s/IZT82bwbQO" data-dl="setup">下载</a>
           </div>
           <div class="dl-row">
             <div class="t"><b>Android</b><span>APK · Android 8.0 及以上</span></div>
-            <div class="s"><span id="szApk">6.0 MB</span> · <code>.apk</code> · versionCode 2973</div>
-            <a class="btn blue sm" href="https://aka.doubaocdn.com/s/3wjHAM7kLM" data-dl="apk">下载</a>
+            <div class="s"><span id="szApk">6.5 MB</span> · <code>.apk</code> · versionCode 3000</div>
+            <a class="btn blue sm" href="https://aka.doubaocdn.com/s/LrhCCdYInd" data-dl="apk">下载</a>
           </div>
           <div class="dl-row">
             <div class="t"><b>Linux AppImage</b><span>免安装 · 赋权后直接运行</span></div>
-            <div class="s"><span id="szAppImage">108.4 MB</span> · <code>.AppImage</code></div>
-            <a class="btn blue sm" href="https://aka.doubaocdn.com/s/QnKEAUEr1A" data-dl="appimage">下载</a>
+            <div class="s"><span id="szAppImage">108.9 MB</span> · <code>.AppImage</code></div>
+            <a class="btn blue sm" href="https://aka.doubaocdn.com/s/u1UpaamEEy" data-dl="appimage">下载</a>
           </div>
           <div class="dl-row">
             <div class="t"><b>Linux deb</b><span>Debian / Ubuntu</span></div>
-            <div class="s"><span id="szDeb">75.0 MB</span> · <code>.deb</code></div>
-            <a class="btn ghost sm" href="https://aka.doubaocdn.com/s/Z4XlU8BFO7" data-dl="deb">下载</a>
+            <div class="s"><span id="szDeb">75.6 MB</span> · <code>.deb</code></div>
+            <a class="btn ghost sm" href="https://aka.doubaocdn.com/s/CkPnQilOOx" data-dl="deb">下载</a>
           </div>
           <div class="dl-row">
             <div class="t"><b>Linux tar.gz</b><span>其他发行版</span></div>
-            <div class="s"><span id="szTar">84.5 MB</span> · <code>.tar.gz</code></div>
-            <a class="btn ghost sm" href="https://aka.doubaocdn.com/s/hGXCwjkcNv" data-dl="tar">下载</a>
+            <div class="s"><span id="szTar">85.0 MB</span> · <code>.tar.gz</code></div>
+            <a class="btn ghost sm" href="https://aka.doubaocdn.com/s/u6sTijL4Kk" data-dl="tar">下载</a>
           </div>
         </div>
 
         <div class="dl-sha" id="shaBox">
           <div style="margin-bottom:10px"><button class="sha-toggle" id="shaToggle" aria-expanded="false">查看 SHA-256 校验值 ↓</button></div>
-          <div>Setup：<code id="shaSetup">8658a586f28c5af851593b9f1673e1d0b1c6d5acd3737a47203322f4b85e475d</code></div>
-          <div>APK：<code id="shaApk">6f3ea8760652245e0f39d155d1de7a34a426920e8411e7911b174ae52a550942</code></div>
-          <div>AppImage：<code id="shaAppImage">2e9a9abc8d0f02108a9c8deb0be821af097e6a6be94c356d8a3851f9742ac73c</code></div>
-          <div>deb：<code id="shaDeb">804f37c4c3f3531a16fba5b36693ed75e23dae225e20ce9894ab642034e842d1</code></div>
-          <div>tar.gz：<code id="shaTar">d388b38959a6c2a017d27f26d0a521cbc62976df6efa03c61fc6ef148372a345</code></div>
+          <div>Setup：<code id="shaSetup">af795397edf8aebba75e87c0e861d3487a8fcf7c5363f36697d342b3cbd4b4bf</code></div>
+          <div>APK：<code id="shaApk">2f1f0b2de54cc98999884f8e3c9764e462a9c332bc32bb7bb74b7fa595b34871</code></div>
+          <div>AppImage：<code id="shaAppImage">6097bc4b915afd3be5dd01489bd5c49aea2290070aa7085ee4996c17f7bd6d87</code></div>
+          <div>deb：<code id="shaDeb">a02a3885c57f73f4c89d4efa5e03ff2cf7c33f3e3ec559fcbe91cd5ab58de20a</code></div>
+          <div>tar.gz：<code id="shaTar">4e85f02d0566688788f58626e6090cdc903649366d56a94883e0d7601d1cc3bf</code></div>
         </div>
       </div>
 
       <div class="hist rv">
         <b>历史版本</b>
-        <span>2.9.9</span><span>2.9.8</span><span>2.9.7</span><span>2.9.6</span><span>2.9.5</span><span>2.5.17</span><span>2.5.16</span><span>2.5.15</span><span>2.5.14</span>
+        <span>3.0.0</span><span>2.9.8</span><span>2.9.7</span><span>2.9.6</span><span>2.9.5</span><span>2.5.17</span><span>2.5.16</span><span>2.5.15</span><span>2.5.14</span>
         <span style="border:0;background:none;padding-left:0">完整记录在客户端「设置 → 更新与关于 → 历史版本」，只显示当前平台的更新。</span>
       </div>
     </div>
@@ -868,13 +937,14 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
     </div>
     <div class="foot-links">
       <a href="#ability">能做什么</a>
+      <a href="#pet">大肥鱼</a>
       <a href="#migrate">对话迁移</a>
       <a href="#models">模型与 API</a>
       <a href="#platforms">三端说明</a>
       <a href="#download">下载</a>
       <a href="https://github.com/GWQdm/AG-Launcher" target="_blank" rel="noopener">GitHub</a>
     </div>
-    <p class="foot-note">本页截图来自桌面端实机；Windows 仅提供安装版 Setup，不提供免安装版。Android 与 Linux 同步 2.9.9。更新记录按平台分开标注，客户端内只显示当前平台的历史版本。</p>
+    <p class="foot-note">本页截图来自桌面端实机；Windows 仅提供安装版 Setup，不提供免安装版。Android 与 Linux 同步 3.0.0。更新记录按平台分开标注，客户端内只显示当前平台的历史版本。</p>
   </div>
 </footer>
 
