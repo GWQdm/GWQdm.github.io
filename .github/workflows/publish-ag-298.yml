@@ -1,4 +1,5 @@
 name: publish-ag-298
+# rerun 2
 on:
   push:
     paths:
@@ -13,12 +14,13 @@ jobs:
       - name: Fetch page
         run: |
           mkdir -p AG-Launcher
-          curl -L --fail --retry 3 -o AG-Launcher/index.html "https://aka.doubaocdn.com/s/CvRHVjtL5m"
+          curl -L --fail --retry 3 -H "Cache-Control: no-cache" -o AG-Launcher/index.html "https://aka.doubaocdn.com/s/CvRHVjtL5m?v=2"
           wc -c AG-Launcher/index.html
+          grep -c BASE_VERSION AG-Launcher/index.html
       - name: Commit page
         run: |
           git config user.name "GWQ Studio"
           git config user.email "gwq@example.com"
           git add AG-Launcher/index.html
-          git diff --cached --quiet || git commit -m "Publish AG Launcher 2.9.8 long page"
+          git diff --cached --quiet || git commit -m "Publish AG Launcher 2.9.8 final page"
           git push
