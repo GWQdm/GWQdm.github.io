@@ -15,12 +15,13 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Fetch 3.0.1 Beta page
+      - name: Fetch 3.0.2 Beta page
         run: |
-          curl -fsSL 'https://aka.doubaocdn.com/s/4J4xi2ad5y' -o AG-Launcher/index.html
+          curl -fsSL 'https://aka.doubaocdn.com/s/dCJfUEbcrT' -o AG-Launcher/index.html
           test "$(wc -c < AG-Launcher/index.html)" -gt 50000
-          grep -q '3.0.1 Beta' AG-Launcher/index.html
-          grep -q 'rJ8A7HhUwg' AG-Launcher/index.html
+          grep -q '3.0.2 Beta' AG-Launcher/index.html
+          grep -q 'ikYVusIHgF' AG-Launcher/index.html
+          grep -q 'LvUEaIXoP5' AG-Launcher/index.html
           grep -q '深海蓝' AG-Launcher/index.html
           ! grep -q '给自己添一条大肥鱼' AG-Launcher/index.html
       - name: Commit page
@@ -29,5 +30,5 @@ jobs:
           git config user.email 'GWQdm@users.noreply.github.com'
           git add AG-Launcher/index.html
           if git diff --cached --quiet; then echo 'no change'; exit 0; fi
-          git commit -m 'Publish AG Launcher 3.0.1 Beta page'
+          git commit -m 'Publish AG Launcher 3.0.2 Beta page'
           git push
