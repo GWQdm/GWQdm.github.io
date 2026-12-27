@@ -25,7 +25,7 @@ jobs:
           set -euo pipefail
           mkdir -p gwq-browser/assets
           curl -fsSL --retry 5 --retry-all-errors -o gwq-browser/index.html "https://aka.doubaocdn.com/s/d9TR7NaLDU"
-          curl -fsSL --retry 5 --retry-all-errors -o gwq-browser/version.json "https://aka.doubaocdn.com/s/xW0JjCSHWR"
+          curl -fsSL --retry 5 --retry-all-errors -o gwq-browser/version.json "https://aka.doubaocdn.com/s/Uo3W2weNRj"
           curl -fsSL --retry 5 --retry-all-errors -o gwq-browser/assets/shot-newtab.png "https://aka.doubaocdn.com/s/PE8HaLalVE"
           curl -fsSL --retry 5 --retry-all-errors -o gwq-browser/assets/shot-menu.png "https://aka.doubaocdn.com/s/s9abcD2yDu"
           curl -fsSL --retry 5 --retry-all-errors -o gwq-browser/assets/shot-settings.png "https://aka.doubaocdn.com/s/aPCXUbyQA4"
@@ -43,6 +43,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "没有变化"
           else
-            git commit -m "site: 更新 GWQ 浏览器页面与版本清单"
+            git commit -m "site: 更新版本清单到 2.1.2"
             git push
           fi
