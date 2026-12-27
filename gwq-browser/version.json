@@ -1,29 +1,29 @@
 {
-  "version": "2.1.2",
-  "pubDate": "2026-12-27",
-  "notes": "2.1.2：修复网页区域点不动的问题——页面外层透明容器把鼠标事件吃掉了，现在点击、选中、拖动都正常传到网页；默认浏览器提醒在一次启动里只弹一次。",
+  "version": "2.1.0",
+  "pubDate": "2026-12-26",
+  "notes": "2.1.0：新增站点图标自动识别；Windows 改为安装程序分发；新增 Linux deb / tar.xz；新增 Android 端；检查更新三端可用，支持多镜像回退，软件内高速下载；全屏退出按钮触发区收窄到屏幕顶端。",
   "windows": {
-    "url": "https://github.com/GWQdm/gwq-browser/releases/latest/download/GWQ-Browser-2.1.2-setup.exe",
-    "name": "GWQ-Browser-2.1.2-setup.exe",
-    "size": 72054508,
-    "sha256": "5f6c6e78d84640d5156aba88e3279101ea4307c7d25c14f50161426a80903a03"
+    "url": "https://github.com/GWQdm/gwq-browser/releases/latest/download/GWQ-Browser-2.1.0-setup.exe",
+    "name": "GWQ-Browser-2.1.0-setup.exe",
+    "size": 72054290,
+    "sha256": "f45d2ce11ab7d3ebff91795c2b31c7f59d8c33177177c1bfc150744507d237e1"
   },
   "linux": {
-    "url": "https://github.com/GWQdm/gwq-browser/releases/latest/download/GWQ-Browser-2.1.2-linux-x64.tar.xz",
-    "name": "GWQ-Browser-2.1.2-linux-x64.tar.xz",
-    "size": 76251636,
-    "sha256": "5dbda26c55564bd43f3819454853f8951f1f527b42d247d634f93fa663a078d8"
+    "url": "https://github.com/GWQdm/gwq-browser/releases/latest/download/GWQ-Browser-2.1.0-linux-x64.tar.xz",
+    "name": "GWQ-Browser-2.1.0-linux-x64.tar.xz",
+    "size": 76233084,
+    "sha256": "f7680c7c1064cfb7e23cedeb90bbb71b5eb7392a3169286c85b5ef219927ce2f"
   },
   "linuxDeb": {
-    "url": "https://github.com/GWQdm/gwq-browser/releases/latest/download/GWQ-Browser-2.1.2-amd64.deb",
-    "name": "GWQ-Browser-2.1.2-amd64.deb",
-    "size": 76197456,
-    "sha256": "8c18e9d112174995c851a8a24f4da3ebab6a785723ddceb4ea4d0a4d4a30c68d"
+    "url": "https://github.com/GWQdm/gwq-browser/releases/latest/download/GWQ-Browser-2.1.0-amd64.deb",
+    "name": "GWQ-Browser-2.1.0-amd64.deb",
+    "size": 76205384,
+    "sha256": "cb6bdcaa50f4db17b6afe20e803a38d57f2bee9a91184fbac78889c78f299256"
   },
   "android": {
-    "url": "https://github.com/GWQdm/gwq-browser/releases/latest/download/GWQ-Browser-2.1.2.apk",
-    "name": "GWQ-Browser-2.1.2.apk",
+    "url": "https://github.com/GWQdm/gwq-browser/releases/latest/download/GWQ-Browser-2.1.0.apk",
+    "name": "GWQ-Browser-2.1.0.apk",
     "size": 53715,
-    "sha256": "dc422c178ee97f1d3b35de8388968e3a7b47b828eb11f7bca86f1eba7eb8e4ef"
+    "sha256": "6c76ff11b90b262c7d8ecb54a371e591736f5ca60aff59c4bbd73614edcb94c7"
   }
 }
