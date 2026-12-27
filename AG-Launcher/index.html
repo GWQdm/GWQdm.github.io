@@ -2,21 +2,1128 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AG 启动台 3.0.3 Beta · 把电脑交给 AG</title>
-<meta name="description" content="AG 启动台 3.0.3 Beta：AI 操控做实，Windows Computer Use、Linux 终端 + xdotool、Android 自带 ADB；大肥鱼六状态换新。">
-<style>html,body{margin:0;height:100%;background:#f2f2ee}iframe{border:0;width:100%;height:100%;display:block}.fallback{padding:48px;font:16px/1.8 system-ui,"Microsoft YaHei",sans-serif;color:#0d0d10}.fallback a{color:#1b22d8}</style>
+<meta name="description" content="AG 启动台是跑在本机的桌面智能体：176 个本地模型整理、139 个可一键部署、PC 桌面宠物、本地模型 API、虚拟桌面与键鼠接管、Windows / Android / Linux 三端同步。">
+<meta name="theme-color" content="#f2f2ee">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY4Y2ZmIi8+PHN0b3Agb2Zmc2V0PSIuNTUiIHN0b3AtY29sb3I9IiM4YjVjZjYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmNDcyYjYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExOCIgZmlsbD0idXJsKCNnKSIvPjxwYXRoIGQ9Ik0yNTYgNzhjMTIgMTEwIDY2IDE2NCAxNzYgMTc4LTExMCAxNC0xNjQgNjgtMTc2IDE3OC0xMi0xMTAtNjYtMTY0LTE3Ni0xNzggMTEwLTE0IDE2NC02OCAxNzYtMTc4eiIgZmlsbD0iI2ZmZiIvPjwvc3ZnPg==">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+<style>
+:root{
+  --paper:#f2f2ee; --white:#ffffff; --ink:#0d0d10; --muted:#6b6b72;
+  --blue:#1b22d8; --blue-deep:#141ab0; --line:#d9d9d1; --line-ink:#2a2a30;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{overflow-x:hidden}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%;height:auto}
+::selection{background:var(--blue);color:#fff}
+.wrap{width:min(1240px,calc(100% - 56px));margin:0 auto}
+.mono{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+
+/* 顶部进度 */
+#bar{position:fixed;left:0;top:0;height:2px;width:0;background:var(--blue);z-index:120}
+
+/* 导航 */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:110;
+  background:rgba(242,242,238,.92);backdrop-filter:saturate(140%) blur(8px);
+  border-bottom:1px solid transparent;transition:border-color .3s,background .3s;
+}
+header.solid{border-bottom-color:var(--line);background:rgba(242,242,238,.97)}
+.nav{display:flex;align-items:center;gap:28px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:-.02em}
+.brand img{width:30px;height:30px;border-radius:9px;flex:none;display:block}
+.brand b{font-size:17px}
+.brand span{font-size:11px;color:var(--muted);font-weight:500;letter-spacing:.14em;margin-left:2px}
+.nav nav{display:flex;gap:26px;margin-left:auto;font-size:14px;font-weight:500}
+.nav nav a{color:#3c3c42;position:relative;padding:6px 0}
+.nav nav a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:2px;background:var(--blue);transition:right .25s}
+.nav nav a:hover::after{right:0}
+.nav-cta{display:flex;align-items:center;gap:10px;margin-left:22px}
+.ver-chip{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 10px;background:#fff;display:inline-flex;align-items:center;gap:6px}
+.state-chip{font-style:normal;font-size:10.5px;font-weight:700;line-height:1;color:#9a6b12;background:#fff4d6;border:1px solid #f0dca8;border-radius:999px;padding:3px 7px;white-space:nowrap}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  height:42px;padding:0 20px;border-radius:999px;font-size:14px;font-weight:700;
+  border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;
+  transition:transform .18s,background .18s,color .18s,border-color .18s;white-space:nowrap;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn.blue{background:var(--blue);border-color:var(--blue)}
+.btn.blue:hover{background:var(--blue-deep);border-color:var(--blue-deep)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.btn.sm{height:36px;padding:0 15px;font-size:13px}
+.nav .btn{height:38px;padding:0 18px}
+
+/* 首屏 */
+.hero{padding:132px 0 0;position:relative}
+.hero{min-height:100svh}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:56px;align-items:center;min-height:calc(100svh - 200px)}
+.hero-grid>*{min-width:0}
+.kicker{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.16em;font-weight:700;color:var(--muted);text-transform:uppercase}
+.kicker i{display:block;width:26px;height:2px;background:var(--blue)}
+h1{
+  margin:22px 0 26px;font-size:clamp(56px,7.6vw,112px);line-height:.98;
+  letter-spacing:-.055em;font-weight:900;
+}
+h1 em{font-style:normal;color:var(--blue)}
+h1 .thin{font-weight:400;letter-spacing:-.03em}
+.lead{font-size:clamp(15px,1.25vw,18px);line-height:1.85;color:#3f3f46;max-width:30em;margin:0 0 34px}
+.lead b{color:var(--ink);font-weight:700}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.hero-meta{margin-top:20px;font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 18px}
+.hero-meta span{display:inline-flex;align-items:center;gap:6px}
+.hero-meta span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--blue)}
+
+.stage{position:relative;padding:26px 0 66px 26px;min-width:0}
+.stage::before{
+  content:"";position:absolute;left:44px;right:-12px;top:8px;bottom:26px;
+  background:var(--blue);
+}
+.win{
+  position:relative;z-index:2;background:#fff;border:1px solid var(--line);
+  padding:8px;border-radius:12px;box-shadow:0 34px 70px rgba(12,14,40,.18);
+  transform:rotate(-1.6deg);transition:transform .5s cubic-bezier(.2,.7,.2,1);
+}
+.stage:hover .win{transform:rotate(-.4deg) translateY(-4px)}
+.win img{border-radius:6px;width:100%}
+.win .dots{position:absolute;top:-1px;left:10px;display:flex;gap:5px;transform:translateY(-50%)}
+.win .dots i{width:8px;height:8px;border-radius:50%;background:#d5d5cd;border:1px solid #c7c7bf}
+.phone{
+  position:absolute;z-index:3;left:-64px;bottom:-26px;width:176px;
+  border:7px solid #101014;border-radius:26px;background:#101014;
+  box-shadow:0 24px 50px rgba(12,14,40,.24);overflow:hidden;
+  animation:float 7s ease-in-out infinite;
+}
+.phone img{border-radius:19px;width:100%}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(-1deg)}}
+.stage-tag{
+  position:absolute;z-index:4;right:10px;bottom:6px;background:var(--ink);color:#fff;
+  font-size:12px;font-weight:700;letter-spacing:.04em;padding:8px 13px;border-radius:999px;
+  transform:rotate(3deg);
+}
+
+.scroll-hint{
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  padding:8px 0 26px;color:#4a4a52;font-size:13px;font-weight:500;
+}
+.scroll-hint .line{width:1px;height:34px;background:var(--ink);position:relative;overflow:hidden}
+.scroll-hint .line::after{content:"";position:absolute;left:0;top:-34px;width:1px;height:34px;background:var(--blue);animation:drop 2s infinite}
+@keyframes drop{to{top:34px}}
+.scroll-hint b{font-weight:700}
+.scroll-hint .up{display:inline-flex;align-items:center;gap:4px;margin-left:4px;color:var(--blue);font-weight:700}
+
+/* 跑马灯 */
+.mq{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);overflow:hidden;background:#fff}
+.mq.blue{background:var(--blue);color:#fff;border-color:var(--blue)}
+.mq-track{display:inline-flex;align-items:center;gap:52px;padding:16px 26px;white-space:nowrap;will-change:transform;animation:mq 34s linear infinite}
+.mq.blue .mq-track{animation:mq-rev 40s linear infinite}
+.mq-track span{font-size:clamp(18px,2vw,26px);font-weight:900;letter-spacing:-.02em}
+.mq-track i{width:9px;height:9px;background:var(--blue);display:inline-block;flex:none}
+.mq.blue i{background:#fff}
+@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes mq-rev{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+
+/* 统计 */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.stat{padding:34px 26px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-size:clamp(34px,4vw,58px);font-weight:900;letter-spacing:-.05em;line-height:1}
+.stat span{display:block;margin-top:10px;font-size:13px;color:var(--muted)}
+
+/* 通用区块 */
+section{position:relative}
+.sec{padding:104px 0 0}
+.sec-head{display:grid;grid-template-columns:220px 1fr;gap:32px;border-top:1px solid var(--ink);padding-top:22px}
+.sec-no{font-size:12px;letter-spacing:.18em;font-weight:700;color:var(--muted)}
+.sec-no b{display:block;font-size:38px;letter-spacing:-.04em;color:var(--ink);margin-top:6px}
+h2{margin:0;font-size:clamp(34px,4.4vw,62px);line-height:1.14;letter-spacing:-.045em;font-weight:900}
+.sec-sub{margin:18px 0 0;font-size:15.5px;line-height:1.9;color:#4a4a52;max-width:44em}
+.sec-sub b{font-weight:700;color:var(--ink)}
+
+/* 能力卡片 */
+.cap-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:22px;margin-top:44px;align-items:start}
+.cap-grid>*{min-width:0}
+.shot{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:10px;transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s;
+}
+.shot:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(12,14,40,.12)}
+.shot img{border-radius:8px;width:100%}
+.shot figcaption{display:flex;gap:10px;align-items:flex-start;padding:12px 6px 4px;font-size:13px;color:var(--muted);line-height:1.65}
+.shot figcaption b{color:var(--ink);flex:none;font-weight:700}
+.cap-list{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--ink);margin-top:44px}
+.cap-item{display:grid;grid-template-columns:56px 1fr auto;gap:18px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line)}
+.cap-item em{font-style:normal;font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.1em}
+.cap-item h3{margin:0;font-size:19px;font-weight:900;letter-spacing:-.02em}
+.cap-item p{margin:7px 0 0;font-size:14px;color:#55555c;line-height:1.75;grid-column:2/3}
+.cap-item span{font-size:12px;color:var(--muted);white-space:nowrap}
+
+/* 深蓝区块 */
+.dark{background:var(--blue);color:#fff;margin-top:110px;padding:88px 0}
+.dark .sec-head{border-top-color:rgba(255,255,255,.5)}
+.dark .sec-no,.dark .sec-no b,.dark .sec-sub,.dark .kicker{color:#cdd0ff}
+.dark h2{color:#fff}
+.dark .sec-sub b{color:#fff}
+.dark .kicker i{background:#fff}
+.api-grid{display:grid;grid-template-columns:1fr 1.35fr;gap:40px;margin-top:46px;align-items:start}
+.api-grid>*{min-width:0}
+.api-copy{display:flex;flex-direction:column;gap:22px}
+.api-copy div{border-top:1px solid rgba(255,255,255,.35);padding-top:16px}
+.api-copy h3{margin:0 0 6px;font-size:17px;font-weight:900}
+.api-copy p{margin:0;font-size:14px;line-height:1.8;color:#dfe0ff}
+.api-copy code{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);padding:2px 6px;border-radius:5px;font-size:12px}
+.api-shots{display:grid;gap:18px}
+.api-shots .shot{background:#fff;border-color:rgba(255,255,255,.25)}
+.api-shots .shot figcaption{color:#55555c}
+.api-shots .shot figcaption b{color:var(--ink)}
+.api-shots .pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.api-extra{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+.api-extra .shot{background:#fff}
+
+/* 权限 */
+.safe-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;margin-top:44px;align-items:center}
+.safe-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:20px}
+.safe-list li{display:grid;grid-template-columns:34px 1fr;gap:14px}
+.safe-list .n{width:34px;height:34px;border:1px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:900}
+.safe-list b{display:block;font-size:16px;font-weight:900;margin-bottom:4px}
+.safe-list p{margin:0;font-size:14px;line-height:1.8;color:#55555c}
+
+/* 三端 */
+.plats{margin-top:48px;display:flex;flex-direction:column;gap:0}
+.plat{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;padding:54px 0;border-top:1px solid var(--line);align-items:center}
+.plat>*{min-width:0}
+.plat:first-child{border-top:1px solid var(--ink)}
+.plat-name{font-size:clamp(40px,6vw,86px);font-weight:900;letter-spacing:-.05em;line-height:.9}
+.plat-name small{display:block;font-size:12px;letter-spacing:.16em;color:var(--muted);font-weight:700;margin-bottom:12px}
+.plat-desc{font-size:14.5px;line-height:1.85;color:#4c4c53;margin:16px 0 22px;max-width:30em}
+.plat-desc b{color:var(--ink)}
+.plat-actions{display:flex;flex-wrap:wrap;gap:10px}
+.plat-meta{font-size:12px;color:var(--muted);margin-top:12px}
+.state-chip.ok{color:#0f6b3d;background:#e8f7ee;border-color:#bfe7cd}
+
+.spec-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+.spec-card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:16px}
+.spec-card h3{margin:0;font-size:20px;letter-spacing:-.02em}
+.spec-card h4{margin:0 0 6px;font-size:11.5px;letter-spacing:.12em;color:var(--muted)}
+.spec-card ul{margin:0;padding-left:18px;font-size:13px;line-height:1.8;color:#3f3f46}
+.spec-card li{margin:4px 0}
+.spec-card li b{color:var(--ink)}
+.spec-step{list-style:none;padding:0}
+.spec-step li{counter-increment:step;position:relative;padding-left:24px}
+.spec-step li::before{content:counter(step);position:absolute;left:0;top:3px;width:16px;height:16px;border-radius:50%;background:var(--blue);color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center;font-weight:700}
+.spec-card .mini{font-size:11.5px;line-height:1.7;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin-top:auto}
+@media(max-width:980px){.spec-grid{grid-template-columns:1fr}}
+
+.plat-shots{display:grid;gap:16px}
+.plat-shots.two{grid-template-columns:1fr 1fr}
+.plat-shots.phone-pair{grid-template-columns:220px 220px;justify-content:flex-start;gap:20px;align-items:start}
+.plat-shots.phone-pair .shot{max-width:100%;width:220px}
+.plat-shots.phone-pair .shot:last-child{margin-top:36px}
+.shot.plain{background:transparent;border:0;padding:0}
+.shot.plain img{border:1px solid var(--line);border-radius:12px}
+.shot.plain figcaption{padding-left:0;padding-right:0}
+
+/* 下载 */
+.download{padding:110px 0 0}
+.dl-shell{border:1px solid var(--ink);background:#fff;margin-top:40px}
+.dl-head{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:22px 26px;border-bottom:1px solid var(--ink)}
+.dl-head b{font-size:20px;font-weight:900;letter-spacing:-.02em}
+.dl-head .v{font-size:12px;font-weight:700;color:#fff;background:var(--blue);padding:4px 9px;border-radius:999px}
+.dl-head .date{font-size:12px;color:var(--muted);margin-left:auto}
+.dl-note{font-size:12.5px;color:var(--muted);padding:14px 26px;border-bottom:1px solid var(--line);background:#fafaf7;line-height:1.7}
+.dl-rows{display:flex;flex-direction:column}
+.dl-row{display:grid;grid-template-columns:1.1fr .9fr auto;gap:18px;align-items:center;padding:20px 26px;border-bottom:1px solid var(--line)}
+.dl-row:last-child{border-bottom:0}
+.dl-row .t b{display:block;font-size:16px;font-weight:900}
+.dl-row .t span{display:block;font-size:12.5px;color:var(--muted);margin-top:4px}
+.dl-row .s{font-size:12.5px;color:#4c4c53}
+.dl-row .s code{font-size:11.5px;color:var(--muted)}
+.dl-sha{padding:18px 26px;border-top:1px solid var(--line);background:#fafaf7;font-size:12px;color:var(--muted);line-height:1.8;display:none}
+.dl-sha.on{display:block}
+.dl-sha code{word-break:break-all;color:#33333a}
+.sha-toggle{background:none;border:0;color:var(--blue);font-size:12px;font-weight:700;cursor:pointer;padding:0}
+.hist{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12.5px;color:var(--muted)}
+.hist b{font-weight:700;color:var(--ink)}
+.hist span{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 10px}
+
+/* 页脚 */
+footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;background:#e9e9e3}
+.foot{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start;justify-content:space-between}
+.foot-brand{display:flex;gap:12px;align-items:center;font-weight:900}
+.foot-brand img{width:34px;height:34px;border-radius:9px;display:block}
+.foot-brand small{display:block;font-size:11px;color:var(--muted);font-weight:500;letter-spacing:.12em;margin-top:2px}
+.foot-links{display:flex;flex-wrap:wrap;gap:22px;font-size:13px;color:#3d3d44}
+.foot-links a:hover{color:var(--blue)}
+.foot-note{width:100%;font-size:12px;color:var(--muted);border-top:1px solid #d2d2ca;padding-top:20px;margin-top:10px;line-height:1.8}
+
+/* 动效 */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  .mq-track,.phone,.scroll-hint .line::after{animation:none}
+  html{scroll-behavior:auto}
+}
+
+/* 响应式 */
+@media (max-width:1080px){
+  .hero-grid{grid-template-columns:1fr;gap:34px;min-height:0;padding-bottom:10px}
+  .hero{padding-top:112px}
+  .stage{max-width:720px;margin:0 auto;padding:18px 0 76px 18px}
+  .stage::before{left:44px}
+  .phone{width:168px;left:2px}
+  .cap-grid{grid-template-columns:1fr}
+  .api-grid{grid-template-columns:1fr}
+  .safe-grid{grid-template-columns:1fr}
+  .plat{grid-template-columns:1fr;gap:28px}
+  .sec-head{grid-template-columns:1fr;gap:10px}
+  .sec-no b{font-size:30px}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat:nth-child(2){border-right:0}
+  .stat:nth-child(1),.stat:nth-child(2){border-bottom:1px solid var(--line)}
+  .nav nav{display:none}
+}
+@media (max-width:720px){
+  .wrap{width:calc(100% - 36px)}
+  .plat-shots.phone-pair{grid-template-columns:1fr 1fr;gap:10px}
+  .plat-shots.phone-pair .shot{width:100%;min-width:0}
+  .shot figcaption{display:block}
+  .shot figcaption b{display:block;margin-bottom:4px}
+  h1{font-size:clamp(44px,13vw,64px)}
+  .lead{font-size:14.5px}
+  .hero-meta{font-size:11.5px}
+  .stage{padding-left:0}
+  .stage::before{left:18px;right:8px;bottom:64px}
+  .win{transform:none}
+  .phone{width:124px;border-width:5px;border-radius:20px;left:auto;right:-4px;bottom:-26px}
+  .phone img{border-radius:15px}
+  .stage-tag{right:auto;left:4px;bottom:-12px;font-size:11px}
+  .scroll-hint{font-size:12px;flex-wrap:wrap;text-align:center;gap:8px}
+  .scroll-hint .line{display:none}
+  .sec{padding-top:76px}
+  h2{font-size:clamp(30px,8vw,42px)}
+  .cap-item{grid-template-columns:44px 1fr;gap:12px}
+  .cap-item span{display:none}
+  .cap-item p{grid-column:2/3}
+  .api-shots .pair{grid-template-columns:1fr}
+  .api-extra{grid-template-columns:1fr}
+  .dark{padding:64px 0;margin-top:80px}
+  .plat{padding:38px 0}
+  .plat-name{font-size:clamp(38px,11vw,56px)}
+  .plat-shots.two,.plat-shots.phone-pair{grid-template-columns:1fr 1fr;gap:10px}
+  .plat-shots.phone-pair .shot{max-width:none}
+  .plat-shots.phone-pair .shot:last-child{margin-top:24px}
+  .dl-row{grid-template-columns:1fr;gap:10px;padding:18px}
+  .dl-row .btn{justify-self:start}
+  .dl-head{padding:18px}
+  .dl-head .date{margin-left:0;width:100%}
+  footer{margin-top:80px}
+  .ver-chip{display:inline-flex;font-size:10px;padding:4px 8px}
+  .ver-text{display:none}
+  .ver-chip .state-chip{font-size:9.5px;padding:3px 6px}
+}
+
+/* 3.0 大肥鱼 */
+.pet-kicker{display:inline-flex;align-items:center;gap:7px;margin:0 0 12px;padding:6px 11px;border-radius:999px;background:#122B57;color:#F7F9FC;font-size:11.5px;font-weight:650;letter-spacing:.04em}
+.pet-kicker::before{content:"";width:6px;height:6px;border-radius:50%;background:#54C8FF;box-shadow:0 0 0 4px rgba(84,200,255,.18)}
+.pet-live .shot img{max-height:620px;width:auto;max-width:100%;margin:0 auto;display:block}
+.pet-window-shot{background:linear-gradient(180deg,#eef4ff,#f8fbff);border-radius:12px}
+.pet-window-shot img{max-height:520px;width:auto;max-width:100%;margin:24px auto 8px;display:block;filter:drop-shadow(0 18px 26px rgba(14,30,58,.16))}
+.pet-window-shot figcaption{text-align:center}
+@media (max-width:760px){.pet-kicker{font-size:10.5px}.pet-window-shot img{max-height:380px}}
+</style>
 </head>
 <body>
-<iframe id="page" title="AG 启动台 3.0.3 Beta" src="https://aka.doubaocdn.com/s/NpneBIVndF" allow="clipboard-read; clipboard-write"></iframe>
-<noscript><div class="fallback">请启用 JavaScript，或直接访问 <a href="https://aka.doubaocdn.com/s/NpneBIVndF">AG 启动台 3.0.3 Beta 页面</a>。</div></noscript>
+<div id="bar"></div>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="AG 启动台">
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY4Y2ZmIi8+PHN0b3Agb2Zmc2V0PSIuNTUiIHN0b3AtY29sb3I9IiM4YjVjZjYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmNDcyYjYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExOCIgZmlsbD0idXJsKCNnKSIvPjxwYXRoIGQ9Ik0yNTYgNzhjMTIgMTEwIDY2IDE2NCAxNzYgMTc4LTExMCAxNC0xNjQgNjgtMTc2IDE3OC0xMi0xMTAtNjYtMTY0LTE3Ni0xNzggMTEwLTE0IDE2NC02OCAxNzYtMTc4eiIgZmlsbD0iI2ZmZiIvPjwvc3ZnPg==" alt="AG 启动台">
+      <b>AG 启动台<span>GWQ</span></b>
+    </a>
+    <nav>
+      <a href="#ability">能做什么</a>
+      <a href="#pet">桌宠</a>
+      <a href="#migrate">对话迁移</a>
+      <a href="#models">模型与 API</a>
+      <a href="#platforms">三端说明</a>
+      <a href="#download">下载</a>
+    </nav>
+    <div class="nav-cta">
+      <span class="ver-chip"><span class="ver-text">最新 <b id="navVer">3.0.3 Beta</b></span><em class="state-chip ok">未更新</em></span>
+      <a class="btn blue" href="#download">下载
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v8m0 0l3.2-3.2M8 10L4.8 6.8M3 13h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ===== 首屏 ===== -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="kicker"><i></i>AG 启动台 · 本地优先的桌面智能体 · 3.0.3 Beta</p>
+          <h1>把电脑<br>交给 <em>AG</em>。</h1>
+          <p class="lead">AG 启动台跑在你自己的机器上。能读文件、看图片和视频、开一个虚拟桌面、接管鼠标键盘，也能把 <b>176 个本地模型</b>整理好，其中 139 个能一键部署，让这台电脑随时当 API 服务器用。3.0.3 重点把 <b>AI 操控做实</b>：Windows 走 Computer Use，Linux 走终端 + xdotool，Android 走自带 ADB；说“打开微信”“点这个按钮”“在手机上打开抖音”，AG 会直接执行，不再只贴代码。大肥鱼六状态换新，性格、动作次数、执行频率默认标准。桌面端、手机聊天页和 Android 悬浮窗仍然是同一个 AG。</p>
+          <div class="hero-actions">
+            <a class="btn blue" href="#download">下载最新版 3.0.3 Beta</a>
+            <a class="btn ghost" href="#ability">先看看它能做什么</a>
+          </div>
+          <p class="hero-meta">
+            <span>Windows 安装版 Setup</span>
+            <span>无需登录</span>
+            <span>权限默认全关</span>
+          </p>
+        </div>
+
+        <div class="stage">
+          <div class="win">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <img src="https://aka.doubaocdn.com/s/pBZ52ouUXX" alt="AG 启动台桌面端高斯模糊玻璃首页：悬浮侧栏、动态问候与磨砂输入卡" width="1440" height="900" loading="eager">
+          </div>
+          <div class="phone">
+            <img src="https://aka.doubaocdn.com/s/c6gnYwuerx" alt="AG 启动台手机端玻璃首页：居中问候与底部悬浮输入卡" width="390" height="844" loading="lazy">
+          </div>
+          <span class="stage-tag">桌面端实机截图</span>
+        </div>
+      </div>
+
+      <div class="scroll-hint">
+        <span class="line" aria-hidden="true"></span>
+        <span><b>向下滑动</b>，看完整功能与三端截图</span>
+        <span class="up">右上角一直有「下载」按钮
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M9 13V4m0 0L4.6 8.4M9 4l4.4 4.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 跑马灯 -->
+  <div class="mq" aria-hidden="true">
+    <div class="mq-track">
+      <span>DeepSeek V4.1 Flash</span><i></i><span>AG 智能体</span><i></i><span>Kimi</span><i></i><span>通义千问</span><i></i><span>智谱 GLM</span><i></i><span>文心一言</span><i></i><span>ChatGPT</span><i></i><span>Claude</span><i></i><span>Doubao Pro</span><i></i><span>Ollama 本机模型</span><i></i><span>Llama</span><i></i><span>Qwen</span><i></i><span>Mistral</span><i></i>
+      <span>DeepSeek V4.1 Flash</span><i></i><span>AG 智能体</span><i></i><span>Kimi</span><i></i><span>通义千问</span><i></i><span>智谱 GLM</span><i></i><span>文心一言</span><i></i><span>ChatGPT</span><i></i><span>Claude</span><i></i><span>Doubao Pro</span><i></i><span>Ollama 本机模型</span><i></i><span>Llama</span><i></i><span>Qwen</span><i></i><span>Mistral</span><i></i>
+    </div>
+  </div>
+  <div class="mq blue" aria-hidden="true">
+    <div class="mq-track">
+      <span>写代码</span><i></i><span>做表格</span><i></i><span>读长文档</span><i></i><span>看图片</span><i></i><span>剪视频帧</span><i></i><span>开虚拟桌面</span><i></i><span>接管键鼠</span><i></i><span>部署本地模型</span><i></i><span>喊名字唤醒桌宠</span><i></i><span>发 API</span><i></i><span>三端同步</span><i></i>
+      <span>写代码</span><i></i><span>做表格</span><i></i><span>读长文档</span><i></i><span>看图片</span><i></i><span>剪视频帧</span><i></i><span>开虚拟桌面</span><i></i><span>接管键鼠</span><i></i><span>部署本地模型</span><i></i><span>喊名字唤醒桌宠</span><i></i><span>发 API</span><i></i><span>三端同步</span><i></i>
+    </div>
+  </div>
+
+  <!-- 数字 -->
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat rv"><b data-count="176">176</b><span>个本地模型，写明用途、体积与硬件要求</span></div>
+      <div class="stat rv d1"><b data-count="18">18</b><span>种界面语言，选择后立即生效</span></div>
+      <div class="stat rv d2"><b data-count="300">300</b><span>个本地 API 密钥上限，逐个管理</span></div>
+      <div class="stat rv d3"><b>3 端</b><span>Windows / Android / Linux 同步更新</span></div>
+    </div>
+  </div>
+
+  <!-- ===== 01 对话 ===== -->
+  <section class="sec" id="ability">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="sec-no">功能<b>01</b></div>
+        <div>
+          <h2>一个窗口里，<br>把话说完，把事做完。</h2>
+          <p class="sec-sub">侧栏最上面是<b>主对话</b>，下面才是新建：新建对话、新建工作任务、<b>新建群聊</b>。群聊可以拉几款模型进来，各自发言、互相纠错，最后由群主汇总。在任意对话里切换「对话 / 工作」模式，<b>旧消息一条都不会丢</b>。</p>
+        </div>
+      </div>
+
+      <div class="cap-list">
+        <div class="cap-item rv">
+          <em>主对话</em>
+          <h3>固定的落点，不会被新会话顶掉</h3>
+          <p>打开就在最上面，长期任务、常用上下文都放这里；其余对话按时间往下排，删除、重命名、设为主对话都在右键或「更多」里。</p>
+          <span>桌面右键 · 手机长按</span>
+        </div>
+        <div class="cap-item rv">
+          <em>工作任务</em>
+          <h3>换一种模式，不换一份历史</h3>
+          <p>同一个会话从「对话」切到「工作」，之前的每一条消息、附件和产物都留在原地，只是多了操作电脑、跑工具的能力。</p>
+          <span>按会话独立保存</span>
+        </div>
+        <div class="cap-item rv">
+          <em>群聊</em>
+          <h3>几款模型坐一桌，最后给一个答案</h3>
+          <p>选成员、定轮数（只各自回答 / 互相交流 1 轮 / 充分交流 2 轮），群主负责汇总。工作模式下，任何成员都能给出操作电脑的指令，由系统统一执行。</p>
+          <span>多模型协作 · 共享思考</span>
+        </div>
+        <div class="cap-item rv">
+          <em>工作模式</em>
+          <h3>先看屏幕，再动手</h3>
+          <p>统一走 Computer Use：第一次动作前先截图，坐标以真实屏幕为准；看、点、输、按、滚都从同一个入口执行。模型只回「任务已结束」却不动手时，会从你的原话里识别明确动作并真正执行。</p>
+          <span>Windows / Linux</span>
+        </div>
+      </div>
+
+      <div class="cap-grid">
+        <figure class="shot rv">
+          <img src="https://aka.doubaocdn.com/s/gM0i8YBBkd" alt="桌面端新建群聊弹窗：选择参与协作的模型、交流轮数与一键创建" width="520" height="456" loading="lazy">
+          <figcaption><b>桌面端</b>新建群聊：勾选模型、选交流轮数，一键创建；第 1 位是群主，负责最后汇总。</figcaption>
+        </figure>
+        <figure class="shot rv d1">
+          <img src="https://aka.doubaocdn.com/s/oWvnBvpvxE" alt="手机端新建群聊底部弹层" width="400" height="833" loading="lazy">
+          <figcaption><b>手机端</b>同一个功能收进底部弹层，单手能选完，创建后直接进群。</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 02 对话迁移 ===== -->
+  <section class="sec" id="migrate">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="sec-no">迁移<b>02</b></div>
+        <div>
+          <h2>换一台电脑，<br>对话不用从头再来。</h2>
+          <p class="sec-sub">设置 → 数据与用量 → <b>对话迁移</b>。先选导入或导出，再选<b>局域网</b>或<b>非局域网</b>：同网段的两台电脑会自动发现；不同网络就导出一个 ZIP，拷到另一台电脑再导入。迁移只追加，<b>不会覆盖</b>你现有的对话。</p>
+        </div>
+      </div>
+
+      <div class="cap-list">
+        <div class="cap-item rv">
+          <em>局域网</em>
+          <h3>两台电脑都打开面板，自动出现在列表里</h3>
+          <p>通过 UDP 广播发现同网段设备，再用本机临时 HTTP 服务只读导出。目标电脑选中设备、确认内容后开始导入；源端不需要手动填 IP，跨网段或搜不到时还可以粘贴手动地址。</p>
+          <span>同一 Wi-Fi / 网段</span>
+        </div>
+        <div class="cap-item rv">
+          <em>非局域网</em>
+          <h3>一个 ZIP，把对话、项目、记忆和配置一起带走</h3>
+          <p>桌面端弹出系统保存框，Android / 网页走浏览器下载。ZIP 内含 manifest、data 与说明文件；另一台电脑选择「导入 → 非局域网」选中即可。包内可能含 API Key，请只通过可信渠道拷贝。</p>
+          <span>跨网络 · 可离线拷贝</span>
+        </div>
+        <div class="cap-item rv">
+          <em>合并规则</em>
+          <h3>只追加，不覆盖；重复记录自动跳过</h3>
+          <p>现有对话原样保留；相同 id 且 updated 相同的记录跳过，冲突的项目与对话 id 自动换新并重映射。本机已有 API Key 优先保留，导入后立即可继续用。</p>
+          <span>安全合并</span>
+        </div>
+      </div>
+
+      <div class="cap-grid">
+        <figure class="shot rv">
+          <img src="https://aka.doubaocdn.com/s/EYmHQNLg1U" alt="桌面端对话迁移弹层：导出对话、导入对话，以及局域网与非局域网说明" width="1280" height="860" loading="eager">
+          <figcaption><b>桌面端</b>设置 → 数据与用量 → 对话迁移；先选导入/导出，再选局域网或 ZIP。</figcaption>
+        </figure>
+        <figure class="shot rv d1">
+          <img src="https://aka.doubaocdn.com/s/KyqG2cvUDy" alt="手机端对话迁移底部弹层：导出对话与导入对话" width="390" height="780" loading="eager">
+          <figcaption><b>手机端</b>同一个入口收进底部弹层，单手可完成 ZIP 导入/导出。</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===== 03 大肥鱼 ===== -->
+  <section class="sec" id="pet">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="sec-no">桌宠<b>03</b></div>
+        <div>
+          <p class="pet-kicker">AG 启动台 3.0.3 Beta · 桌宠与设备控制</p>
+          <h2>她不是一张贴纸。<br>任务到哪，她就到哪。</h2>
+          <p class="sec-sub">大肥鱼是 AG 启动台内置的深海蓝鲸鱼女仆：电脑端有独立悬浮窗，手机端默认待在聊天页右下角，也可以申请「显示在其他应用上层」后常驻桌面。她跟着 Agent 的真实事件切换<b>思考、执行、等待授权、完成、出错</b>。<b>默认不读取屏幕</b>；只有在设置里打开「主动看屏幕」并授权「屏幕读取」后，才会在没有指令、没有任务的空闲时随机看一眼桌面，主动陪你说一句话，不读密码、聊天和邮件内容，也不替你点「允许」。</p>
+        </div>
+      </div>
+
+      <div class="cap-list">
+        <div class="cap-item rv">
+          <em>电脑端</em>
+          <h3>喊一声名字，她就从桌角出来</h3>
+          <p>待机时安静站在桌面角落；喊「大肥鱼」唤醒后，<b>屏幕四边</b>出现一圈彩色跑马灯，同时展开语音输入框。跑马灯沿整个屏幕边框流动，不围着人物转。形象大小 0.6×–1.4× 可调，气泡也能单独缩放。</p>
+          <span>Windows / Linux · 独立透明置顶窗口</span>
+        </div>
+        <div class="cap-item rv">
+          <em>行为</em>
+          <h3>安静、标准、活泼，都能自己调</h3>
+          <p>性格决定说话语气：安静少说、标准自然、活泼轻快；动作次数决定待机时的小动作，可选少 / 标准 / 多；执行频率决定没有指令时主动看屏幕、陪你说句话的频率，可选低 / 中 / 高。默认是<b>标准性格、标准动作、中频执行</b>，不会一直打扰你。</p>
+          <span>设置 → 大肥鱼桌宠 → 行为与频率</span>
+        </div>
+        <div class="cap-item rv">
+          <em>手机端</em>
+          <h3>页面内先陪着，想要常驻再授权</h3>
+          <p>默认显示在聊天页右下角，不挡输入框；设置 → 大肥鱼桌宠里可以把角色调到 60%–140%、气泡单独调大小。性格可选安静 / 标准 / 活泼，动作次数可选少 / 标准 / 多；想要她留在其他应用上面，再打开「桌面悬浮窗」。</p>
+          <span>Android · 页面内角色 + 可选悬浮窗</span>
+        </div>
+        <div class="cap-item rv">
+          <em>授权与常驻</em>
+          <h3>先申请「显示在其他应用上层」，再常驻</h3>
+          <p>开启悬浮窗时跳到系统授权页，授权后由前台服务常驻，可拖动位置、暂停状态气泡、点 × 关闭。没有授权就只保留页面内角色，不会偷偷弹窗；角色大小和页面内角色共用同一套设置。</p>
+          <span>危险操作仍走原有授权面板</span>
+        </div>
+      </div>
+
+      <div class="cap-grid">
+        <figure class="shot rv">
+          <img src="https://aka.doubaocdn.com/s/pL6ZE1EUmL" alt="AG 启动台电脑端设置 → 大肥鱼桌宠：性格、动作次数、执行频率与屏幕跑马灯" width="1320" height="860" loading="lazy">
+          <figcaption><b>电脑端</b>设置 → 大肥鱼桌宠；性格、动作次数、执行频率、主动看屏幕和屏幕四边跑马灯都在这一页。</figcaption>
+        </figure>
+        <figure class="shot rv d1">
+          <img src="https://aka.doubaocdn.com/s/by0XWYhq6S" alt="AG 启动台手机端设置 → 大肥鱼桌宠：角色大小、气泡大小、性格、动作次数与桌面悬浮窗" width="780" height="1688" loading="lazy">
+          <figcaption><b>手机端</b>角色大小、气泡大小、性格与动作次数在同一页；悬浮窗先申请系统授权，再常驻桌面。</figcaption>
+        </figure>
+      </div>
+
+      <div class="cap-grid pet-live">
+        <figure class="shot rv">
+          <img src="https://aka.doubaocdn.com/s/Ny9WBxeWFS" alt="AG 启动台手机聊天页右下角的大肥鱼与「忙完了？我一直在这儿。」气泡" width="780" height="1688" loading="lazy">
+          <figcaption><b>页面内角色</b>不挡输入框，先陪在聊天页右下角；点「试一下」可以看她切换五种任务状态。</figcaption>
+        </figure>
+        <figure class="shot rv d1">
+          <img src="https://aka.doubaocdn.com/s/phrs4VGkgr" alt="大肥鱼六种任务状态：待机、思考、执行、等待授权、完成、出错" width="1800" height="1100" loading="lazy">
+          <figcaption><b>六种状态</b>待机、思考、执行、等待授权、完成、出错，全部跟着 AG 的真实事件切换，不是随机播放。</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 04 模型 ===== -->
+  <section class="sec" id="models">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="sec-no">模型<b>04</b></div>
+        <div>
+          <h2>模型不藏在<br>菜单深处。</h2>
+          <p class="sec-sub">模型选择器里只放<b>真正能用的</b>：内置的 AG 智能体、你配好 Key 的云端模型、本机扫到的 Ollama 模型。没配置的不会假装可用，列表里也不放「推荐」「热门」这类占位的分组。</p>
+        </div>
+      </div>
+
+      <div class="cap-grid" style="grid-template-columns:1.35fr .95fr">
+        <figure class="shot rv">
+          <img src="https://aka.doubaocdn.com/s/YVk6sB1VD2" alt="设置 - AI 模型与 API：云端与内置模型列表，每个模型可单独配置" width="812" height="700" loading="lazy">
+          <figcaption><b>设置 → AI 模型与 API</b>每个模型单独改地址、模型名、Key；内置 AG 智能体免 Key，DeepSeek V4.1 Flash 等填上 Key 就能用。</figcaption>
+        </figure>
+        <div class="rv d1">
+          <div class="api-copy" style="gap:18px">
+            <div style="border-top-color:var(--line)">
+              <h3 style="font-size:16px">自动选择</h3>
+              <p style="color:#55555c">按任务类型在本机模型和云端模型之间路由：能本机跑的就本机跑，需要长上下文的再走云端。</p>
+            </div>
+            <div style="border-top-color:var(--line)">
+              <h3 style="font-size:16px">本机模型自动发现</h3>
+              <p style="color:#55555c">装了 Ollama 或本机推理引擎，启动后自动扫出来，不用手填端口。</p>
+            </div>
+            <div style="border-top-color:var(--line)">
+              <h3 style="font-size:16px">配置键就在每一行右边</h3>
+              <p style="color:#55555c">不再有「点进去找不到配置」的情况；存完立刻出现在模型选择器里。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 03 本地 API ===== -->
+  <section class="dark" id="api">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="sec-no">本地 API<b>05</b></div>
+        <div>
+          <h2>把自己的电脑，<br>变成 API 服务器。</h2>
+          <p class="sec-sub">PC 端专属的独立窗口。选一个本地模型，创建 API，拿到地址、模型名和密钥，同一局域网里的其他设备填上就能调用。密钥<b>只在创建时出现一次</b>，确认后加密保存，再想看要输入 API 密码。</p>
+        </div>
+      </div>
+
+      <div class="api-grid">
+        <div class="api-copy rv">
+          <div>
+            <h3>300 条密钥，逐条管理</h3>
+            <p>改名、停用、删除都在列表里完成；哪条绑了哪个模型、端口是多少，一眼能看到。</p>
+          </div>
+          <div>
+            <h3>一键部署 139 个本地模型</h3>
+            <p>选模型、看用途与硬件要求、选存放位置，点开始就下载。进度常驻窗口底部，<b>可以关掉窗口去干别的</b>，不用守着。</p>
+          </div>
+          <div>
+            <h3>调不通就自己查</h3>
+            <p>可用性检查逐项过：网关、端口、局域网、防火墙、推理引擎、密钥绑定的模型。发现问题就地修复，不用猜是哪一层。</p>
+          </div>
+          <div>
+            <h3>复制就走</h3>
+            <p>接口地址 <code>http://本机IP:端口/v1</code>、模型名称、密钥，各有各的复制按钮。</p>
+          </div>
+        </div>
+
+        <div class="api-shots">
+          <figure class="shot rv d1">
+            <img src="https://aka.doubaocdn.com/s/LvUEaIXoP5" alt="本地模型 API 窗口：176 个本地模型按十组排列，139 个可一键部署" width="1240" height="833" loading="lazy">
+            <figcaption><b>模型库</b>176 个模型分十组：通用、代码、视觉、向量、文档、出图、视频、语音、翻译、工具；139 个 Ollama / GGUF 模型可一键部署，37 个只做索引并写明原因。</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="api-extra">
+          <div style="display:contents">
+            <figure class="shot rv d2">
+              <img src="https://aka.doubaocdn.com/s/rJxKiI3VUv" alt="部署模型确认弹窗：用途、规格、硬件要求、许可与存放位置" width="1240" height="833" loading="lazy">
+              <figcaption><b>部署前先看清</b>规格、体积、硬件、许可、存哪，确认了才下载。</figcaption>
+            </figure>
+            <figure class="shot rv d3">
+              <img src="https://aka.doubaocdn.com/s/yVVCv1LPn3" alt="API 可用性检查：网关、端口、局域网、防火墙、引擎与密钥逐项检查" width="1240" height="833" loading="lazy">
+              <figcaption><b>可用性检查</b>六项逐条过，红了就点修复。</figcaption>
+            </figure>
+          </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 04 权限 ===== -->
+  <section class="sec" id="safe">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="sec-no">动手<b>06</b></div>
+        <div>
+          <h2>它会动手。<br>也能被你按住。</h2>
+          <p class="sec-sub">虚拟桌面、实体键鼠、摄像头、麦克风、屏幕读取，全部要你点头。默认状态下<b>一个都没开</b>，在设置里逐项打开；关掉之后，应用这层直接拒绝，不是靠提示。</p>
+        </div>
+      </div>
+
+      <div class="safe-grid">
+        <ul class="safe-list rv">
+          <li><span class="n">3.0.3</span><div><b>三端设备控制</b><p>Windows 走 Computer Use：截屏、鼠标、滚轮、键盘、快捷键、窗口、启动程序；Linux 走终端 + xdotool；Android 走自带 ADB。说“打开微信”“点这个按钮”“在手机上打开抖音”，AG 直接执行并把每一步结果回到对话。设置 → 设备控制 可配对无线调试、填 6 位配对码、连接手机、截屏、点击、滑动、输入中文、打开 App。</p></div></li>
+          <li><span class="n">1</span><div><b>虚拟桌面</b><p>在工作模式里申请一个独立桌面，AG 在里面点、拖、输入，不碰你正在用的窗口。创建时会要求输入当前 Windows 账户密码；不想输，留空点确认也能直接创建。</p></div></li>
+          <li><span class="n">2</span><div><b>实体桌面接管</b><p>默认不碰你的鼠标键盘。拒绝虚拟桌面后可以再次申请实体接管，屏幕上会出现光标，点到哪、拖到哪都看得见。</p></div></li>
+          <li><span class="n">3</span><div><b>一点就停</b><p>接管期间你碰一下屏幕或动一下鼠标，操作立即中断，不用去找停止按钮。</p></div></li>
+          <li><span class="n">4</span><div><b>权限面板</b><p>定位、摄像头、麦克风、屏幕读取、剪贴板、系统通知，六项各有开关，也能一键全部关闭。安卓端关掉后是系统级授权也一起收回。</p></div></li>
+        </ul>
+        <figure class="shot rv d1">
+          <img src="https://aka.doubaocdn.com/s/DvLzn1emb9" alt="设置 - 系统权限：定位、摄像头、麦克风、屏幕读取、剪贴板、系统通知，默认全部未开启" width="812" height="610" loading="lazy">
+          <figcaption><b>设置 → 系统权限</b>默认全部关闭；打开才生效，关闭即拒绝，底部还有「一键全部关闭」。</figcaption>
+        </figure>
+        <div class="plat-shots two rv" style="grid-column:1/-1;margin-top:6px">
+          <figure class="shot">
+            <img src="https://aka.doubaocdn.com/s/xXLhJOmVZG" alt="设置 - 设备控制：这台电脑、Android 手机 ADB 无线调试配对、Linux 桌面" width="1600" height="900" loading="lazy">
+            <figcaption><b>设置 → 设备控制</b>电脑、Android 手机与 Linux 桌面共用一套权限和执行日志；手机可填配对地址与 6 位配对码。</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="https://aka.doubaocdn.com/s/AuVURUez2F" alt="设置 - 大肥鱼桌宠：性格安静/标准/活泼、动作次数少/标准/多、执行频率低/中/高" width="1600" height="900" loading="lazy">
+            <figcaption><b>大肥鱼行为</b>性格、动作次数、执行频率都默认标准；执行频率调高后，没指令时也会随机看屏幕再开口。</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 05 三端 ===== -->
+  <section class="sec" id="platforms">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="sec-no">三端<b>07</b></div>
+        <div>
+          <h2>同一套东西，<br>装到三种机器上。</h2>
+          <p class="sec-sub">Windows 是完整形态：虚拟桌面、键鼠接管、系统权限、就地更新。Android 把同一套对话揣进兜里，随时看进度、发一句、点一下打断。Linux 与桌面端同源，AppImage、deb、tar.gz 三种包。</p>
+        </div>
+      </div>
+
+      <div class="plats">
+        <div class="plat rv">
+          <div>
+            <div class="plat-name"><small>WINDOWS · X64</small>Windows</div>
+            <p class="plat-desc">完整能力都在这里：<b>虚拟桌面</b>、<b>实体键鼠接管</b>、<b>Computer Use 工作模式</b>、系统权限开关、软件内更新。设置里还能做<b>对话迁移</b>：同网段自动发现，或导出 ZIP 拷到另一台电脑。只提供安装版 Setup，不做免安装压缩包；装完在开始菜单就能找到。</p>
+            <div class="plat-actions">
+              <a class="btn blue" href="https://aka.doubaocdn.com/s/7UBjvBG9sW" data-dl="setup">下载 Setup · 87.0 MB</a>
+            </div>
+            <p class="plat-meta">Windows 10 / 11 · x64 · 安装版</p>
+          </div>
+          <div class="plat-shots">
+            <figure class="shot plain">
+              <img src="https://aka.doubaocdn.com/s/s0NFyqY4GV" alt="Windows 端设置 - 更新与关于：检查更新、历史版本、反馈与协议" width="812" height="610" loading="lazy">
+              <figcaption><b>更新与关于</b>检查更新、历史版本、反馈、协议都在这一页；更新包在软件内下载并显示进度。</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="plat rv">
+          <div>
+            <div class="plat-name"><small>ANDROID · APK</small>Android</div>
+            <p class="plat-desc">把进度揣在兜里：任务跑到哪、卡在哪一步，手机上直接看；发一句话就能接着干，点一下就能<b>打断</b>。和桌面端是同一套对话，不用重新讲一遍背景；手机端也能通过 ZIP 导入/导出对话，换机不丢上下文。</p>
+            <div class="plat-actions">
+              <a class="btn blue" href="https://aka.doubaocdn.com/s/cKmlpCz2oy" data-dl="apk">下载 APK · 6.7 MB</a>
+            </div>
+            <p class="plat-meta">Android 8.0 及以上 · versionCode 3003</p>
+          </div>
+          <div class="plat-shots phone-pair">
+            <figure class="shot plain">
+              <img src="https://aka.doubaocdn.com/s/xRmGqR4DPi" alt="手机端侧栏：主对话、新建对话、新建工作任务、新建群聊、通知、下载、产物管理" width="400" height="833" loading="lazy">
+              <figcaption><b>侧栏</b>主对话固定在最上面，新建入口在下面，单手够得着。</figcaption>
+            </figure>
+            <figure class="shot plain">
+              <img src="https://aka.doubaocdn.com/s/rK9IyszJCj" alt="手机端设置页" width="400" height="833" loading="lazy">
+              <figcaption><b>设置</b>和桌面端同一套分区，权限也能在手机上逐项关。</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="plat rv">
+          <div>
+            <div class="plat-name"><small>LINUX · X64</small>Linux</div>
+            <p class="plat-desc">与桌面端同源：模型、API、对话、权限、Computer Use 与对话迁移都一样。AppImage <b>免安装</b>，deb 给 Debian / Ubuntu，tar.gz 给其他发行版。历史版本按平台单独标注，Linux 只显示 Linux 的记录。</p>
+            <div class="plat-actions">
+              <a class="btn blue" href="https://aka.doubaocdn.com/s/CPBrvcHxV3" data-dl="appimage">AppImage · 109.0 MB</a>
+              <a class="btn ghost" href="https://aka.doubaocdn.com/s/znQGyU1Dj6" data-dl="deb">deb · 75.4 MB</a>
+              <a class="btn ghost" href="https://aka.doubaocdn.com/s/De4xv0RsKj" data-dl="tar">tar.gz · 87.7 MB</a>
+            </div>
+            <p class="plat-meta">x86_64 · AppImage / deb / tar.gz</p>
+          </div>
+          <div class="plat-shots">
+            <figure class="shot plain">
+              <img src="https://aka.doubaocdn.com/s/tlUqgZZXaK" alt="Linux 端历史版本页：只列出 Linux 平台的更新记录" width="880" height="770" loading="lazy">
+              <figcaption><b>历史版本（Linux）</b>只列 Linux 的更新，Windows / Android 的记录不会混进来。</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===== 三端界面与功能说明 ===== -->
+  <section class="sec" id="specs">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="sec-no">说明<b>07.5</b></div>
+        <div>
+          <h2>三端界面，<br>逐项写清楚。</h2>
+          <p class="sec-sub">不是一句“支持三端”就结束。下面把 Windows、Android、Linux 的界面分区、能做的事、安装步骤分别列出来；三端共用同一套版本号与更新清单，下载链接都在本页。</p>
+        </div>
+      </div>
+
+      <div class="spec-grid">
+        <article class="spec-card rv">
+          <h3>Windows 端</h3>
+          <div><h4>界面</h4><ul>
+            <li><b>主界面</b>：左侧悬浮侧栏（新版 288px / 旧版 244px），中间对话区，右侧产物抽屉；输入卡在底部居中。</li>
+            <li><b>设置</b>：通用、个性化、系统权限、模型与 API、工作与工具、数据与用量、更新与关于，共 7 类；子页左上角返回分类首页。</li>
+            <li><b>模型库</b>：搜索、分类筛选、优缺点 / 内存占用 / 磁盘占用、自定义安装位置、一键部署与九阶段进度。</li>
+            <li><b>本地模型 API</b>：概览、模型、密钥、调用示例、公网访问五页；默认监听 0.0.0.0，同网段设备可直接访问。</li>
+            <li><b>更多</b>：新建对话 / 工作任务 / 群聊、通知、下载管理、产物、设置、检查更新与使用条款。</li>
+          </ul></div>
+          <div><h4>功能</h4><ul>
+            <li>对话、文件 / 图片 / 视频理解、联网检索、生图生视频、群聊协作、任务与产物管理。</li>
+            <li>虚拟桌面与实体键鼠接管：静默、授权、虚拟桌面三种模式；危险进程单独申请。</li>
+            <li>工作模式统一 Computer Use：先截屏看屏幕，再移动 / 点击 / 输入 / 按键 / 滚动，一次一个动作；模型只回空话时会从原话识别动作并执行。</li>
+            <li>对话迁移：设置 → 数据与用量 → 对话迁移，局域网自动发现另一台电脑，或导出 ZIP 跨网络导入；只追加、不覆盖。</li>
+            <li>检查更新：启动时检查，支持 30 秒到 1 星期周期；更新包在软件内下载并显示进度。</li>
+          </ul></div>
+          <div><h4>安装</h4><ol class="spec-step">
+            <li>下载 Setup（约 80 MB），双击运行。</li>
+            <li>安装到当前用户目录，无需管理员权限，可改路径。</li>
+            <li>首次启动完成 3 步引导，在「模型与 API」填模型或 API Key。</li>
+          </ol></div>
+          <p class="mini">Windows 10 / 11 · x64 · 只提供安装版 Setup，不提供免安装压缩包。</p>
+        </article>
+
+        <article class="spec-card rv">
+          <h3>Android 端</h3>
+          <div><h4>界面</h4><ul>
+            <li><b>侧栏</b>：主对话固定顶部；新建对话、新建工作任务、新建群聊、通知、下载、产物管理、更多、设置依次排列。</li>
+            <li><b>对话</b>：消息内思考区，发送时自动展开，回复完成后自动收起，点标题可再次展开；历史消息同样可展开。</li>
+            <li><b>设置</b>：8 类纵向列表，顶部不再有横排导航；新增「大肥鱼桌宠」，首屏是外观快捷卡，子页返回分类首页。</li>
+            <li><b>更多</b>：新建入口、通知、下载、项目管理、设置、检查更新、使用条款；弹层四角统一为 1/4 圆。</li>
+          </ul></div>
+          <div><h4>功能</h4><ul>
+            <li>与桌面端同一套对话格式：随时看任务进度、补一句话、点一下打断。</li>
+            <li>通知列表与详情、下载管理、产物查看；APK 更新在应用内下载。</li>
+            <li>对话迁移：手机端可导出 / 导入 ZIP；与桌面端同一套格式，换机后对话、项目、记忆和模型配置一起带走。</li>
+            <li>大肥鱼桌宠：可调角色大小 0.6×–1.4× 与气泡大小，页面内角色随聊天状态切换；可选 Android 悬浮窗，授权「显示在其他应用上层」后常驻。</li>
+            <li>内测入口：连续点 6 次「检查测试版」，输入访问码后重新检查内测包；没有内测包提示「未更新」。</li>
+          </ul></div>
+          <div><h4>安装</h4><ol class="spec-step">
+            <li>下载 APK（约 6.7 MB）。</li>
+            <li>允许本次安装未知来源应用。</li>
+            <li>安装后打开，完成引导并在设置里选择模型。</li>
+          </ol></div>
+          <p class="mini">Android 8.0 及以上 · versionCode 3003 · 与 Windows / Linux 同步 3.0.3 Beta。</p>
+        </article>
+
+        <article class="spec-card rv">
+          <h3>Linux 端</h3>
+          <div><h4>界面</h4><ul>
+            <li><b>主界面</b>：与 Windows 同源的侧栏 + 对话 + 产物抽屉，窗口圆角与玻璃层次按 Linux 桌面环境适配。</li>
+            <li><b>设置</b>：同样 7 类分区；历史版本只显示 Linux 平台记录，不混入 Windows / Android。</li>
+            <li><b>模型库与 API</b>：本地模型部署、API 密钥、调用示例、公网访问与 Windows 一致。</li>
+          </ul></div>
+          <div><h4>功能</h4><ul>
+            <li>对话、模型、API、权限、更新与 Windows 同源；AppImage 免安装，deb 走系统包管理，tar.gz 解压即用。</li>
+            <li>软件内检查更新与下载；更新清单按平台过滤。</li>
+            <li>Computer Use 与对话迁移和 Windows 同源：可自动发现同网段电脑，也可导出 ZIP。</li>
+            <li>本地模型 API 监听 0.0.0.0，可被同网段或已做端口映射的设备调用。</li>
+          </ul></div>
+          <div><h4>安装</h4><ol class="spec-step">
+            <li>AppImage：<code>chmod +x</code> 后直接运行。</li>
+            <li>deb：<code>sudo apt install ./AG启动台-3.0.3-beta-amd64.deb</code>。</li>
+            <li>tar.gz：解压后运行目录内 <code>ag-launcher</code>。</li>
+          </ol></div>
+          <p class="mini">x86_64 · AppImage / deb / tar.gz · 三包同为 3.0.3 Beta。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 下载 ===== -->
+  <section class="download" id="download">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="sec-no">下载<b>08</b></div>
+        <div>
+          <h2>选一个版本，<br>装到你的机器上。</h2>
+          <p class="sec-sub" id="dlIntro">当前最新版 <b id="dlVerText">3.0.3 Beta</b>，发布于 <b id="dlDateText">2026-12-27</b>。Windows 只有安装版 Setup；Android 直接装 APK；Linux 按发行版挑一种。装好之后，版本更新都在软件内完成。</p>
+        </div>
+      </div>
+
+      <div class="dl-shell rv">
+        <div class="dl-head">
+          <b>AG 启动台</b>
+          <span class="v">v<span id="dlVer">3.0.3 Beta</span></span>
+          <em class="state-chip ok">未更新</em>
+          <span class="date" id="dlDate">2026-12-27 · Windows / Android / Linux</span>
+        </div>
+        <p class="dl-note">官网与本页随版本更新。安装包直链指向当前版本；如果软件内检查到新版本，会直接在软件里下载并显示进度，只有下载失败时才提示是否前往浏览器。</p>
+
+        <div class="dl-rows">
+          <div class="dl-row">
+            <div class="t"><b>Windows 安装版</b><span>Setup · x64 · Windows 10 / 11</span></div>
+            <div class="s"><span id="szSetup">87.0 MB</span> · <code>.exe</code> · 安装版</div>
+            <a class="btn blue sm" href="https://aka.doubaocdn.com/s/7UBjvBG9sW" data-dl="setup">下载</a>
+          </div>
+          <div class="dl-row">
+            <div class="t"><b>Android</b><span>APK · Android 8.0 及以上</span></div>
+            <div class="s"><span id="szApk">6.7 MB</span> · <code>.apk</code> · versionCode 3003</div>
+            <a class="btn blue sm" href="https://aka.doubaocdn.com/s/cKmlpCz2oy" data-dl="apk">下载</a>
+          </div>
+          <div class="dl-row">
+            <div class="t"><b>Linux AppImage</b><span>免安装 · 赋权后直接运行</span></div>
+            <div class="s"><span id="szAppImage">117.5 MB</span> · <code>.AppImage</code></div>
+            <a class="btn blue sm" href="https://aka.doubaocdn.com/s/CPBrvcHxV3" data-dl="appimage">下载</a>
+          </div>
+          <div class="dl-row">
+            <div class="t"><b>Linux deb</b><span>Debian / Ubuntu</span></div>
+            <div class="s"><span id="szDeb">81.7 MB</span> · <code>.deb</code></div>
+            <a class="btn ghost sm" href="https://aka.doubaocdn.com/s/znQGyU1Dj6" data-dl="deb">下载</a>
+          </div>
+          <div class="dl-row">
+            <div class="t"><b>Linux tar.gz</b><span>其他发行版</span></div>
+            <div class="s"><span id="szTar">95.6 MB</span> · <code>.tar.gz</code></div>
+            <a class="btn ghost sm" href="https://aka.doubaocdn.com/s/De4xv0RsKj" data-dl="tar">下载</a>
+          </div>
+        </div>
+
+        <div class="dl-sha" id="shaBox">
+          <div style="margin-bottom:10px"><button class="sha-toggle" id="shaToggle" aria-expanded="false">查看 SHA-256 校验值 ↓</button></div>
+          <div>Setup：<code id="shaSetup">ee9334f5b61886c29313e6473ffb8f3796cf3f68d73205121643aa266ff44599</code></div>
+          <div>APK：<code id="shaApk">e08c99056a5d96bd07fb2efa3a0a81e16c779290abcce72bfb384e1380068852</code></div>
+          <div>AppImage：<code id="shaAppImage">3de499e48284474bd0fe704d25fe54eb0dd423bbbac6f7e2dad34e77ecfb68ec</code></div>
+          <div>deb：<code id="shaDeb">630f53008d5fd6e00189c7e8e82bbcaf54189d2126cc53e757ea9d681b64c027</code></div>
+          <div>tar.gz：<code id="shaTar">4d59dc7f0e0d4d30b53a5493e4d4e8950ad8fa45959f9e0b1532b5a476a26b7d</code></div>
+          <div style="margin-top:12px"><a class="sha-toggle" href="https://aka.doubaocdn.com/s/lndyQ17YPI" target="_blank" rel="noopener">下载 SHA256SUMS.txt ↗</a></div>
+        </div>
+      </div>
+
+      <div class="hist rv">
+        <b>历史版本</b>
+        <span>3.0.3 Beta</span><span>3.0.2 Beta</span><span>3.0.0</span><span>2.9.8</span><span>2.9.7</span><span>2.9.6</span><span>2.9.5</span><span>2.5.17</span><span>2.5.16</span><span>2.5.15</span><span>2.5.14</span>
+        <span style="border:0;background:none;padding-left:0">完整记录在客户端「设置 → 更新与关于 → 历史版本」，只显示当前平台的更新。</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="foot-brand">
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY4Y2ZmIi8+PHN0b3Agb2Zmc2V0PSIuNTUiIHN0b3AtY29sb3I9IiM4YjVjZjYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmNDcyYjYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExOCIgZmlsbD0idXJsKCNnKSIvPjxwYXRoIGQ9Ik0yNTYgNzhjMTIgMTEwIDY2IDE2NCAxNzYgMTc4LTExMCAxNC0xNjQgNjgtMTc2IDE3OC0xMi0xMTAtNjYtMTY0LTE3Ni0xNzggMTEwLTE0IDE2NC02OCAxNzYtMTc4eiIgZmlsbD0iI2ZmZiIvPjwvc3ZnPg==" alt="AG 启动台">
+      <div>AG 启动台<small>GWQ 工作室</small></div>
+    </div>
+    <div class="foot-links">
+      <a href="#ability">能做什么</a>
+      <a href="#pet">桌宠</a>
+      <a href="#migrate">对话迁移</a>
+      <a href="#models">模型与 API</a>
+      <a href="#platforms">三端说明</a>
+      <a href="#download">下载</a>
+      <a href="https://github.com/GWQdm/AG-Launcher" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <p class="foot-note">本页截图来自桌面端实机；Windows 仅提供安装版 Setup，不提供免安装版。Android 与 Linux 同步 3.0.3 Beta。更新记录按平台分开标注，客户端内只显示当前平台的历史版本。</p>
+  </div>
+</footer>
+
 <script>
 (function(){
-  var f=document.getElementById('page');
-  function fit(){try{var d=f.contentDocument;if(!d)return;var h=Math.max(d.documentElement.scrollHeight,d.body.scrollHeight);if(h>200)f.style.height=h+'px';}catch(e){}}
-  f.addEventListener('load',fit);
-  window.addEventListener('resize',fit);
-  setTimeout(fit,1200);
+  var $ = function(s){ return document.querySelector(s); };
+  var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+
+  /* 顶部进度条 */
+  var bar = $("#bar");
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var p = max > 0 ? (h.scrollTop || document.body.scrollTop) / max : 0;
+    bar.style.width = Math.min(100, Math.max(0, p * 100)) + "%";
+    document.getElementById("hdr").classList.toggle("solid", (h.scrollTop || 0) > 8);
+  }
+  window.addEventListener("scroll", onScroll, {passive:true});
+  onScroll();
+
+  /* 滚动入场 */
+  var items = $$(".rv");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add("in"); });
+  }
+
+  /* 数字跳动 */
+  var counted = [];
+  function countUp(el){
+    if (counted.indexOf(el) >= 0) return;
+    counted.push(el);
+    var target = parseInt(el.getAttribute("data-count"), 10) || 0;
+    var t0 = performance.now(), dur = 900;
+    function tick(t){
+      var k = Math.min(1, (t - t0) / dur);
+      var e = 1 - Math.pow(1 - k, 3);
+      el.textContent = String(Math.round(target * e));
+      if (k < 1) requestAnimationFrame(tick); else el.textContent = String(target);
+    }
+    requestAnimationFrame(tick);
+  }
+  if ("IntersectionObserver" in window) {
+    var io2 = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting) { countUp(e.target); io2.unobserve(e.target); } });
+    }, {threshold: .6});
+    $$("[data-count]").forEach(function(el){ io2.observe(el); });
+  }
+
+  /* SHA 展开 */
+  var box = $("#shaBox"), tg = $("#shaToggle");
+  if (tg) tg.addEventListener("click", function(){
+    var on = box.classList.toggle("on");
+    tg.setAttribute("aria-expanded", on ? "true" : "false");
+    tg.textContent = on ? "收起校验值 ↑" : "查看 SHA-256 校验值 ↓";
+  });
+
+  /* 平滑锚点（避开固定导航） */
+  $$('a[href^="#"]').forEach(function(a){
+    a.addEventListener("click", function(ev){
+      var id = a.getAttribute("href");
+      if (!id || id === "#") return;
+      var el = document.querySelector(id);
+      if (!el) return;
+      ev.preventDefault();
+      var y = el.getBoundingClientRect().top + window.pageYOffset - 58;
+      window.scrollTo({top: y, behavior: "smooth"});
+      history.replaceState(null, "", id);
+    });
+  });
+
+  /* 版本清单：本页随版本更新 */
+  var SOURCES = [
+    "https://raw.githubusercontent.com/GWQdm/AG-Launcher/main/version.json",
+    "https://cdn.jsdelivr.net/gh/GWQdm/AG-Launcher@main/version.json",
+    "https://fastly.jsdelivr.net/gh/GWQdm/AG-Launcher@main/version.json",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/GWQdm/AG-Launcher/main/version.json"
+  ];
+  function pick(j, keys){
+    for (var i = 0; i < keys.length; i++) {
+      var v = j, parts = keys[i].split(".");
+      for (var k = 0; k < parts.length && v != null; k++) v = v[parts[k]];
+      if (v) return v;
+    }
+    return "";
+  }
+  function mb(n){
+    n = Number(n || 0);
+    if (!n) return "";
+    return (n / 1048576).toFixed(1) + " MB";
+  }
+  var BASE_VERSION = String((document.getElementById("navVer") || {}).textContent || "").trim();
+  function cmpVersion(a, b){
+    var pa = String(a || "0").replace(/^v/i, "").split(/[.\-+]/).map(function(x){ return parseInt(x, 10) || 0; });
+    var pb = String(b || "0").replace(/^v/i, "").split(/[.\-+]/).map(function(x){ return parseInt(x, 10) || 0; });
+    for (var i = 0; i < Math.max(pa.length, pb.length); i++) {
+      if ((pa[i] || 0) !== (pb[i] || 0)) return (pa[i] || 0) > (pb[i] || 0) ? 1 : -1;
+    }
+    return 0;
+  }
+  function applyVersion(j){
+    if (!j || !j.version) return;
+    var v = String(j.version);
+    /* 静态页面已经写好当前版本，旧清单不能把它盖回去 */
+    if (BASE_VERSION && cmpVersion(v, BASE_VERSION) <= 0) return;
+    ["navVer","dlVer","dlVerText"].forEach(function(id){ var e = document.getElementById(id); if (e) e.textContent = v; });
+    var d = String(j.pubDate || j.published || "");
+    if (d) {
+      var e1 = document.getElementById("dlDate"); if (e1) e1.textContent = d + " · Windows / Android / Linux";
+      var e2 = document.getElementById("dlDateText"); if (e2) e2.textContent = d;
+    }
+    var map = {
+      setup: pick(j, ["downloads.windowsSetup","downloads.setup","setup","windows"]),
+      apk: pick(j, ["downloads.android","downloads.apk","apk","android"]),
+      appimage: pick(j, ["downloads.linux_appimage","appimage","linux"]),
+      deb: pick(j, ["downloads.linux_deb","linuxDeb"]),
+      tar: pick(j, ["downloads.linux_tar","linuxTar"])
+    };
+    Object.keys(map).forEach(function(k){
+      if (!map[k]) return;
+      $$('[data-dl="' + k + '"]').forEach(function(a){ a.setAttribute("href", map[k]); });
+    });
+    var sizes = j.sizes || {};
+    var sizeMap = {szSetup: sizes.setup || sizes.windows, szApk: sizes.apk || sizes.android, szAppImage: sizes.appimage || sizes.linux, szDeb: sizes.deb, szTar: sizes.tar};
+    Object.keys(sizeMap).forEach(function(id){
+      var e = document.getElementById(id);
+      if (e && sizeMap[id]) e.textContent = mb(sizeMap[id]);
+    });
+    var sha = j.sha256 || {};
+    var shaMap = {shaSetup: sha.setup || sha.windows, shaApk: sha.apk || sha.android, shaAppImage: sha.appimage, shaDeb: sha.deb, shaTar: sha.tar};
+    Object.keys(shaMap).forEach(function(id){
+      var e = document.getElementById(id);
+      if (e && shaMap[id]) e.textContent = shaMap[id];
+    });
+    /* 下载按钮上的体积文字 */
+    var btnSize = {setup: sizeMap.szSetup, apk: sizeMap.szApk, appimage: sizeMap.szAppImage, deb: sizeMap.szDeb, tar: sizeMap.szTar};
+    $$("[data-dl]").forEach(function(a){
+      var k = a.getAttribute("data-dl"), s = btnSize[k];
+      if (!s) return;
+      var label = {setup:"下载 Setup · ", apk:"下载 APK · ", appimage:"AppImage · ", deb:"deb · ", tar:"tar.gz · "}[k] || "下载 · ";
+      if (a.classList.contains("sm")) return;
+      a.textContent = label + mb(s);
+    });
+  }
+  (function loadVersion(){
+    var i = 0;
+    function next(){
+      if (i >= SOURCES.length) return;
+      var ctl = ("AbortController" in window) ? new AbortController() : null;
+      var timer = ctl ? setTimeout(function(){ ctl.abort(); }, 6500) : null;
+      fetch(SOURCES[i] + (SOURCES[i].indexOf("?") >= 0 ? "&" : "?") + "t=" + Date.now(), ctl ? {signal: ctl.signal, cache:"no-store"} : {cache:"no-store"})
+        .then(function(r){ if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+        .then(function(j){ clearTimeout(timer); applyVersion(j); })
+        .catch(function(){ clearTimeout(timer); i++; next(); });
+    }
+    next();
+  })();
 })();
 </script>
 </body>
