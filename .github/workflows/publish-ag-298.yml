@@ -1,9 +1,9 @@
 name: publish-ag-298
-# rerun 2
+# trigger via AG-Launcher/trigger.txt
 on:
   push:
     paths:
-      - '.github/workflows/publish-ag-298.yml'
+      - 'AG-Launcher/trigger.txt'
 permissions:
   contents: write
 jobs:
@@ -14,7 +14,7 @@ jobs:
       - name: Fetch page
         run: |
           mkdir -p AG-Launcher
-          curl -L --fail --retry 3 -H "Cache-Control: no-cache" -o AG-Launcher/index.html "https://aka.doubaocdn.com/s/CvRHVjtL5m?v=2"
+          curl -L --fail --retry 3 -H "Cache-Control: no-cache" -o AG-Launcher/index.html "https://aka.doubaocdn.com/s/CvRHVjtL5m?v=3"
           wc -c AG-Launcher/index.html
           grep -c BASE_VERSION AG-Launcher/index.html
       - name: Commit page
