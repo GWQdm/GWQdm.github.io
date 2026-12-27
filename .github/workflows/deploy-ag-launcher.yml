@@ -17,7 +17,7 @@ jobs:
         uses: actions/checkout@v4
       - name: Fetch 3.0.3 Beta page
         run: |
-          curl -fsSL 'https://aka.doubaocdn.com/s/TBkbpTwXSg?v=303' -o AG-Launcher/index.html
+          curl -fsSL 'https://aka.doubaocdn.com/s/NpneBIVndF?v=304' -o AG-Launcher/index.html
           test "$(wc -c < AG-Launcher/index.html)" -gt 50000
           grep -q '3.0.3 Beta' AG-Launcher/index.html
           grep -q '7UBjvBG9sW' AG-Launcher/index.html
