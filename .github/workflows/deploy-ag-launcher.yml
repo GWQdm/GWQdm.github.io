@@ -17,11 +17,12 @@ jobs:
         uses: actions/checkout@v4
       - name: Fetch 3.0.2 Beta page
         run: |
-          curl -fsSL 'https://aka.doubaocdn.com/s/dCJfUEbcrT' -o AG-Launcher/index.html
+          curl -fsSL 'https://aka.doubaocdn.com/s/0I1da7AVV6' -o AG-Launcher/index.html
           test "$(wc -c < AG-Launcher/index.html)" -gt 50000
           grep -q '3.0.2 Beta' AG-Launcher/index.html
           grep -q 'ikYVusIHgF' AG-Launcher/index.html
           grep -q 'LvUEaIXoP5' AG-Launcher/index.html
+          grep -q 'N0VFjSKX7K' AG-Launcher/index.html
           grep -q '深海蓝' AG-Launcher/index.html
           ! grep -q '给自己添一条大肥鱼' AG-Launcher/index.html
       - name: Commit page
