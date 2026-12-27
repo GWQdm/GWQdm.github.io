@@ -14,7 +14,7 @@ jobs:
       - name: Fetch page
         run: |
           mkdir -p AG-Launcher
-          curl -L --fail --retry 3 -H "Cache-Control: no-cache" -o AG-Launcher/index.html "https://aka.doubaocdn.com/s/CvRHVjtL5m?v=3"
+          curl -L --fail --retry 3 -o AG-Launcher/index.html "https://aka.doubaocdn.com/s/V1Lvr3gJU6"
           wc -c AG-Launcher/index.html
           grep -c BASE_VERSION AG-Launcher/index.html
       - name: Commit page
