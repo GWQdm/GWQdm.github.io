@@ -13,7 +13,7 @@ jobs:
       - name: Fetch page
         run: |
           mkdir -p AG-Launcher
-          curl -L --fail --retry 3 -o AG-Launcher/index.html "https://aka.doubaocdn.com/s/fsxFUvCOAP"
+          curl -L --fail --retry 3 -o AG-Launcher/index.html "https://aka.doubaocdn.com/s/CvRHVjtL5m"
           wc -c AG-Launcher/index.html
       - name: Commit page
         run: |
