@@ -1,0 +1,23 @@
+name: publish-ag-page
+on:
+  push:
+    paths:
+      - 'AG-Launcher/trigger.txt'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch final page
+        run: |
+          curl -fsSL "https://aka.doubaocdn.com/s/ay8XUSU2UM" -o AG-Launcher/index.html
+      - name: Commit
+        run: |
+          git config user.name GWQdm
+          git config user.email we178113@qq.com
+          git add AG-Launcher/index.html
+          git diff --cached --quiet || git commit -m "Show green updated chip on mobile header"
+          git push
