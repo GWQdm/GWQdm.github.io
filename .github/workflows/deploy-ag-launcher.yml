@@ -12,12 +12,25 @@ permissions:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@v4
       - name: Fetch 3.1.0 page
         run: |
-          curl -fsSL 'https://aka.doubaocdn.com/s/ITIVRcU24Q?v=310' -o AG-Launcher/index.html
+          set -e
+          fetch() {
+            url="$1"; out="$2"
+            for n in 1 2 3 4 5; do
+              echo "fetch $out attempt $n"
+              if timeout 45s curl -fsSL --connect-timeout 12 --max-time 40 --retry 2 --retry-delay 2 "$url&n=$n" -o "$out.tmp"; then
+                mv "$out.tmp" "$out"; return 0
+              fi
+              sleep 2
+            done
+            return 1
+          }
+          fetch 'https://aka.doubaocdn.com/s/ITIVRcU24Q?v=310' AG-Launcher/index.html
           test "$(wc -c < AG-Launcher/index.html)" -gt 50000
           grep -q '3.1.0' AG-Launcher/index.html
           grep -q 'DKarNhOy3i' AG-Launcher/index.html
