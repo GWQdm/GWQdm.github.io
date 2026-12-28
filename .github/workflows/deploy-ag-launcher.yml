@@ -30,7 +30,7 @@ jobs:
             done
             return 1
           }
-          fetch 'https://aka.doubaocdn.com/s/KrencAIYfI?v=312' AG-Launcher/index.html
+          fetch 'https://aka.doubaocdn.com/s/h9gwgnz1Ys?v=312' AG-Launcher/index.html
           test "$(wc -c < AG-Launcher/index.html)" -gt 50000
           grep -q '3.1.2' AG-Launcher/index.html
           grep -q 'Wwlr2DhHgU' AG-Launcher/index.html
