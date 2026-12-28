@@ -15,25 +15,25 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Fetch 3.0.3 Beta page
+      - name: Fetch 3.1.0 page
         run: |
-          curl -fsSL 'https://aka.doubaocdn.com/s/NpneBIVndF?v=304' -o AG-Launcher/index.html
+          curl -fsSL 'https://aka.doubaocdn.com/s/ITIVRcU24Q?v=310' -o AG-Launcher/index.html
           test "$(wc -c < AG-Launcher/index.html)" -gt 50000
-          grep -q '3.0.3 Beta' AG-Launcher/index.html
-          grep -q '7UBjvBG9sW' AG-Launcher/index.html
-          grep -q 'cKmlpCz2oy' AG-Launcher/index.html
-          grep -q 'xXLhJOmVZG' AG-Launcher/index.html
-          grep -q 'lndyQ17YPI' AG-Launcher/index.html
-          grep -q '三端设备控制' AG-Launcher/index.html
-          grep -q 'versionCode 3003' AG-Launcher/index.html
-          grep -q '87.0 MB' AG-Launcher/index.html
-          grep -q '深海蓝' AG-Launcher/index.html
-          ! grep -q '给自己添一条大肥鱼' AG-Launcher/index.html
+          grep -q '3.1.0' AG-Launcher/index.html
+          grep -q 'DKarNhOy3i' AG-Launcher/index.html
+          grep -q 'Cz9P3L0yHg' AG-Launcher/index.html
+          grep -q 'KQVhKCrEnR' AG-Launcher/index.html
+          grep -q '5OU7ywnedq' AG-Launcher/index.html
+          grep -q 'D3HHNS3wU7' AG-Launcher/index.html
+          grep -q 'versionCode 3004' AG-Launcher/index.html
+          grep -q '加密公告' AG-Launcher/index.html
+          grep -q '只做部署' AG-Launcher/index.html
+          ! grep -q '7UBjvBG9sW' AG-Launcher/index.html
       - name: Commit page
         run: |
           git config user.name 'GWQdm'
           git config user.email 'GWQdm@users.noreply.github.com'
           git add AG-Launcher/index.html
           if git diff --cached --quiet; then echo 'no change'; exit 0; fi
-          git commit -m 'Publish AG Launcher 3.0.3 Beta page'
+          git commit -m 'Publish AG Launcher 3.1.0 page'
           git push
