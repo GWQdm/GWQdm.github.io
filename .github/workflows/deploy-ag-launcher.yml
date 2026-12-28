@@ -1,4 +1,4 @@
-name: Deploy AG Launcher page
+name: Deploy AG Launcher page 3.1.1
 
 on:
   push:
@@ -16,7 +16,7 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Fetch 3.1.0 page
+      - name: Fetch 3.1.1 page
         run: |
           set -e
           fetch() {
@@ -30,23 +30,27 @@ jobs:
             done
             return 1
           }
-          fetch 'https://aka.doubaocdn.com/s/ITIVRcU24Q?v=310' AG-Launcher/index.html
+          fetch 'https://aka.doubaocdn.com/s/yVz0sxWsyL?v=311' AG-Launcher/index.html
           test "$(wc -c < AG-Launcher/index.html)" -gt 50000
-          grep -q '3.1.0' AG-Launcher/index.html
-          grep -q 'DKarNhOy3i' AG-Launcher/index.html
-          grep -q 'Cz9P3L0yHg' AG-Launcher/index.html
-          grep -q 'KQVhKCrEnR' AG-Launcher/index.html
-          grep -q '5OU7ywnedq' AG-Launcher/index.html
-          grep -q 'D3HHNS3wU7' AG-Launcher/index.html
-          grep -q 'versionCode 3004' AG-Launcher/index.html
+          grep -q '3.1.1' AG-Launcher/index.html
+          grep -q '4F78LwfUth' AG-Launcher/index.html
+          grep -q 'rLU8cbZn6j' AG-Launcher/index.html
+          grep -q '8oxwlqZnbM' AG-Launcher/index.html
+          grep -q 'KKPBC5MtBM' AG-Launcher/index.html
+          grep -q 'csQ9VM8ftp' AG-Launcher/index.html
+          grep -q 'OZFAsmtFpG' AG-Launcher/index.html
+          grep -q '4Wm4vC5xyE' AG-Launcher/index.html
+          grep -q 'abSUUh8ZR4' AG-Launcher/index.html
+          grep -q 'versionCode 3005' AG-Launcher/index.html
           grep -q '加密公告' AG-Launcher/index.html
           grep -q '只做部署' AG-Launcher/index.html
-          ! grep -q '7UBjvBG9sW' AG-Launcher/index.html
+          grep -q '外部' AG-Launcher/index.html
+          ! grep -q 'DKarNhOy3i' AG-Launcher/index.html
       - name: Commit page
         run: |
           git config user.name 'GWQdm'
           git config user.email 'GWQdm@users.noreply.github.com'
           git add AG-Launcher/index.html
           if git diff --cached --quiet; then echo 'no change'; exit 0; fi
-          git commit -m 'Publish AG Launcher 3.1.0 page'
+          git commit -m 'Publish AG Launcher 3.1.1 page'
           git push
