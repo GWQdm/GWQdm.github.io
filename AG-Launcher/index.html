@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AG 启动台 3.1.2 · 把电脑交给 AG</title>
+<title>AG 启动台 3.1.3 · 把电脑交给 AG</title>
 <meta name="description" content="AG 启动台是跑在本机的桌面智能体：176 个本地模型整理、139 个可一键部署、PC 桌面宠物、本地模型 API、虚拟桌面与键鼠接管、Windows / Android / Linux 三端同步。">
 <meta name="theme-color" content="#f2f2ee">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY4Y2ZmIi8+PHN0b3Agb2Zmc2V0PSIuNTUiIHN0b3AtY29sb3I9IiM4YjVjZjYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmNDcyYjYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExOCIgZmlsbD0idXJsKCNnKSIvPjxwYXRoIGQ9Ik0yNTYgNzhjMTIgMTEwIDY2IDE2NCAxNzYgMTc4LTExMCAxNC0xNjQgNjgtMTc2IDE3OC0xMi0xMTAtNjYtMTY0LTE3Ni0xNzggMTEwLTE0IDE2NC02OCAxNzYtMTc4eiIgZmlsbD0iI2ZmZiIvPjwvc3ZnPg==">
@@ -364,7 +364,7 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
       <a href="#download">下载</a>
     </nav>
     <div class="nav-cta">
-      <span class="ver-chip"><span class="ver-text">最新 <b id="navVer">3.1.2</b></span><em class="state-chip ok">未更新</em></span>
+      <span class="ver-chip"><span class="ver-text">最新 <b id="navVer">3.1.3</b></span><em class="state-chip ok">未更新</em></span>
       <a class="btn blue" href="#download">下载
         <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v8m0 0l3.2-3.2M8 10L4.8 6.8M3 13h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
       </a>
@@ -378,11 +378,11 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
     <div class="wrap">
       <div class="hero-grid">
         <div>
-          <p class="kicker"><i></i>AG 启动台 · 本地优先的桌面智能体 · 3.1.2 正式版</p>
+          <p class="kicker"><i></i>AG 启动台 · 本地优先的桌面智能体 · 3.1.3 正式版</p>
           <h1>把电脑<br>交给 <em>AG</em>。</h1>
-          <p class="lead">AG 启动台跑在你自己的机器上。能读文件、看图片和视频、开一个虚拟桌面、接管鼠标键盘，也能把 <b>176 个本地模型</b>整理好，其中 139 个能一键部署，让这台电脑随时当 API 服务器用。3.1.2 正式版把每天的界面体验改顺手：<b>全部弹窗统一为居中悬浮的四角全圆卡片</b>，不再贴底、不再有下方直角，桌面 20px、手机 18px 圆角，浅色深色一致；<b>「PIlten 开发者计划」等加密公告只进入通知列表</b>，启动时不再直接弹窗打断，通知详情里的网址仍可点击直达内置浏览器。公告在 GitHub 上仍然只是 AES-256-GCM 乱码密文，启动台内置密钥本地解密，按界面语言从 18 种译文里离线取用，不调用 AI、不配 API；手机版本地 AI 大模型部署（仅部署）、内置浏览器「外部」键与 3.0.1–3.1.1 的全部能力一并保留。</p>
+          <p class="lead">AG 启动台跑在你自己的机器上。能读文件、看图片和视频、开一个虚拟桌面、接管鼠标键盘，也能把 <b>176 个本地模型</b>整理好，其中 139 个能一键部署，让这台电脑随时当 API 服务器用。3.1.3 正式版把 llama.cpp 本地推理引擎直接内置进安卓主安装包（arm64-v8a）：下载安装 AG 启动台后，不用再单独下载运行环境 APK，进入「本地模型库」就能看到「本地推理引擎就绪 · 已内置」，选一个轻量模型一键部署后自动接入聊天模型列表，离线也能直接对话；推理服务只监听本机 127.0.0.1:11434，模型经应用内部只读 Provider 读取，不上传云端。Windows / Linux 同步 3.1.3；3.1.2 的全部弹窗居中圆角、加密公告只进通知，3.1.1 的公告链接直达浏览器与「外部」键，3.1.0 的手机版本地模型部署（仅部署）全部保留。</p>
           <div class="hero-actions">
-            <a class="btn blue" href="#download">下载最新版 3.1.2</a>
+            <a class="btn blue" href="#download">下载最新版 3.1.3</a>
             <a class="btn ghost" href="#ability">先看看它能做什么</a>
           </div>
           <p class="hero-meta">
@@ -541,7 +541,7 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
       <div class="sec-head rv">
         <div class="sec-no">桌宠<b>03</b></div>
         <div>
-          <p class="pet-kicker">AG 启动台 3.1.2 · 桌宠与设备控制</p>
+          <p class="pet-kicker">AG 启动台 3.1.3 · 桌宠与设备控制</p>
           <h2>她不是一张贴纸。<br>任务到哪，她就到哪。</h2>
           <p class="sec-sub">大肥鱼是 AG 启动台内置的深海蓝鲸鱼女仆：电脑端有独立悬浮窗，手机端默认待在聊天页右下角，也可以申请「显示在其他应用上层」后常驻桌面。她跟着 Agent 的真实事件切换<b>思考、执行、等待授权、完成、出错</b>。<b>默认不读取屏幕</b>；只有在设置里打开「主动看屏幕」并授权「屏幕读取」后，才会在没有指令、没有任务的空闲时随机看一眼桌面，主动陪你说一句话，不读密码、聊天和邮件内容，也不替你点「允许」。</p>
         </div>
@@ -688,39 +688,39 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
     </div>
   </section>
 
-  <!-- ===== 3.1.2 新增：全部弹窗统一圆角卡片 + 加密公告只进通知 ===== -->
+  <!-- ===== 3.1.3 新增：安卓内置 llama.cpp 本地推理引擎，部署后离线对话 ===== -->
   <section class="sec" id="notice">
     <div class="wrap">
       <div class="sec-head rv">
-        <div class="sec-no">新增<b>3.1.2</b></div>
+        <div class="sec-no">新增<b>3.1.3</b></div>
         <div>
-          <h2>弹窗都圆了，<br>公告进通知。</h2>
-          <p class="sec-sub">3.1.2 把两件天天会遇到的事改顺手：<b>全部弹窗统一为居中悬浮的四角全圆卡片</b>，不再从底部贴边弹出、不再出现下方直角，桌面 20px、手机 18px，浅色深色一致；<b>「PIlten 开发者计划」等加密公告只进入「通知」列表</b>，启动和检查更新时不再直接弹窗打断，未读时显示红点，通知详情里的网址仍可点击直达内置浏览器。GitHub 上的公告仍然是只有启动台看得懂的 AES-256-GCM 乱码密文，18 种界面语言离线直出，不调用 AI、不配置 API。</p>
+          <h2>手机本地跑模型，<br>引擎直接内置。</h2>
+          <p class="sec-sub">3.1.3 正式版把 <b>llama.cpp 本地推理引擎直接内置进 AG 启动台安卓主安装包</b>（arm64-v8a），下载安装 AG 启动台后<b>不再需要单独下载运行环境 APK</b>。进入「模型与 API → 本地模型库」即显示「本地推理引擎就绪 · 已内置 · 引擎版本 1.0.0」；选一个轻量模型一键部署，完成后自动接入聊天模型列表，离线也能直接对话。推理前台服务只监听本机 127.0.0.1:11434，模型文件通过应用内部只读 Provider 读取，模型与对话都不上传云端。</p>
         </div>
       </div>
 
       <div class="cap-grid">
         <figure class="shot rv">
-          <img src="https://aka.doubaocdn.com/s/SBOAjNeMUt" alt="AG 启动台 3.1.2 统一弹窗：桌面端「更多」居中悬浮、四角全圆的圆角卡片" width="1280" height="800" loading="lazy">
-          <figcaption><b>统一圆角弹窗 · 桌面「更多」实测</b>居中悬浮、四角全圆，带描边与柔和投影；不再贴底，也没有下方的直角边。</figcaption>
+          <img src="https://aka.doubaocdn.com/s/Ahu0bJQLNG" alt="AG 启动台 3.1.3 手机端本地模型库：本地推理引擎就绪、已内置、引擎版本 1.0.0，没有下载引擎按钮" width="824" height="1720" loading="lazy">
+          <figcaption><b>本地模型库 · 引擎已内置（手机端）</b>顶部卡片显示「本地推理引擎就绪 · 已内置 · 引擎版本 1.0.0 · 随主安装包内置 · 按需启动」，不再出现「下载运行环境」按钮。</figcaption>
         </figure>
         <div class="rv d1">
           <div class="api-copy" style="gap:18px">
             <div style="border-top-color:var(--line)">
-              <h3 style="font-size:16px">所有弹窗同一套样式</h3>
-              <p style="color:#55555c">「更多」、设置项、模型选择、下载管理、权限确认等 58 处主弹层，连同模型与算力面板、关闭确认、安全校验卡片，全部改成居中悬浮的四角全圆卡片。</p>
+              <h3 style="font-size:16px">引擎随主 APK 一起安装</h3>
+              <p style="color:#55555c">libllama.so、libggml*.so、libc++_shared.so 与 JNI 桥直接打进 AG 启动台主 APK；打开应用、进入本地模型库，卡片直接显示「已内置 · 引擎版本 1.0.0」。</p>
             </div>
             <div style="border-top-color:var(--line)">
-              <h3 style="font-size:16px">桌面 20px · 手机 18px 圆角</h3>
-              <p style="color:#55555c">浅色与深色、桌面与手机使用同一套圆角、描边与遮罩；长内容在卡片内部滚动，底栏按钮与内容一起保持圆角。</p>
+              <h3 style="font-size:16px">部署完成，自动接入聊天</h3>
+              <p style="color:#55555c">选择通义千问 3 · 0.6B、通义千问 3 · 1.7B 等适合手机的轻量模型，一键部署到手机本机存储；完成后自动出现在聊天页模型列表里，选它就能对话。</p>
             </div>
             <div style="border-top-color:var(--line)">
-              <h3 style="font-size:16px">公告不再弹窗，只进通知</h3>
-              <p style="color:#55555c">启动检查与手动检查更新时，公告只写入「通知」列表并显示未读红点；标题与正文按用户原文逐字展示，不再在启动时弹出来打扰。</p>
+              <h3 style="font-size:16px">本机前台服务，只监听 127.0.0.1</h3>
+              <p style="color:#55555c">首次使用本地模型时自动启动内置推理服务，也可在卡片里手动启动；服务以安卓前台服务运行，只监听本机 127.0.0.1:11434，不向局域网或公网开放。</p>
             </div>
             <div style="border-top-color:var(--line)">
-              <h3 style="font-size:16px">网址仍可点击，外部键保留</h3>
-              <p style="color:#55555c">通知详情里保留蓝色可点击网址与「查看详情」按钮，点击后直接进入 AG 内置浏览器；内置浏览器底栏「外部」键仍可一键切到系统默认浏览器。</p>
+              <h3 style="font-size:16px">离线推理，不调用云端 API</h3>
+              <p style="color:#55555c">聊天请求由安卓原生通道转发到本机内置引擎，模型文件通过应用内部只读 Provider 读取，不对外暴露；推理全程在本机完成，模型与对话都不上传云端。</p>
             </div>
           </div>
         </div>
@@ -728,40 +728,51 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
 
       <div class="plat-shots two rv" style="margin-top:12px">
         <figure class="shot">
-          <img src="https://aka.doubaocdn.com/s/oiLlZEO6bN" alt="AG 启动台 3.1.2 手机端通知列表：PIlten 开发者计划写入通知并显示未读红点" width="412" height="860" loading="lazy">
-          <figcaption><b>通知列表 · 公告只进通知（手机端）</b>未读红点提示有新公告；标题与正文预览来自 notice.dat 解密，启动时不再直接弹窗。</figcaption>
+          <img src="https://aka.doubaocdn.com/s/g1I1nEESz3" alt="AG 启动台 3.1.3 手机端设置 → 模型与 API：本地模型标签显示内置引擎已就绪" width="824" height="1720" loading="lazy">
+          <figcaption><b>设置 → 模型与 API（手机端）</b>本地模型入口直接显示「内置引擎已就绪」，说明文字已改为「手机端已内置本地推理引擎，不需要再单独下载运行环境」。</figcaption>
         </figure>
         <figure class="shot">
-          <img src="https://aka.doubaocdn.com/s/3bud4b9RC2" alt="AG 启动台 3.1.2 桌面端通知详情：PIlten 开发者计划原文，蓝色可点击网址与查看详情按钮" width="1280" height="800" loading="lazy">
-          <figcaption><b>通知详情 · 网址直达内置浏览器（桌面端）</b>公告原文逐字展示；蓝色网址与「查看详情」按钮都能直接进入内置浏览器打开。</figcaption>
+          <img src="https://aka.doubaocdn.com/s/IP9xa8OycY" alt="AG 启动台 3.1.3 手机端聊天页：内置本地推理引擎离线回答" width="824" height="1720" loading="lazy">
+          <figcaption><b>内置引擎的聊天回答（手机端）</b>在聊天页选择本地模型发送消息，本机内置引擎经 127.0.0.1:11434 返回回答，全程离线。</figcaption>
         </figure>
       </div>
 
       <div class="cap-grid deploy-grid">
         <figure class="shot rv">
-          <img src="https://aka.doubaocdn.com/s/gDOrYBy5Vq" alt="AG 启动台 3.1.2 手机端模型与算力面板：居中悬浮的四角全圆卡片" width="412" height="860" loading="lazy">
-          <figcaption><b>模型与算力 · 居中圆角卡片（手机端）</b>原左侧贴边面板改为居中悬浮卡片，18px 圆角；浅色、深色与桌面端保持一致。</figcaption>
+          <img src="https://aka.doubaocdn.com/s/zLUaApvnTg" alt="AG 启动台 3.1.3 手机端部署通义千问 3 · 0.6B 模型：显示下载进度" width="824" height="1720" loading="lazy">
+          <figcaption><b>选择轻量模型 · 一键部署（手机端）</b>模型文件下载到手机本机存储，卡片与进度实时显示；支持后台、取消续传与删除。</figcaption>
         </figure>
         <div class="rv d1">
           <div class="api-copy" style="gap:18px">
             <div style="border-top-color:var(--line)">
-              <h3 style="font-size:16px">不止「更多」一个弹窗</h3>
-              <p style="color:#55555c">模型与算力面板从左侧贴边改成居中悬浮；关闭确认、安全校验卡片也换成同一套四角全圆样式与遮罩。</p>
+              <h3 style="font-size:16px">内置引擎不需要配置 API</h3>
+              <p style="color:#55555c">手机端本地模型只做「部署 + 离线使用」，不需要填写 API 地址、密钥或模型参数；推理引擎是应用的一部分，不是外部服务。</p>
             </div>
             <div style="border-top-color:var(--line)">
-              <h3 style="font-size:16px">GitHub 上依旧只有乱码密文</h3>
-              <p style="color:#55555c">公告内容用 AES-256-GCM 加密后以 base64 单行存放（notice.dat），密钥内置在启动台里；网页和其他人看到的只是无法读懂的字符串。</p>
+              <h3 style="font-size:16px">部署完成自动进入模型列表</h3>
+              <p style="color:#55555c">部署完成后，本地模型库卡片提示「已接入 1 个本地模型，可在聊天页的模型列表中选择使用」，返回聊天页即可选它发消息。</p>
             </div>
             <div style="border-top-color:var(--line)">
-              <h3 style="font-size:16px">18 种界面语言，离线直出</h3>
-              <p style="color:#55555c">密文里预置 18 种语言译文，启动台按用户当前选择的界面语言直接取用；不调用 AI、不需要配置任何 API，断网也能显示已拉取到的公告。</p>
+              <h3 style="font-size:16px">支持 64 位（arm64-v8a）安卓设备</h3>
+              <p style="color:#55555c">内置原生推理库按 arm64-v8a 打包；Android 8.0 及以上、64 位安卓手机可直接安装 3.1.3 APK，旧版 32 位设备无法安装此包。</p>
             </div>
             <div style="border-top-color:var(--line)">
-              <h3 style="font-size:16px">3.1.0 / 3.1.1 能力全部保留</h3>
-              <p style="color:#55555c">手机版本地 AI 大模型部署（只做部署，不提供配置与 API）、三端设备控制、大肥鱼六状态桌宠、屏幕四边跑马灯、公告网址点击与内置浏览器「外部」键都继续可用。</p>
+              <h3 style="font-size:16px">3.1.2 / 3.1.1 / 3.1.0 能力全部保留</h3>
+              <p style="color:#55555c">全部弹窗居中悬浮四角全圆、加密公告只进通知、公告链接直达内置浏览器与「外部」键、大肥鱼六状态桌宠、屏幕四边跑马灯、三端设备控制都继续可用。</p>
             </div>
           </div>
         </div>
+      </div>
+
+      <div class="plat-shots two rv" style="margin-top:12px">
+        <figure class="shot">
+          <img src="https://aka.doubaocdn.com/s/QwV0gu0qcH" alt="AG 启动台 3.1.3 手机端模型部署完成：已接入 1 个本地模型，可在聊天页的模型列表中选择" width="824" height="1720" loading="lazy">
+          <figcaption><b>部署完成 · 已接入 1 个本地模型（手机端）</b>引擎就绪卡片下方提示已接入，返回聊天页的模型列表即可选择，本地模型库入口显示「已部署 1 个」。</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="https://aka.doubaocdn.com/s/kdGJbIPXyP" alt="AG 启动台 3.1.3 手机端聊天页：已选中本地模型，可发送消息" width="824" height="1720" loading="lazy">
+          <figcaption><b>聊天页选中本地模型（手机端）</b>本地模型与云端模型并列在同一个模型列表里；选中后无需联网即可发送消息。</figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -779,6 +790,7 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
 
       <div class="safe-grid">
         <ul class="safe-list rv">
+          <li><span class="n">3.1.3</span><div><b>安卓内置 llama.cpp 推理引擎</b><p>本地推理引擎直接打进 Android 主 APK（arm64-v8a），不再单独下载运行环境 APK；进入本地模型库即显示「本地推理引擎就绪 · 已内置 · 引擎版本 1.0.0」，部署通义千问 3 · 0.6B / 1.7B 等轻量模型后自动接入聊天模型列表，离线也能直接对话；推理前台服务只监听 127.0.0.1:11434，模型经应用内部只读 Provider 读取，不上传云端。</p></div></li>
           <li><span class="n">3.1.2</span><div><b>弹窗全部居中圆角 + 公告只进通知</b><p>全部弹窗统一成居中悬浮的四角全圆卡片（桌面 20px、手机 18px），不再贴底或出现下方直角；「更多」、设置项、下载管理、权限确认、模型与算力面板、关闭确认与安全校验全部覆盖。「PIlten 开发者计划」等加密公告改为只进入通知列表，不再启动弹窗；通知详情里的网址仍可点击直达内置浏览器，「外部」键保留。</p></div></li>
           <li><span class="n">3.1.1</span><div><b>公告链接直达浏览器 + 外部键</b><p>公告正文里的网址自动变成可点击链接，点击后关闭公告并直接进入内置浏览器；内置浏览器底栏新增「外部」键，Windows / Linux / Android 都能一键调用系统默认浏览器打开当前网址。首个正式公告已通过加密通道发出，18 种界面语言离线显示，不调用 AI、不配置 API。</p></div></li>
           <li><span class="n">3.1.0</span><div><b>加密公告与手机版本地部署</b><p>公告在 GitHub 上只存一段 AES-256-GCM 乱码密文，启动台内置密钥在本地解密，再按当前界面语言选用密文里预置的 18 种译文——不调用 AI，也不需要配置 API。手机版新增本地模型库（仅部署）：8 个轻量 Ollama 模型直接下载到手机本机存储，不提供模型配置与 API 服务。</p></div></li>
@@ -823,7 +835,7 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
             <div class="plat-name"><small>WINDOWS · X64</small>Windows</div>
             <p class="plat-desc">完整能力都在这里：<b>虚拟桌面</b>、<b>实体键鼠接管</b>、<b>Computer Use 工作模式</b>、系统权限开关、软件内更新。设置里还能做<b>对话迁移</b>：同网段自动发现，或导出 ZIP 拷到另一台电脑。只提供安装版 Setup，不做免安装压缩包；装完在开始菜单就能找到。</p>
             <div class="plat-actions">
-              <a class="btn blue" href="https://aka.doubaocdn.com/s/Wwlr2DhHgU" data-dl="setup">下载 Setup · 87.1 MB</a>
+              <a class="btn blue" href="https://aka.doubaocdn.com/s/CAXvV49Aa7" data-dl="setup">下载 Setup · 86.9 MB</a>
             </div>
             <p class="plat-meta">Windows 10 / 11 · x64 · 安装版</p>
           </div>
@@ -838,11 +850,11 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
         <div class="plat rv">
           <div>
             <div class="plat-name"><small>ANDROID · APK</small>Android</div>
-            <p class="plat-desc">把进度揣在兜里：任务跑到哪、卡在哪一步，手机上直接看；发一句话就能接着干，点一下就能<b>打断</b>。和桌面端是同一套对话，不用重新讲一遍背景；手机端也能通过 ZIP 导入/导出对话，换机不丢上下文。3.1.0 新增<b>本地 AI 大模型部署（仅部署）</b>：把 8 个轻量 Ollama 模型下载到手机本机存储，不提供配置与 API。3.1.1 起内置浏览器底栏新增<b>「外部」键</b>，公告网址点击后直接进内置浏览器，再点「外部」交给手机系统浏览器。3.1.2 起<b>全部弹窗改为居中悬浮四角全圆卡片</b>，加密公告只进入通知列表，不再启动时直接弹窗。</p>
+            <p class="plat-desc">把进度揣在兜里：任务跑到哪、卡在哪一步，手机上直接看；发一句话就能接着干，点一下就能<b>打断</b>。和桌面端是同一套对话，不用重新讲一遍背景；手机端也能通过 ZIP 导入/导出对话，换机不丢上下文。3.1.0 新增<b>本地 AI 大模型部署（仅部署）</b>：把 8 个轻量 Ollama 模型下载到手机本机存储，不提供配置与 API。3.1.1 起内置浏览器底栏新增<b>「外部」键</b>，公告网址点击后直接进内置浏览器，再点「外部」交给手机系统浏览器。3.1.2 起<b>全部弹窗改为居中悬浮四角全圆卡片</b>，加密公告只进入通知列表，不再启动时直接弹窗。3.1.3 正式版把 <b>llama.cpp 本地推理引擎直接内置进主安装包</b>（arm64-v8a），不再需要下载独立引擎 APK；部署轻量模型后可在聊天页直接离线对话。</p>
             <div class="plat-actions">
-              <a class="btn blue" href="https://aka.doubaocdn.com/s/pWr5hMndqV" data-dl="apk">下载 APK · 6.7 MB</a>
+              <a class="btn blue" href="https://aka.doubaocdn.com/s/7na05IjUVJ" data-dl="apk">下载 APK · 11.0 MB</a>
             </div>
-            <p class="plat-meta">Android 8.0 及以上 · versionCode 3006</p>
+            <p class="plat-meta">Android 8.0 及以上 · versionCode 3008</p>
           </div>
           <div class="plat-shots phone-pair">
             <figure class="shot plain">
@@ -861,9 +873,9 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
             <div class="plat-name"><small>LINUX · X64</small>Linux</div>
             <p class="plat-desc">与桌面端同源：模型、API、对话、权限、Computer Use 与对话迁移都一样。AppImage <b>免安装</b>，deb 给 Debian / Ubuntu，tar.gz 给其他发行版。历史版本按平台单独标注，Linux 只显示 Linux 的记录。</p>
             <div class="plat-actions">
-              <a class="btn blue" href="https://aka.doubaocdn.com/s/LzoNpsyM4q" data-dl="appimage">AppImage · 117.5 MB</a>
-              <a class="btn ghost" href="https://aka.doubaocdn.com/s/OVzGmtICYr" data-dl="deb">deb · 81.8 MB</a>
-              <a class="btn ghost" href="https://aka.doubaocdn.com/s/PzGwfa6h0z" data-dl="tar">tar.gz · 110.9 MB</a>
+              <a class="btn blue" href="https://aka.doubaocdn.com/s/sda7zUmaoD" data-dl="appimage">AppImage · 117.5 MB</a>
+              <a class="btn ghost" href="https://aka.doubaocdn.com/s/OglaaF07lo" data-dl="deb">deb · 81.4 MB</a>
+              <a class="btn ghost" href="https://aka.doubaocdn.com/s/MdLVLVW1Vp" data-dl="tar">tar.gz · 110.9 MB</a>
             </div>
             <p class="plat-meta">x86_64 · AppImage / deb / tar.gz</p>
           </div>
@@ -930,17 +942,17 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
             <li>通知列表与详情、下载管理、产物查看；APK 更新在应用内下载。</li>
             <li>对话迁移：手机端可导出 / 导入 ZIP；与桌面端同一套格式，换机后对话、项目、记忆和模型配置一起带走。</li>
             <li>大肥鱼桌宠：可调角色大小 0.6×–1.4× 与气泡大小，页面内角色随聊天状态切换；可选 Android 悬浮窗，授权「显示在其他应用上层」后常驻。</li>
-            <li>本地 AI 大模型部署（仅部署）：设置 → 模型与 API → 本地模型 → 打开本地模型库（仅部署），内置 Qwen3 / Qwen2.5 / DeepSeek-R1 / Llama 3.2 / Gemma 2 共 8 个轻量模型，显示进度、可后台、可取消续传、可删除；只部署到手机存储，不提供模型配置、API 与密钥。</li>
+            <li>本地 AI 大模型部署与离线对话：设置 → 模型与 API → 本地模型库，内置 llama.cpp 推理引擎（版本 1.0.0，已随主安装包内置，无需再下载运行环境 APK）；可选 Qwen3 / Qwen2.5 / DeepSeek-R1 / Llama 3.2 / Gemma 2 等轻量模型部署到手机本机存储，显示进度、可后台、可取消续传、可删除。部署完成后自动接入聊天模型列表，直接离线对话；不提供外部模型配置、API 与密钥，模型与对话不上传云端。</li>
             <li>加密公告：与桌面端同一套密文和解密逻辑，按手机当前选择的界面语言显示对应译文；3.1.2 起只进入通知列表，不再启动弹窗，通知详情里的网址可点击直接进入内置浏览器。</li>
             <li>内置浏览器「外部」键：底栏提供「外部」按钮，点击通过 Android 系统浏览器（ACTION_VIEW）打开当前网址。</li>
             <li>内测入口：连续点 6 次「检查测试版」，输入访问码后重新检查内测包；没有内测包提示「未更新」。</li>
           </ul></div>
           <div><h4>安装</h4><ol class="spec-step">
-            <li>下载 APK（约 6.7 MB，versionCode 3006）。</li>
+            <li>下载 APK（约 11.0 MB，versionCode 3008，内置推理引擎，arm64-v8a 64 位）。</li>
             <li>允许本次安装未知来源应用。</li>
             <li>安装后打开，完成引导并在设置里选择模型。</li>
           </ol></div>
-          <p class="mini">Android 8.0 及以上 · versionCode 3006 · 与 Windows / Linux 同步 3.1.2。</p>
+          <p class="mini">Android 8.0 及以上 · versionCode 3008 · 与 Windows / Linux 同步 3.1.3。</p>
         </article>
 
         <article class="spec-card rv">
@@ -960,10 +972,10 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
           </ul></div>
           <div><h4>安装</h4><ol class="spec-step">
             <li>AppImage：<code>chmod +x</code> 后直接运行。</li>
-            <li>deb：<code>sudo apt install ./AG启动台-3.1.2-amd64.deb</code>。</li>
+            <li>deb：<code>sudo apt install ./AG启动台-3.1.3-amd64.deb</code>。</li>
             <li>tar.gz：解压后运行目录内 <code>ag-launcher</code>。</li>
           </ol></div>
-          <p class="mini">x86_64 · AppImage / deb / tar.gz · 三包同为 3.1.2。</p>
+          <p class="mini">x86_64 · AppImage / deb / tar.gz · 三包同为 3.1.3。</p>
         </article>
       </div>
     </div>
@@ -976,44 +988,44 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
         <div class="sec-no">下载<b>08</b></div>
         <div>
           <h2>选一个版本，<br>装到你的机器上。</h2>
-          <p class="sec-sub" id="dlIntro">当前最新版 <b id="dlVerText">3.1.2</b>，发布于 <b id="dlDateText">2026-12-28</b>。Windows 只有安装版 Setup；Android 直接装 APK；Linux 按发行版挑一种。装好之后，版本更新都在软件内完成。</p>
+          <p class="sec-sub" id="dlIntro">当前最新版 <b id="dlVerText">3.1.3</b>，发布于 <b id="dlDateText">2026-12-29</b>。Windows 只有安装版 Setup；Android 直接装 APK；Linux 按发行版挑一种。装好之后，版本更新都在软件内完成。</p>
         </div>
       </div>
 
       <div class="dl-shell rv">
         <div class="dl-head">
           <b>AG 启动台</b>
-          <span class="v">v<span id="dlVer">3.1.2</span></span>
+          <span class="v">v<span id="dlVer">3.1.3</span></span>
           <em class="state-chip ok">未更新</em>
-          <span class="date" id="dlDate">2026-12-28 · Windows / Android / Linux</span>
+          <span class="date" id="dlDate">2026-12-29 · Windows / Android / Linux</span>
         </div>
         <p class="dl-note">官网与本页随版本更新。安装包直链指向当前版本；如果软件内检查到新版本，会直接在软件里下载并显示进度，只有下载失败时才提示是否前往浏览器。</p>
 
         <div class="dl-rows">
           <div class="dl-row">
             <div class="t"><b>Windows 安装版</b><span>Setup · x64 · Windows 10 / 11</span></div>
-            <div class="s"><span id="szSetup">87.1 MB</span> · <code>.exe</code> · 安装版</div>
-            <a class="btn blue sm" href="https://aka.doubaocdn.com/s/Wwlr2DhHgU" data-dl="setup">下载</a>
+            <div class="s"><span id="szSetup">86.9 MB</span> · <code>.exe</code> · 安装版</div>
+            <a class="btn blue sm" href="https://aka.doubaocdn.com/s/CAXvV49Aa7" data-dl="setup">下载</a>
           </div>
           <div class="dl-row">
             <div class="t"><b>Android</b><span>APK · Android 8.0 及以上</span></div>
-            <div class="s"><span id="szApk">6.7 MB</span> · <code>.apk</code> · versionCode 3006</div>
-            <a class="btn blue sm" href="https://aka.doubaocdn.com/s/pWr5hMndqV" data-dl="apk">下载</a>
+            <div class="s"><span id="szApk">11.0 MB</span> · <code>.apk</code> · versionCode 3008</div>
+            <a class="btn blue sm" href="https://aka.doubaocdn.com/s/7na05IjUVJ" data-dl="apk">下载</a>
           </div>
           <div class="dl-row">
             <div class="t"><b>Linux AppImage</b><span>免安装 · 赋权后直接运行</span></div>
             <div class="s"><span id="szAppImage">117.5 MB</span> · <code>.AppImage</code></div>
-            <a class="btn blue sm" href="https://aka.doubaocdn.com/s/LzoNpsyM4q" data-dl="appimage">下载</a>
+            <a class="btn blue sm" href="https://aka.doubaocdn.com/s/sda7zUmaoD" data-dl="appimage">下载</a>
           </div>
           <div class="dl-row">
             <div class="t"><b>Linux deb</b><span>Debian / Ubuntu</span></div>
-            <div class="s"><span id="szDeb">81.8 MB</span> · <code>.deb</code></div>
-            <a class="btn ghost sm" href="https://aka.doubaocdn.com/s/OVzGmtICYr" data-dl="deb">下载</a>
+            <div class="s"><span id="szDeb">81.4 MB</span> · <code>.deb</code></div>
+            <a class="btn ghost sm" href="https://aka.doubaocdn.com/s/OglaaF07lo" data-dl="deb">下载</a>
           </div>
           <div class="dl-row">
             <div class="t"><b>Linux tar.gz</b><span>其他发行版</span></div>
             <div class="s"><span id="szTar">110.9 MB</span> · <code>.tar.gz</code></div>
-            <a class="btn ghost sm" href="https://aka.doubaocdn.com/s/PzGwfa6h0z" data-dl="tar">下载</a>
+            <a class="btn ghost sm" href="https://aka.doubaocdn.com/s/MdLVLVW1Vp" data-dl="tar">下载</a>
           </div>
         </div>
 
@@ -1024,13 +1036,13 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
           <div>AppImage：<code id="shaAppImage">ae5df59cfdaac67440f780a417ca871b7e6f132c0db02621602a7bd1e8899e2e</code></div>
           <div>deb：<code id="shaDeb">2c4bf289f54e36370909f446e7a3490bab43438c6bf35f7ad312fb1dd5fd5dc0</code></div>
           <div>tar.gz：<code id="shaTar">84ebe6c1d13e52ad613f8fe454d64e51aa81d88a9e5d39eddf7ea90aa164486b</code></div>
-          <div style="margin-top:12px"><a class="sha-toggle" href="https://aka.doubaocdn.com/s/pHMQaI21sx" target="_blank" rel="noopener">下载 SHA256SUMS.txt ↗</a> &nbsp; <a class="sha-toggle" href="https://aka.doubaocdn.com/s/pLLBhaLA1n" target="_blank" rel="noopener">下载发布说明.txt ↗</a></div>
+          <div style="margin-top:12px"><a class="sha-toggle" href="https://aka.doubaocdn.com/s/ZtJqL1nfB7" target="_blank" rel="noopener">下载 SHA256SUMS.txt ↗</a> &nbsp; <a class="sha-toggle" href="https://aka.doubaocdn.com/s/UKkw2MY4qo" target="_blank" rel="noopener">下载发布说明.txt ↗</a></div>
         </div>
       </div>
 
       <div class="hist rv">
         <b>历史版本</b>
-        <span>3.1.2</span><span>3.1.1</span><span>3.1.0</span><span>3.0.3 Beta</span><span>3.0.2 Beta</span><span>3.0.0</span><span>2.9.8</span><span>2.9.7</span><span>2.9.6</span><span>2.9.5</span><span>2.5.17</span><span>2.5.16</span><span>2.5.15</span><span>2.5.14</span>
+        <span>3.1.3</span><span>3.1.2</span><span>3.1.1</span><span>3.1.0</span><span>3.0.3 Beta</span><span>3.0.2 Beta</span><span>3.0.0</span><span>2.9.8</span><span>2.9.7</span><span>2.9.6</span><span>2.9.5</span><span>2.5.17</span><span>2.5.16</span><span>2.5.15</span><span>2.5.14</span>
         <span style="border:0;background:none;padding-left:0">完整记录在客户端「设置 → 更新与关于 → 历史版本」，只显示当前平台的更新。</span>
       </div>
     </div>
@@ -1052,7 +1064,7 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
       <a href="#download">下载</a>
       <a href="https://github.com/GWQdm/AG-Launcher" target="_blank" rel="noopener">GitHub</a>
     </div>
-    <p class="foot-note">本页截图来自桌面端实机；Windows 仅提供安装版 Setup，不提供免安装版。Android 与 Linux 同步 3.1.2。更新记录按平台分开标注，客户端内只显示当前平台的历史版本。</p>
+    <p class="foot-note">本页截图来自桌面端实机；Windows 仅提供安装版 Setup，不提供免安装版。Android 与 Linux 同步 3.1.3。更新记录按平台分开标注，客户端内只显示当前平台的历史版本。</p>
   </div>
 </footer>
 
