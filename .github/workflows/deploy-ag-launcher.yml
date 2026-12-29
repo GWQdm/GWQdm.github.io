@@ -1,4 +1,4 @@
-name: Deploy AG Launcher page (labels hidden)
+name: Deploy AG Launcher page 3.2.0
 
 on:
   push:
@@ -16,7 +16,7 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Fetch cleaned page
+      - name: Fetch AG Launcher 3.2.0 page
         run: |
           set -e
           fetch() {
@@ -30,11 +30,17 @@ jobs:
             done
             return 1
           }
-          fetch 'https://aka.doubaocdn.com/s/delbrGyqMs?v=clean20261229' AG-Launcher/index.html
+          fetch 'https://aka.doubaocdn.com/s/CpE0LvOnVn?v=32020261229' AG-Launcher/index.html
           test "$(wc -c < AG-Launcher/index.html)" -gt 80000
           grep -q 'id="navVer" hidden' AG-Launcher/index.html
-          grep -q 'id="dlVer" hidden' AG-Launcher/index.html
-          grep -q 'id="dlVerText" hidden' AG-Launcher/index.html
+          grep -q '3.2.0' AG-Launcher/index.html
+          grep -q 'qooIoIUpg1' AG-Launcher/index.html
+          grep -q 'heenSA92Np' AG-Launcher/index.html
+          grep -q 'aL6uysEkYG' AG-Launcher/index.html
+          grep -q '59IOetxRZU' AG-Launcher/index.html
+          grep -q 'ajX5ONutzG' AG-Launcher/index.html
+          grep -q 'opJnQFUE8j' AG-Launcher/index.html
+          grep -q 'xEk8f3e3Ln' AG-Launcher/index.html
           ! grep -q '未更新' AG-Launcher/index.html
       - name: Commit page
         run: |
@@ -42,5 +48,5 @@ jobs:
           git config user.email 'GWQdm@users.noreply.github.com'
           git add AG-Launcher/index.html
           if git diff --cached --quiet; then echo 'no change'; exit 0; fi
-          git commit -m 'Hide version and status labels on AG Launcher site'
+          git commit -m 'Publish AG Launcher 3.2.0 site page'
           git push
