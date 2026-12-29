@@ -1,4 +1,4 @@
-name: Deploy AG Launcher page 3.1.2
+name: Deploy AG Launcher page 3.1.3
 
 on:
   push:
@@ -16,7 +16,7 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Fetch 3.1.2 page
+      - name: Fetch 3.1.3 page
         run: |
           set -e
           fetch() {
@@ -30,28 +30,26 @@ jobs:
             done
             return 1
           }
-          fetch 'https://aka.doubaocdn.com/s/h9gwgnz1Ys?v=312' AG-Launcher/index.html
+          fetch 'https://aka.doubaocdn.com/s/HcysrciMQj?v=313' AG-Launcher/index.html
           test "$(wc -c < AG-Launcher/index.html)" -gt 50000
-          grep -q '3.1.2' AG-Launcher/index.html
-          grep -q 'Wwlr2DhHgU' AG-Launcher/index.html
-          grep -q 'pWr5hMndqV' AG-Launcher/index.html
-          grep -q 'LzoNpsyM4q' AG-Launcher/index.html
-          grep -q 'OVzGmtICYr' AG-Launcher/index.html
-          grep -q 'PzGwfa6h0z' AG-Launcher/index.html
-          grep -q 'SBOAjNeMUt' AG-Launcher/index.html
-          grep -q '3bud4b9RC2' AG-Launcher/index.html
-          grep -q 'oiLlZEO6bN' AG-Launcher/index.html
-          grep -q 'gDOrYBy5Vq' AG-Launcher/index.html
-          grep -q 'versionCode 3006' AG-Launcher/index.html
-          grep -q '加密公告' AG-Launcher/index.html
-          grep -q '只做部署' AG-Launcher/index.html
+          grep -q '3.1.3' AG-Launcher/index.html
+          grep -q 'CAXvV49Aa7' AG-Launcher/index.html
+          grep -q '7na05IjUVJ' AG-Launcher/index.html
+          grep -q 'sda7zUmaoD' AG-Launcher/index.html
+          grep -q 'OglaaF07lo' AG-Launcher/index.html
+          grep -q 'MdLVLVW1Vp' AG-Launcher/index.html
+          grep -q 'Ahu0bJQLNG' AG-Launcher/index.html
+          grep -q 'IP9xa8OycY' AG-Launcher/index.html
+          grep -q 'versionCode 3008' AG-Launcher/index.html
+          grep -q '本地推理引擎' AG-Launcher/index.html
+          grep -q 'arm64-v8a' AG-Launcher/index.html
           grep -q '外部' AG-Launcher/index.html
-          ! grep -q 'DKarNhOy3i' AG-Launcher/index.html
+          ! grep -q 'Wwlr2DhHgU' AG-Launcher/index.html
       - name: Commit page
         run: |
           git config user.name 'GWQdm'
           git config user.email 'GWQdm@users.noreply.github.com'
           git add AG-Launcher/index.html
           if git diff --cached --quiet; then echo 'no change'; exit 0; fi
-          git commit -m 'Publish AG Launcher 3.1.2 page'
+          git commit -m 'Publish AG Launcher 3.1.3 page'
           git push
