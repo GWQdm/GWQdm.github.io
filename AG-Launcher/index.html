@@ -364,7 +364,7 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
       <a href="#download">下载</a>
     </nav>
     <div class="nav-cta">
-      <span id="navVer" hidden aria-hidden="true" style="display:none">3.1.3</span>
+      <span id="navVer" hidden aria-hidden="true" style="display:none">3.2.0</span>
       <a class="btn blue" href="#download">下载
         <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v8m0 0l3.2-3.2M8 10L4.8 6.8M3 13h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
       </a>
@@ -380,7 +380,7 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
         <div>
           <p class="kicker"><i></i>AG 启动台 · 本地优先的桌面智能体</p>
           <h1>把电脑<br>交给 <em>AG</em>。</h1>
-          <p class="lead">AG 启动台跑在你自己的机器上。能读文件、看图片和视频、开一个虚拟桌面、接管鼠标键盘，也能把 <b>176 个本地模型</b>整理好，其中 139 个能一键部署，让这台电脑随时当 API 服务器用。最新正式版把 llama.cpp 本地推理引擎直接内置进安卓主安装包（arm64-v8a）：下载安装 AG 启动台后，不用再单独下载运行环境 APK，进入「本地模型库」就能看到「本地推理引擎就绪 · 已内置」，选一个轻量模型一键部署后自动接入聊天模型列表，离线也能直接对话；推理服务只监听本机 127.0.0.1:11434，模型经应用内部只读 Provider 读取，不上传云端。Windows / Linux 同步更新；全部弹窗居中圆角、加密公告只进通知、公告链接直达浏览器与「外部」键、手机版本地模型部署（仅部署）全部保留。</p>
+          <p class="lead">AG 启动台跑在你自己的机器上。能读文件、看图片和视频、开一个虚拟桌面、接管鼠标键盘，也能把 <b>176 个本地模型</b>整理好，其中 139 个能一键部署，让这台电脑随时当 API 服务器用。3.2.0 正式版换上 DSH Go 同款柔光界面：Windows / Linux 新增<b>插件中心</b>——插件文件夹直接拖入即安装，内置 8 个示例插件市场与开发者制作教程；Android 端新增<b>手机操控中心</b>、无障碍读屏、悬浮操控球与 AI 多步操作手机，同时保留内置 llama.cpp 本地推理引擎，部署轻量模型后可离线对话。</p>
           <div class="hero-actions">
             <a class="btn blue" href="#download">下载最新版</a>
             <a class="btn ghost" href="#ability">先看看它能做什么</a>
@@ -688,11 +688,73 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
     </div>
   </section>
 
+  <!-- ===== 3.2.0：DSH Go 界面、桌面插件中心、手机操控中心 ===== -->
+  <section class="sec" id="dsh-go">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="sec-no">新增<b>3.2.0</b></div>
+        <div>
+          <h2>换上 DSH Go 的界面，<br>把插件和手机操控也装进来。</h2>
+          <p class="sec-sub">3.2.0 正式版：Windows / Linux 桌面端采用 DSH Go 同款柔光界面，新增<b>插件中心</b>——插件文件夹直接拖入即安装，内置插件市场 8 个示例插件一键启用，并附开发者制作教程；Android 端同步 DSH Go 风格，新增<b>手机操控中心</b>、无障碍读屏、悬浮操控球和 AI 多步操作手机。</p>
+        </div>
+      </div>
+
+      <div class="cap-grid">
+        <figure class="shot rv">
+          <img src="https://aka.doubaocdn.com/s/opJnQFUE8j" alt="AG 启动台 3.2.0 桌面端主界面：DSH Go 风格柔光界面、悬浮胶囊顶栏与插件中心入口" width="1440" height="900" loading="lazy">
+          <figcaption><b>桌面端 · DSH Go 同款柔光界面</b>悬浮胶囊顶栏、左侧圆角大卡片、欢迎建议胶囊、底部悬浮输入卡与圆角消息气泡；保留工作区、模型库、设备操控、浏览器、桌宠、通知与下载。</figcaption>
+        </figure>
+        <div class="rv d1">
+          <div class="api-copy" style="gap:18px">
+            <div style="border-top-color:var(--line)">
+              <h3 style="font-size:16px">插件文件夹直接拖入安装</h3>
+              <p style="color:#55555c">把包含 manifest.json 的插件文件夹拖到插件中心的虚线框，松开即安装并启用；也可以点「选择插件文件夹」；安装后可单独启用 / 停用或卸载，重启后保持启用状态。</p>
+            </div>
+            <div style="border-top-color:var(--line)">
+              <h3 style="font-size:16px">五类插件与内置插件市场</h3>
+              <p style="color:#55555c">支持工具（tool）、提示词（prompt）、技能（skill）、主题（theme）和组合包（bundle）。内置 8 个示例插件：计算器、文本工具箱、天气查询、写作润色、中英互译、办公文档助手、代码审查助手、暮樱粉主题，离线可用。</p>
+            </div>
+            <div style="border-top-color:var(--line)">
+              <h3 style="font-size:16px">开发者教程，只做开发介绍</h3>
+              <p style="color:#55555c">插件中心内置开发者教程：manifest.json 规范、目录结构、五类插件写法与工具入口示例，可一键复制模板；不提供线上上传表单，也不发送邮件。</p>
+            </div>
+            <div style="border-top-color:var(--line)">
+              <h3 style="font-size:16px">手机操控中心与 AI 多步操作</h3>
+              <p style="color:#55555c">Android 端新增「手机操控中心」：无障碍读屏优先读取上一个应用界面，支持点按文字、长按、滑动、返回 / 桌面 / 多任务 / 通知 / 快捷设置，以及悬浮操控球；AI 一轮最多连续执行 5 步，执行前可选低 / 中 / 高三档确认。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="plat-shots two rv" style="margin-top:12px">
+        <figure class="shot">
+          <img src="https://aka.doubaocdn.com/s/LUMF7UPq0b" alt="AG 启动台 3.2.0 桌面端插件中心：拖入插件文件夹、已安装插件与插件市场" width="1440" height="900" loading="lazy">
+          <figcaption><b>桌面端插件中心</b>支持拖入插件文件夹安装，查看已安装插件并启用 / 停用 / 卸载，下方是 8 个内置插件市场。</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="https://aka.doubaocdn.com/s/Mo1RL0QqOn" alt="AG 启动台 3.2.0 桌面端插件中心深色主题" width="1440" height="900" loading="lazy">
+          <figcaption><b>插件中心 · 深色主题</b>浅色 / 深色 / 跟随系统与 6 套主题色、紧凑模式同步适配桌面端。</figcaption>
+        </figure>
+      </div>
+
+      <div class="plat-shots two rv" style="margin-top:12px">
+        <figure class="shot">
+          <img src="https://aka.doubaocdn.com/s/oQfrcBeoYs" alt="AG 启动台 3.2.0 安卓端主界面：DSH Go 风格与内置 DSH Go 状态标识" width="824" height="1720" loading="lazy">
+          <figcaption><b>Android · DSH Go 同款界面</b>柔光紫蓝渐变、悬浮胶囊顶栏、欢迎建议胶囊、底部悬浮输入卡与圆角消息气泡。</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="https://aka.doubaocdn.com/s/xEk8f3e3Ln" alt="AG 启动台 3.2.0 安卓端手机操控中心：读屏结果与点按、滑动等操作按钮" width="824" height="1720" loading="lazy">
+          <figcaption><b>Android · 手机操控中心</b>无障碍读屏获取屏幕文字与可点击项，支持点按文字或描述、长按、滑动、返回 / 桌面 / 多任务与打开应用。</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
   <!-- ===== 新增：安卓内置 llama.cpp 本地推理引擎，部署后离线对话 ===== -->
   <section class="sec" id="notice">
     <div class="wrap">
       <div class="sec-head rv">
-        <div class="sec-no">新增</div>
+        <div class="sec-no">3.1.3</div>
         <div>
           <h2>手机本地跑模型，<br>引擎直接内置。</h2>
           <p class="sec-sub">最新正式版把 <b>llama.cpp 本地推理引擎直接内置进 AG 启动台安卓主安装包</b>（arm64-v8a），下载安装 AG 启动台后<b>不再需要单独下载运行环境 APK</b>。进入「模型与 API → 本地模型库」即显示「本地推理引擎就绪 · 已内置 · 引擎版本 1.0.0」；选一个轻量模型一键部署，完成后自动接入聊天模型列表，离线也能直接对话。推理前台服务只监听本机 127.0.0.1:11434，模型文件通过应用内部只读 Provider 读取，模型与对话都不上传云端。</p>
@@ -790,7 +852,8 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
 
       <div class="safe-grid">
         <ul class="safe-list rv">
-          <li><span class="n">最新</span><div><b>安卓内置 llama.cpp 推理引擎</b><p>本地推理引擎直接打进 Android 主 APK（arm64-v8a），不再单独下载运行环境 APK；进入本地模型库即显示「本地推理引擎就绪 · 已内置 · 引擎版本 1.0.0」，部署通义千问 3 · 0.6B / 1.7B 等轻量模型后自动接入聊天模型列表，离线也能直接对话；推理前台服务只监听 127.0.0.1:11434，模型经应用内部只读 Provider 读取，不上传云端。</p></div></li>
+          <li><span class="n">3.2.0</span><div><b>DSH Go 界面 + 桌面插件中心 + 手机操控中心</b><p>Windows / Linux 桌面端换上 DSH Go 同款柔光界面，新增插件中心：插件文件夹直接拖入安装，内置 8 个示例插件市场与开发者制作教程；Android 端新增手机操控中心、无障碍读屏、悬浮操控球与 AI 多步操作手机，并继续内置 llama.cpp 本地推理引擎。</p></div></li>
+          <li><span class="n">3.1.3</span><div><b>安卓内置 llama.cpp 推理引擎</b><p>本地推理引擎直接打进 Android 主 APK（arm64-v8a），不再单独下载运行环境 APK；进入本地模型库即显示「本地推理引擎就绪 · 已内置 · 引擎版本 1.0.0」，部署通义千问 3 · 0.6B / 1.7B 等轻量模型后自动接入聊天模型列表，离线也能直接对话；推理前台服务只监听 127.0.0.1:11434，模型经应用内部只读 Provider 读取，不上传云端。</p></div></li>
           <li><span class="n">3.1.2</span><div><b>弹窗全部居中圆角 + 公告只进通知</b><p>全部弹窗统一成居中悬浮的四角全圆卡片（桌面 20px、手机 18px），不再贴底或出现下方直角；「更多」、设置项、下载管理、权限确认、模型与算力面板、关闭确认与安全校验全部覆盖。「PIlten 开发者计划」等加密公告改为只进入通知列表，不再启动弹窗；通知详情里的网址仍可点击直达内置浏览器，「外部」键保留。</p></div></li>
           <li><span class="n">3.1.1</span><div><b>公告链接直达浏览器 + 外部键</b><p>公告正文里的网址自动变成可点击链接，点击后关闭公告并直接进入内置浏览器；内置浏览器底栏新增「外部」键，Windows / Linux / Android 都能一键调用系统默认浏览器打开当前网址。首个正式公告已通过加密通道发出，18 种界面语言离线显示，不调用 AI、不配置 API。</p></div></li>
           <li><span class="n">3.1.0</span><div><b>加密公告与手机版本地部署</b><p>公告在 GitHub 上只存一段 AES-256-GCM 乱码密文，启动台内置密钥在本地解密，再按当前界面语言选用密文里预置的 18 种译文——不调用 AI，也不需要配置 API。手机版新增本地模型库（仅部署）：8 个轻量 Ollama 模型直接下载到手机本机存储，不提供模型配置与 API 服务。</p></div></li>
@@ -835,7 +898,7 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
             <div class="plat-name"><small>WINDOWS · X64</small>Windows</div>
             <p class="plat-desc">完整能力都在这里：<b>虚拟桌面</b>、<b>实体键鼠接管</b>、<b>Computer Use 工作模式</b>、系统权限开关、软件内更新。设置里还能做<b>对话迁移</b>：同网段自动发现，或导出 ZIP 拷到另一台电脑。只提供安装版 Setup，不做免安装压缩包；装完在开始菜单就能找到。</p>
             <div class="plat-actions">
-              <a class="btn blue" href="https://aka.doubaocdn.com/s/CAXvV49Aa7" data-dl="setup">下载 Setup · 86.9 MB</a>
+              <a class="btn blue" href="https://aka.doubaocdn.com/s/qooIoIUpg1" data-dl="setup">下载 Setup · 87.0 MB</a>
             </div>
             <p class="plat-meta">Windows 10 / 11 · x64 · 安装版</p>
           </div>
@@ -850,11 +913,11 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
         <div class="plat rv">
           <div>
             <div class="plat-name"><small>ANDROID · APK</small>Android</div>
-            <p class="plat-desc">把进度揣在兜里：任务跑到哪、卡在哪一步，手机上直接看；发一句话就能接着干，点一下就能<b>打断</b>。和桌面端是同一套对话，不用重新讲一遍背景；手机端也能通过 ZIP 导入/导出对话，换机不丢上下文。3.1.0 新增<b>本地 AI 大模型部署（仅部署）</b>：把 8 个轻量 Ollama 模型下载到手机本机存储，不提供配置与 API。3.1.1 起内置浏览器底栏新增<b>「外部」键</b>，公告网址点击后直接进内置浏览器，再点「外部」交给手机系统浏览器。3.1.2 起<b>全部弹窗改为居中悬浮四角全圆卡片</b>，加密公告只进入通知列表，不再启动时直接弹窗。最新正式版把 <b>llama.cpp 本地推理引擎直接内置进主安装包</b>（arm64-v8a），不再需要下载独立引擎 APK；部署轻量模型后可在聊天页直接离线对话。</p>
+            <p class="plat-desc">把进度揣在兜里：任务跑到哪、卡在哪一步，手机上直接看；发一句话就能接着干，点一下就能<b>打断</b>。和桌面端是同一套对话，不用重新讲一遍背景；手机端也能通过 ZIP 导入/导出对话，换机不丢上下文。3.1.0 新增<b>本地 AI 大模型部署（仅部署）</b>：把 8 个轻量 Ollama 模型下载到手机本机存储，不提供配置与 API。3.1.1 起内置浏览器底栏新增<b>「外部」键</b>，公告网址点击后直接进内置浏览器，再点「外部」交给手机系统浏览器。3.1.2 起<b>全部弹窗改为居中悬浮四角全圆卡片</b>，加密公告只进入通知列表，不再启动时直接弹窗。3.2.0 正式版换上 <b>DSH Go 风格界面</b>，新增<b>手机操控中心</b>、无障碍读屏、悬浮操控球与 AI 多步操作手机；继续内置 <b>llama.cpp 本地推理引擎</b>（arm64-v8a），部署轻量模型后可直接离线对话。</p>
             <div class="plat-actions">
-              <a class="btn blue" href="https://aka.doubaocdn.com/s/7na05IjUVJ" data-dl="apk">下载 APK · 11.0 MB</a>
+              <a class="btn blue" href="https://aka.doubaocdn.com/s/heenSA92Np" data-dl="apk">下载 APK · 11.1 MB</a>
             </div>
-            <p class="plat-meta">Android 8.0 及以上 · versionCode 3008</p>
+            <p class="plat-meta">Android 8.0 及以上 · versionCode 3010</p>
           </div>
           <div class="plat-shots phone-pair">
             <figure class="shot plain">
@@ -873,9 +936,9 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
             <div class="plat-name"><small>LINUX · X64</small>Linux</div>
             <p class="plat-desc">与桌面端同源：模型、API、对话、权限、Computer Use 与对话迁移都一样。AppImage <b>免安装</b>，deb 给 Debian / Ubuntu，tar.gz 给其他发行版。历史版本按平台单独标注，Linux 只显示 Linux 的记录。</p>
             <div class="plat-actions">
-              <a class="btn blue" href="https://aka.doubaocdn.com/s/sda7zUmaoD" data-dl="appimage">AppImage · 117.5 MB</a>
-              <a class="btn ghost" href="https://aka.doubaocdn.com/s/OglaaF07lo" data-dl="deb">deb · 81.4 MB</a>
-              <a class="btn ghost" href="https://aka.doubaocdn.com/s/MdLVLVW1Vp" data-dl="tar">tar.gz · 110.9 MB</a>
+              <a class="btn blue" href="https://aka.doubaocdn.com/s/aL6uysEkYG" data-dl="appimage">AppImage · 117.5 MB</a>
+              <a class="btn ghost" href="https://aka.doubaocdn.com/s/59IOetxRZU" data-dl="deb">deb · 81.6 MB</a>
+              <a class="btn ghost" href="https://aka.doubaocdn.com/s/ajX5ONutzG" data-dl="tar">tar.gz · 111.0 MB</a>
             </div>
             <p class="plat-meta">x86_64 · AppImage / deb / tar.gz</p>
           </div>
@@ -948,11 +1011,11 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
             <li>内测入口：连续点 6 次「检查测试版」，输入访问码后重新检查内测包；没有新内测包时提示当前已是最新测试版。</li>
           </ul></div>
           <div><h4>安装</h4><ol class="spec-step">
-            <li>下载 APK（约 11.0 MB，versionCode 3008，内置推理引擎，arm64-v8a 64 位）。</li>
+            <li>下载 APK（约 11.1 MB，versionCode 3010，内置推理引擎，arm64-v8a 64 位）。</li>
             <li>允许本次安装未知来源应用。</li>
             <li>安装后打开，完成引导并在设置里选择模型。</li>
           </ol></div>
-          <p class="mini">Android 8.0 及以上 · versionCode 3008 · 与 Windows / Linux 同步更新。</p>
+          <p class="mini">Android 8.0 及以上 · versionCode 3010 · 与 Windows / Linux 同步更新。</p>
         </article>
 
         <article class="spec-card rv">
@@ -988,14 +1051,14 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
         <div class="sec-no">下载<b>08</b></div>
         <div>
           <h2>选一个版本，<br>装到你的机器上。</h2>
-          <p class="sec-sub" id="dlIntro"><span id="dlVerText" hidden aria-hidden="true" style="display:none">3.1.3</span>已更新至最新版，发布于 <b id="dlDateText">2026-12-29</b>。Windows 只有安装版 Setup；Android 直接装 APK；Linux 按发行版挑一种。装好之后，版本更新都在软件内完成。</p>
+          <p class="sec-sub" id="dlIntro"><span id="dlVerText" hidden aria-hidden="true" style="display:none">3.2.0</span>已更新至最新版，发布于 <b id="dlDateText">2026-12-29</b>。Windows 只有安装版 Setup；Android 直接装 APK；Linux 按发行版挑一种。装好之后，版本更新都在软件内完成。</p>
         </div>
       </div>
 
       <div class="dl-shell rv">
         <div class="dl-head">
           <b>AG 启动台</b>
-          <span id="dlVer" hidden aria-hidden="true" style="display:none">3.1.3</span>
+          <span id="dlVer" hidden aria-hidden="true" style="display:none">3.2.0</span>
           <span class="date" id="dlDate">2026-12-29 · Windows / Android / Linux</span>
         </div>
         <p class="dl-note">官网与本页随版本更新。安装包直链指向当前版本；如果软件内检查到新版本，会直接在软件里下载并显示进度，只有下载失败时才提示是否前往浏览器。</p>
@@ -1003,39 +1066,39 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
         <div class="dl-rows">
           <div class="dl-row">
             <div class="t"><b>Windows 安装版</b><span>Setup · x64 · Windows 10 / 11</span></div>
-            <div class="s"><span id="szSetup">86.9 MB</span> · <code>.exe</code> · 安装版</div>
-            <a class="btn blue sm" href="https://aka.doubaocdn.com/s/CAXvV49Aa7" data-dl="setup">下载</a>
+            <div class="s"><span id="szSetup">87.0 MB</span> · <code>.exe</code> · 安装版</div>
+            <a class="btn blue sm" href="https://aka.doubaocdn.com/s/qooIoIUpg1" data-dl="setup">下载</a>
           </div>
           <div class="dl-row">
             <div class="t"><b>Android</b><span>APK · Android 8.0 及以上</span></div>
-            <div class="s"><span id="szApk">11.0 MB</span> · <code>.apk</code> · versionCode 3008</div>
-            <a class="btn blue sm" href="https://aka.doubaocdn.com/s/7na05IjUVJ" data-dl="apk">下载</a>
+            <div class="s"><span id="szApk">11.1 MB</span> · <code>.apk</code> · versionCode 3010</div>
+            <a class="btn blue sm" href="https://aka.doubaocdn.com/s/heenSA92Np" data-dl="apk">下载</a>
           </div>
           <div class="dl-row">
             <div class="t"><b>Linux AppImage</b><span>免安装 · 赋权后直接运行</span></div>
             <div class="s"><span id="szAppImage">117.5 MB</span> · <code>.AppImage</code></div>
-            <a class="btn blue sm" href="https://aka.doubaocdn.com/s/sda7zUmaoD" data-dl="appimage">下载</a>
+            <a class="btn blue sm" href="https://aka.doubaocdn.com/s/aL6uysEkYG" data-dl="appimage">下载</a>
           </div>
           <div class="dl-row">
             <div class="t"><b>Linux deb</b><span>Debian / Ubuntu</span></div>
-            <div class="s"><span id="szDeb">81.4 MB</span> · <code>.deb</code></div>
-            <a class="btn ghost sm" href="https://aka.doubaocdn.com/s/OglaaF07lo" data-dl="deb">下载</a>
+            <div class="s"><span id="szDeb">81.6 MB</span> · <code>.deb</code></div>
+            <a class="btn ghost sm" href="https://aka.doubaocdn.com/s/59IOetxRZU" data-dl="deb">下载</a>
           </div>
           <div class="dl-row">
             <div class="t"><b>Linux tar.gz</b><span>其他发行版</span></div>
-            <div class="s"><span id="szTar">110.9 MB</span> · <code>.tar.gz</code></div>
-            <a class="btn ghost sm" href="https://aka.doubaocdn.com/s/MdLVLVW1Vp" data-dl="tar">下载</a>
+            <div class="s"><span id="szTar">111.0 MB</span> · <code>.tar.gz</code></div>
+            <a class="btn ghost sm" href="https://aka.doubaocdn.com/s/ajX5ONutzG" data-dl="tar">下载</a>
           </div>
         </div>
 
         <div class="dl-sha" id="shaBox">
           <div style="margin-bottom:10px"><button class="sha-toggle" id="shaToggle" aria-expanded="false">查看 SHA-256 校验值 ↓</button></div>
-          <div>Setup：<code id="shaSetup">7a56c95959af1ac07fbc63df5473605fad5e1eeb91e139a5d9a8b82cd0671eb4</code></div>
-          <div>APK：<code id="shaApk">39d66571f527aa55dbb1ce39c703ea3f3a3af9bbc61873b031c6652eed968eee</code></div>
-          <div>AppImage：<code id="shaAppImage">ae5df59cfdaac67440f780a417ca871b7e6f132c0db02621602a7bd1e8899e2e</code></div>
-          <div>deb：<code id="shaDeb">2c4bf289f54e36370909f446e7a3490bab43438c6bf35f7ad312fb1dd5fd5dc0</code></div>
-          <div>tar.gz：<code id="shaTar">84ebe6c1d13e52ad613f8fe454d64e51aa81d88a9e5d39eddf7ea90aa164486b</code></div>
-          <div style="margin-top:12px"><a class="sha-toggle" href="https://aka.doubaocdn.com/s/ZtJqL1nfB7" target="_blank" rel="noopener">下载 SHA256SUMS.txt ↗</a> &nbsp; <a class="sha-toggle" href="https://aka.doubaocdn.com/s/UKkw2MY4qo" target="_blank" rel="noopener">下载发布说明.txt ↗</a></div>
+          <div>Setup：<code id="shaSetup">1983bd950b463602d370e22b1ebdbfa47e666e387b9358e95c877ec40a9026c2</code></div>
+          <div>APK：<code id="shaApk">5a95d3822122db3b73f0f4f63d977eb8d9941e505d951ec3b0d933548dffb318</code></div>
+          <div>AppImage：<code id="shaAppImage">e7cd8af5c1c2f573e7febe8e04d80c044bd23871a2c5de04b0177c819778f526</code></div>
+          <div>deb：<code id="shaDeb">962024eb13f6b0855e52afc397cb5ce70bf6c6c865ce8af587d92bcc6bdb07fb</code></div>
+          <div>tar.gz：<code id="shaTar">82eadd59ec263eb2029847859ed05e7786e372f199d87deb95c71ae65ab34c59</code></div>
+          <div style="margin-top:12px"><a class="sha-toggle" href="https://aka.doubaocdn.com/s/LDMCyzScmr" target="_blank" rel="noopener">下载 SHA256SUMS.txt ↗</a> &nbsp; <a class="sha-toggle" href="https://aka.doubaocdn.com/s/R0JjVgG4be" target="_blank" rel="noopener">下载发布说明.txt ↗</a></div>
         </div>
       </div>
 
