@@ -1,4 +1,4 @@
-name: Deploy AG Launcher page 3.2.2
+name: Deploy AG Launcher page 3.5.0
 
 on:
   push:
@@ -16,7 +16,7 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Fetch AG Launcher 3.2.2 page
+      - name: Fetch AG Launcher 3.5.0 page
         run: |
           set -e
           fetch() {
@@ -30,18 +30,21 @@ jobs:
             done
             return 1
           }
-          fetch 'https://aka.doubaocdn.com/s/Q0NzY1jA3V?v=32220261230' AG-Launcher/index.html
-          test "$(wc -c < AG-Launcher/index.html)" -gt 80000
+          fetch 'https://aka.doubaocdn.com/s/dO7YEIG9GU?v=35020270101' AG-Launcher/index.html
+          test "$(wc -c < AG-Launcher/index.html)" -gt 90000
           grep -q 'id="navVer" hidden' AG-Launcher/index.html
-          grep -q '3.2.2' AG-Launcher/index.html
-          grep -q 'id="v322"' AG-Launcher/index.html
-          grep -q 'FDE7Aj3AVv' AG-Launcher/index.html
-          grep -q 'HdeerfN1aR' AG-Launcher/index.html
-          grep -q 'PneKsQj7b3' AG-Launcher/index.html
-          grep -q '6KRmst8mIh' AG-Launcher/index.html
-          grep -q 'By5V9Y87me' AG-Launcher/index.html
-          grep -q 'opJnQFUE8j' AG-Launcher/index.html
-          grep -q 'xEk8f3e3Ln' AG-Launcher/index.html
+          grep -q '当前版本 3.5.0 已更新' AG-Launcher/index.html
+          grep -q 'id="hub"' AG-Launcher/index.html
+          grep -q '15sU30J40L' AG-Launcher/index.html
+          grep -q '0rWBBH7yfg' AG-Launcher/index.html
+          grep -q 'eTIu2gsHyQ' AG-Launcher/index.html
+          grep -q 'sBs78zmlui' AG-Launcher/index.html
+          grep -q '9zls96pCdl' AG-Launcher/index.html
+          grep -q 'F0ZC5oiUfo' AG-Launcher/index.html
+          grep -q 'GFuKcvLFq8' AG-Launcher/index.html
+          grep -q 'versionCode 3014' AG-Launcher/index.html
+          grep -q '记忆模式' AG-Launcher/index.html
+          grep -q '5 连击' AG-Launcher/index.html
           ! grep -q '未更新' AG-Launcher/index.html
       - name: Commit page
         run: |
@@ -49,5 +52,5 @@ jobs:
           git config user.email 'GWQdm@users.noreply.github.com'
           git add AG-Launcher/index.html
           if git diff --cached --quiet; then echo 'no change'; exit 0; fi
-          git commit -m 'Publish AG Launcher 3.2.2 site page'
+          git commit -m 'Publish AG Launcher 3.5.0 site page'
           git push
