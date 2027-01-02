@@ -371,14 +371,14 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
       <a href="#pet">桌宠</a>
       <a href="#migrate">对话迁移</a>
       <a href="#models">模型与 API</a>
-      <a href="#v372">3.7.2 更新</a>
+      <a href="#v380">3.8.0 更新</a>
       <a href="#notice">加密公告</a>
       <a href="#platforms">三端说明</a>
       <a href="#download">下载</a>
     </nav>
     <div class="nav-cta">
-      <span class="ver-chip" aria-label="当前版本 3.7.2 已更新"><span class="ver-text">最新版</span><b>3.7.2</b><i class="state-chip ok">已更新</i></span>
-      <span id="navVer" hidden aria-hidden="true" style="display:none">3.7.2</span>
+      <span class="ver-chip" aria-label="当前版本 3.8.0 已更新"><span class="ver-text">最新版</span><b>3.8.0</b><i class="state-chip ok">已更新</i></span>
+      <span id="navVer" hidden aria-hidden="true" style="display:none">3.8.0</span>
       <a class="btn blue" href="#download">下载
         <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v8m0 0l3.2-3.2M8 10L4.8 6.8M3 13h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
       </a>
@@ -394,7 +394,7 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
         <div>
           <p class="kicker"><i></i>AG 启动台 · 本地优先的桌面智能体</p>
           <h1>把电脑<br>交给 <em>AG</em>。</h1>
-          <p class="lead">AG 启动台跑在你自己的机器上。能读文件、看图片和视频、开一个虚拟桌面、接管鼠标键盘，也能把 <b>176 个本地模型</b>整理好，其中 139 个能一键部署，让这台电脑随时当 API 服务器用。3.7.2 正式版把内置<b>「GWQ 智能 AI 模型（公网网关）」</b>的默认地址切换为<b>固定公网网关</b>，旧临时隧道失效后无需配置即可恢复对话；同时移除多余且不可用的旧内置 <b>AG 智能体</b>，只保留可用的 GWQ 智能 AI 模型，旧配置自动迁移。公网网关首页也已上线：一键跳转 AG 官网，或者直接在网页里简单对话。3.7.1 的公网通道容错、身份与密钥安全、思考过程展开、消息靠右与对话前依赖自检全部保留；3.7.0 的外观固定新版、输入框与气泡换行修复、Agent 直接剪视频 / 改图片 / 管理文件、真实品牌专属头像、API 余额阈值、记忆治理、跨端加密同步与后台定时任务继续保留。</p>
+          <p class="lead">AG 启动台跑在你自己的机器上。能读文件、看图片和视频、开一个虚拟桌面、接管鼠标键盘，也能把 <b>176 个本地模型</b>整理好，其中 139 个能一键部署，让这台电脑随时当 API 服务器用。3.8.0 正式版把<b>算力调整</b>做成真实生效：0–100 连续控制携带上下文、记忆轮数、输出 token 上限与采样参数，越小越省 token 与费用，越大越完整深入，每一档都在预算内优先保质量。新增<b>持续模式</b>——设置里打开后，算力拉满再继续向右拉约 1 秒进入，任务失败自动继续重试不结束（你明确要求失败即停时除外）；新增<b>无限模式</b>——交付前 AI 自己阅读、体验与检查，发现问题继续修改，直到找不出明确破绽才交付。3.7.2 固定公网网关、GWQ 智能 AI 模型零配置对话与三端同步能力全部保留。</p>
           <div class="hero-actions">
             <a class="btn blue" href="#download">下载最新版</a>
             <a class="btn ghost" href="#ability">先看看它能做什么</a>
@@ -409,10 +409,10 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
         <div class="stage">
           <div class="win">
             <span class="dots"><i></i><i></i><i></i></span>
-            <img src="https://aka.doubaocdn.com/s/78045EiA8w" alt="AG 启动台 3.7.1 电脑端主对话：默认 GWQ 智能 AI 模型，思考过程可展开、用户消息靠右" width="1440" height="900" loading="eager">
+            <img src="https://aka.doubaocdn.com/s/zYGuGIjvVh" alt="AG 启动台 3.8.0 电脑端算力弹窗：算力拉满 100 与 Ultra，显示输出上限与记忆轮数" width="1280" height="800" loading="eager">
           </div>
           <div class="phone">
-            <img src="https://aka.doubaocdn.com/s/A6xLkrkeM7" alt="AG 启动台 3.7.1 手机端主对话：GWQ 智能 AI 模型零配置对话" width="780" height="1688" loading="lazy">
+            <img src="https://aka.doubaocdn.com/s/zkB5GR3eDU" alt="AG 启动台 3.8.0 手机端模型与算力面板：真实算力读数、Ultra 档位与持续模式提示" width="780" height="1688" loading="lazy">
           </div>
           <span class="stage-tag">桌面端实机截图</span>
         </div>
@@ -702,11 +702,67 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
     </div>
   </section>
 
+  <!-- ===== 3.8.0：真实算力、持续模式、无限模式 ===== -->
+  <section class="sec" id="v380">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="sec-no">新增<b>3.8.0</b></div>
+        <div>
+          <h2>算力真正能调，<br>交付前自己挑刺。</h2>
+          <p class="sec-sub">3.8.0 正式版把「算力调整」从摆设改成真实请求参数：0–100 连续改变携带的上下文与记忆轮数、输出 token 上限以及 temperature / top_p。算力越低越省 token 与费用，算力越高越完整深入；每一档都会附带「在当前预算内优先保证最高质量」的预算说明。新增<b>持续模式</b>与<b>无限模式</b>，都在 设置 → 工作与工具 → 算力增强 里打开。</p>
+        </div>
+      </div>
+
+      <div class="v370-grid4">
+        <div class="rv" style="background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px">
+          <h3 style="font-size:16px;margin:0 0 10px">算力 0–100 真实生效</h3>
+          <p style="color:#55555c;font-size:14px;margin:0">滑块连续控制实际请求：输出 token 上限、携带上下文与记忆轮数、temperature 与 top_p 同步变化。面板实时显示「输出上限 / 记忆轮数 / 估算上下文 tokens / 档位说明」，设置保存并在升级后保留。</p>
+        </div>
+        <div class="rv d1" style="background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px">
+          <h3 style="font-size:16px;margin:0 0 10px">持续模式 · 右拉 1 秒</h3>
+          <p style="color:#55555c;font-size:14px;margin:0">先在设置里打开开关，再把算力拉到 100 并继续按住向右拉约 1 秒进入（弹窗与模型面板算力条都支持）。进入后任务失败不会自动结束，而是自动继续重试；你在消息里明确说「失败就停止 / 不要重试 / 最多试 N 次」时按你的要求停止。</p>
+        </div>
+        <div class="rv d2" style="background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px">
+          <h3 style="font-size:16px;margin:0 0 10px">无限模式 · 自检到没破绽</h3>
+          <p style="color:#55555c;font-size:14px;margin:0">打开后，对话回答与代码会按「初稿 → AI 自己阅读、体验和检查 → 发现问题修改 → 再次自检」循环，直到找不出明确破绽才交付；工作模式也在完成后加入自检要求。轮数设有上限，避免无限消耗 token。</p>
+        </div>
+        <div class="rv d3" style="background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px">
+          <h3 style="font-size:16px;margin:0 0 10px">三端同步与状态标记</h3>
+          <p style="color:#55555c;font-size:14px;margin:0">Windows、Android、Linux 同步 3.8.0；输入区与模型面板会显示「持续 / 无限」标记。Windows Setup、Android APK（versionCode 3019，arm64-v8a）、Linux AppImage / deb / tar.gz 均已更新。</p>
+        </div>
+      </div>
+
+      <div class="rv" style="margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">
+        <figure class="shot plain" style="margin:0">
+          <img src="https://aka.doubaocdn.com/s/zYGuGIjvVh" alt="电脑端算力弹窗：算力拉满 100 与 Ultra，输出上限 4,096 tokens、记忆 16 轮" width="1280" height="800" loading="lazy">
+          <figcaption><b>算力拉满 · Ultra 100</b>真实读数：输出上限 4,096 tokens、记忆 16 轮（约 5,647 tokens）。</figcaption>
+        </figure>
+        <figure class="shot plain" style="margin:0">
+          <img src="https://aka.doubaocdn.com/s/k07TuxAb7K" alt="电脑端算力弹窗：30 档显示标准 · 30，输出上限 608 tokens、记忆 6 轮" width="1280" height="800" loading="lazy">
+          <figcaption><b>算力 30 档 · 省 token</b>输出上限降到 608 tokens、记忆 6 轮（约 1,529 tokens），请求参数同步降低。</figcaption>
+        </figure>
+        <figure class="shot plain" style="margin:0">
+          <img src="https://aka.doubaocdn.com/s/ie3hTbVJAk" alt="设置 → 工作与工具 → 算力增强：持续模式与无限模式开关" width="1280" height="800" loading="lazy">
+          <figcaption><b>设置 · 算力增强</b>持续模式与无限模式默认关闭，开启后才生效。</figcaption>
+        </figure>
+        <figure class="shot plain" style="margin:0">
+          <img src="https://aka.doubaocdn.com/s/hinF2eulZS" alt="电脑端持续模式已激活：算力 100 后继续右拉约 1 秒，失败自动继续重试" width="1280" height="800" loading="lazy">
+          <figcaption><b>持续模式已激活</b>拉满后继续向右拉约 1 秒，进度条走满即进入；失败自动重试不结束任务。</figcaption>
+        </figure>
+      </div>
+
+      <div class="rv" style="margin-top:14px;display:flex;gap:14px;flex-wrap:wrap;align-items:center">
+        <a class="btn blue" href="#download">下载 3.8.0 正式版</a>
+        <span style="color:var(--muted);font-size:14px">当前线上版本已更新为 3.8.0，三端安装包与版本清单同步发布。</span>
+      </div>
+    </div>
+  </section>
+
   <!-- ===== 3.7.2：固定公网网关地址、移除旧 AG 智能体、公网首页 ===== -->
   <section class="sec" id="v372">
     <div class="wrap">
       <div class="sec-head rv">
-        <div class="sec-no">新增<b>3.7.2</b></div>
+        <div class="sec-no">回顾<b>3.7.2</b></div>
         <div>
           <h2>网关地址固定下来，<br>只留能用的那一个。</h2>
           <p class="sec-sub">3.7.2 正式版把「GWQ 智能 AI 模型（公网网关）」的默认 Base URL 与免请求头备用地址统一切换为固定公网地址 <b>yo7x3z2dxrmcacy7ibumw6jalm.srv.us</b>，旧临时隧道失效后不需要手动配置任何内容就能恢复对话；同时移除多余且不可用的旧内置「AG 智能体」，模型列表、模型选择器、模型中心、设置页与翻译模型只保留可用的 GWQ 智能 AI 模型（公网网关）。升级前保存了旧内置模型 ID 的配置会自动迁移，不需要清除本地数据或重新安装。</p>
@@ -918,7 +974,7 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
       <ul class="safe-list rv" style="margin-top:30px">
         <li><span class="n">1</span><div><b>一键移动位置</b><p>选择新目录后迁移整个安装，更新桌面 / 开始菜单 / 卸载快捷方式、卸载注册表和「高效工作」分类，清理旧目录后在新位置重启；也支持从 D 盘等位置移回默认目录。</p></div></li>
         <li><span class="n">2</span><div><b>修复安装</b><p>重写专属图标、桌面与开始菜单快捷方式、卸载快捷方式、安装信息、卸载项「修改」入口与「高效工作」分类，刷新 Windows 图标与开始菜单缓存，并顺带清理重复安装。</p></div></li>
-        <li><span class="n">3</span><div><b>重新安装</b><p>读取正式版清单、下载并校验最新 3.7.2 安装包（SHA-256），退出当前程序后静默重装并重新打开；用户数据保留。</p></div></li>
+        <li><span class="n">3</span><div><b>重新安装</b><p>读取正式版清单、下载并校验最新 3.8.0 安装包（SHA-256），退出当前程序后静默重装并重新打开；用户数据保留。</p></div></li>
         <li><span class="n">4</span><div><b>打开安装目录</b><p>在资源管理器里直接定位当前安装目录，查看安装文件与图标资源。</p></div></li>
         <li><span class="n">5</span><div><b>清理旧版本残留</b><p>清理旧快捷方式、旧安装目录、重复安装副本与未完成的临时下载，不影响当前安装和用户数据。</p></div></li>
         <li><span class="n">6</span><div><b>卸载 AG启动台</b><p>打开 Windows 标准卸载向导；可以按向导卸载或取消，取消后安装目录保持完好。</p></div></li>
@@ -1203,6 +1259,7 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
 
       <div class="safe-grid">
         <ul class="safe-list rv">
+          <li><span class="n">3.8.0</span><div><b>真实算力调整 + 持续模式（右拉 1 秒进入，失败自动重试）+ 无限模式（交付前自检修改直到无破绽）+ 三端同步</b><p>算力 0–100 连续控制上下文与记忆轮数、输出 token 上限、temperature 与 top_p，越小越省 token 与费用，越大越完整深入，每一档都附带预算内优先保质量的提示；面板实时显示输出上限、记忆轮数与估算上下文 tokens。设置 → 工作与工具 → 算力增强 新增持续模式开关（默认关闭）：算力拉满到 100 后继续向右拉约 1 秒进入，失败自动继续重试不自动结束任务，用户明确要求失败即停除外；新增无限模式开关：AI 完成初稿后自己阅读、体验和检查，发现问题继续修改并再次自检，直到找不出明确破绽才交付，工作模式也加入完成后自检要求。</p></div></li>
           <li><span class="n">3.7.2</span><div><b>固定公网网关默认地址 + 移除多余且不可用的旧内置 AG 智能体 + 旧配置自动迁移 + 公网首页一键进官网与在线体验</b><p>内置「GWQ 智能 AI 模型（公网网关）」默认 Base URL 与免请求头备用地址切换为固定公网地址 yo7x3z2dxrmcacy7ibumw6jalm.srv.us；模型列表、模型选择器、模型中心、设置页、翻译模型、群聊成员与协作 / 自动路由移除旧内置「AG 智能体」（旧网关已失效），只保留可用的 GWQ 智能 AI 模型，旧 modelId / 协作 / 角色 / 自动路由配置读取时自动迁移；公网根路径首页可一键跳转 AG 官网，也可直接网页简单对话；原有 /v1、/api 令牌鉴权与 /health 健康检查保持不变。</p></div></li>
           <li><span class="n">3.7.1</span><div><b>GWQ 智能 AI 模型（公网网关）零配置通道 + 自动跟随最新版 + 流式容错 + PC 思考展开 / 消息靠右修复 + 对话前依赖自检自动修复</b><p>默认 Base URL、API Key 与模型别名 gwq-own:latest 全部内置，全新安装打开即可对话；模型选择器固定显示「GWQ 智能 AI 模型」，右侧「云端 · 自动跟随最新版」；启动、每 10 分钟与切换模型前静默读取 /v1/models，显示名自动解析 GWQ-3B vN；流式输出、120 秒超时、502 / 503 / 超时按 2s → 5s → 10s 重试 3 次，全部失败显示“公网通道暂时不通，正在自动重连”且不撤回消息；固定 GWQ 身份提示词与身份纠正，密钥仅显示 3860****5c80 且不写日志，隐藏维护口可应急修改 Base URL / Key。PC 端修复思考过程无法展开、用户消息靠左，每次对话前检查并自动修复本地模型引擎、API 网关、隧道与内部密钥；本地 AI 部署增加并发等待、失败重试与模型校验，本地请求超时 300 秒。</p></div></li>
           <li><span class="n">3.7.0</span><div><b>外观永久新版 + 输入框与气泡换行修复 + Agent 直接剪视频 / 改图片 / 管理文件 + 每个模型真实品牌头像 + API 余额阈值 + 记忆治理 + 跨端加密同步 + 后台定时任务</b><p>外观永久固定为「新版 · 纯色玻璃」，旧版外观与切换入口全部移除；桌面与手机端短消息单行显示、长消息到对话框一半多才折行，手机输入框约半屏宽；新增 image_edit / video_edit / media_info / file_ops 与 FFmpeg 自动准备，聊天附件自动传真实本机路径；模型中心、选择器、顶栏、侧栏、底部芯片与协作成员统一使用 18 套网络真实品牌图标，未知显示「?」；功能中心上线 API Key 余额查询与提醒 / 预警 / 停用阈值、费用护栏与备用模型降级、记忆治理与私密锁定、PBKDF2 + AES-256-GCM 跨端加密同步、设备操控审计与文件快照回滚、Windows 与 Android 后台定时任务。</p></div></li>
@@ -1253,9 +1310,9 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
         <div class="plat rv">
           <div>
             <div class="plat-name"><small>WINDOWS · X64</small>Windows</div>
-            <p class="plat-desc">完整能力都在这里：<b>虚拟桌面</b>、<b>实体键鼠接管</b>、<b>Computer Use 工作模式</b>、系统权限开关、软件内更新。设置里还能做<b>对话迁移</b>：同网段自动发现，或导出 ZIP 拷到另一台电脑。只提供安装版 Setup，不做免安装压缩包；装完在开始菜单就能找到，并固定归入<b>「高效工作」</b>。3.7.2 把公网默认地址切换为固定网关并移除多余且不可用的旧内置 AG 智能体，只保留可用的 GWQ 智能 AI 模型，旧配置自动迁移；3.7.1 新增<b>GWQ 智能 AI 模型（公网网关）</b>默认通道：全新安装打开即可对话，零配置自动跟随最新版，流式输出与 2s / 5s / 10s 自动重试，断网不崩溃、不撤回消息；修复 PC 端思考过程无法展开与用户消息靠左，新增对话前依赖自检与自动修复，本地 AI 部署与对话更稳。3.7.0 的<b>工作模式 Agent 直接动手</b>：剪视频、改图片、管理文件、操作电脑与安卓，每个模型 / API 真实品牌专属头像，外观固定新版，输入框与消息气泡换行修复，API 余额阈值、费用护栏、记忆治理、跨端加密同步与后台定时任务全部保留；3.6.0 的 <b>Windows 设置「修改 / 卸载」</b>、独立<b>「修改 AG启动台」</b>窗口、安装加固与同用户单安装清理继续保留。</p>
+            <p class="plat-desc">完整能力都在这里：<b>虚拟桌面</b>、<b>实体键鼠接管</b>、<b>Computer Use 工作模式</b>、系统权限开关、软件内更新。设置里还能做<b>对话迁移</b>：同网段自动发现，或导出 ZIP 拷到另一台电脑。只提供安装版 Setup，不做免安装压缩包；装完在开始菜单就能找到，并固定归入<b>「高效工作」</b>。3.8.0 把算力调整做成真实请求参数（上下文、记忆轮数、输出 token 上限与采样参数），新增右拉 1 秒进入的持续模式与交付前自检修改的无限模式；3.7.2 把公网默认地址切换为固定网关并移除多余且不可用的旧内置 AG 智能体，只保留可用的 GWQ 智能 AI 模型，旧配置自动迁移；3.7.1 新增<b>GWQ 智能 AI 模型（公网网关）</b>默认通道：全新安装打开即可对话，零配置自动跟随最新版，流式输出与 2s / 5s / 10s 自动重试，断网不崩溃、不撤回消息；修复 PC 端思考过程无法展开与用户消息靠左，新增对话前依赖自检与自动修复，本地 AI 部署与对话更稳。3.7.0 的<b>工作模式 Agent 直接动手</b>：剪视频、改图片、管理文件、操作电脑与安卓，每个模型 / API 真实品牌专属头像，外观固定新版，输入框与消息气泡换行修复，API 余额阈值、费用护栏、记忆治理、跨端加密同步与后台定时任务全部保留；3.6.0 的 <b>Windows 设置「修改 / 卸载」</b>、独立<b>「修改 AG启动台」</b>窗口、安装加固与同用户单安装清理继续保留。</p>
             <div class="plat-actions">
-              <a class="btn blue" href="https://aka.doubaocdn.com/s/n3qPnPB5M0" data-dl="setup">下载 Setup · 81.0 MB</a>
+              <a class="btn blue" href="https://aka.doubaocdn.com/s/QEmjaqrlvw" data-dl="setup">下载 Setup · 81.3 MB</a>
             </div>
             <p class="plat-meta">Windows 10 / 11 · x64 · 安装版</p>
           </div>
@@ -1270,11 +1327,11 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
         <div class="plat rv">
           <div>
             <div class="plat-name"><small>ANDROID · APK</small>Android</div>
-            <p class="plat-desc">把进度揣在兜里：任务跑到哪、卡在哪一步，手机上直接看；发一句话就能接着干，点一下就能<b>打断</b>。和桌面端是同一套对话，不用重新讲一遍背景；手机端也能通过 ZIP 导入/导出对话，换机不丢上下文。3.1.0 新增<b>本地 AI 大模型部署（仅部署）</b>：把 8 个轻量 Ollama 模型下载到手机本机存储，不提供配置与 API。3.1.1 起内置浏览器底栏新增<b>「外部」键</b>，公告网址点击后直接进内置浏览器，再点「外部」交给手机系统浏览器。3.1.2 起<b>全部弹窗改为居中悬浮四角全圆卡片</b>，加密公告只进入通知列表，不再启动时直接弹窗。3.2.0 正式版换上 <b>DSH Go 风格界面</b>，新增<b>手机操控中心</b>、无障碍读屏、悬浮操控球与 AI 多步操作手机；继续内置 <b>llama.cpp 本地推理引擎</b>（arm64-v8a），部署轻量模型后可直接离线对话。3.5.0 正式版同步上线<b>记忆模式（长期记忆、公开 / 私密切换、首次启用私密先设置并确认数字密码）</b>、<b>定时任务</b>、<b>本地知识库</b>、<b>快捷指令与工作流</b>、<b>数据中心与备份</b>；所有选择类控件改为 AG 自绘 Windows 风格锚定下拉，数字密码统一用自绘数字键盘，不调起 Android 原生选择器或底部弹层。3.7.2 同步固定公网网关默认地址、移除旧内置 AG 智能体并自动迁移旧配置；3.7.1 手机端同步内置<b>GWQ 智能 AI 模型（公网网关）</b>通道：4G 流量也可使用同一套公网默认值，零配置直接对话；模型选择器用自绘 Windows 风格锚定下拉，GWQ 项显示「云端 · 自动跟随最新版」。3.7.0 起手机端已同步真实品牌专属头像、固定新版外观、约半屏宽输入框与单行短消息气泡；记忆治理、私密自动锁定、AlarmManager 后台闹钟、功能中心 API 余额阈值与跨端加密同步全部保留。</p>
+            <p class="plat-desc">把进度揣在兜里：任务跑到哪、卡在哪一步，手机上直接看；发一句话就能接着干，点一下就能<b>打断</b>。和桌面端是同一套对话，不用重新讲一遍背景；手机端也能通过 ZIP 导入/导出对话，换机不丢上下文。3.1.0 新增<b>本地 AI 大模型部署（仅部署）</b>：把 8 个轻量 Ollama 模型下载到手机本机存储，不提供配置与 API。3.1.1 起内置浏览器底栏新增<b>「外部」键</b>，公告网址点击后直接进内置浏览器，再点「外部」交给手机系统浏览器。3.1.2 起<b>全部弹窗改为居中悬浮四角全圆卡片</b>，加密公告只进入通知列表，不再启动时直接弹窗。3.2.0 正式版换上 <b>DSH Go 风格界面</b>，新增<b>手机操控中心</b>、无障碍读屏、悬浮操控球与 AI 多步操作手机；继续内置 <b>llama.cpp 本地推理引擎</b>（arm64-v8a），部署轻量模型后可直接离线对话。3.5.0 正式版同步上线<b>记忆模式（长期记忆、公开 / 私密切换、首次启用私密先设置并确认数字密码）</b>、<b>定时任务</b>、<b>本地知识库</b>、<b>快捷指令与工作流</b>、<b>数据中心与备份</b>；所有选择类控件改为 AG 自绘 Windows 风格锚定下拉，数字密码统一用自绘数字键盘，不调起 Android 原生选择器或底部弹层。3.8.0 同步真实算力读数、持续模式与无限模式，设置 → 工作与工具 → 算力增强 可开关；3.7.2 同步固定公网网关默认地址、移除旧内置 AG 智能体并自动迁移旧配置；3.7.1 手机端同步内置<b>GWQ 智能 AI 模型（公网网关）</b>通道：4G 流量也可使用同一套公网默认值，零配置直接对话；模型选择器用自绘 Windows 风格锚定下拉，GWQ 项显示「云端 · 自动跟随最新版」。3.7.0 起手机端已同步真实品牌专属头像、固定新版外观、约半屏宽输入框与单行短消息气泡；记忆治理、私密自动锁定、AlarmManager 后台闹钟、功能中心 API 余额阈值与跨端加密同步全部保留。</p>
             <div class="plat-actions">
-              <a class="btn blue" href="https://aka.doubaocdn.com/s/e7nanZDT83" data-dl="apk">下载 APK · 16.6 MB</a>
+              <a class="btn blue" href="https://aka.doubaocdn.com/s/eCV4VlMaU6" data-dl="apk">下载 APK · 16.6 MB</a>
             </div>
-            <p class="plat-meta">Android 8.0 及以上 · versionCode 3018</p>
+            <p class="plat-meta">Android 8.0 及以上 · versionCode 3019</p>
           </div>
           <div class="plat-shots phone-pair">
             <figure class="shot plain">
@@ -1291,11 +1348,11 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
         <div class="plat rv">
           <div>
             <div class="plat-name"><small>LINUX · X64</small>Linux</div>
-            <p class="plat-desc">与桌面端同源：模型、API、对话、权限、Computer Use 与对话迁移都一样。AppImage <b>免安装</b>，deb 给 Debian / Ubuntu，tar.gz 给其他发行版。历史版本按平台单独标注，Linux 只显示 Linux 的记录。3.7.2 同步固定公网网关默认地址、移除旧内置 AG 智能体与旧配置自动迁移；3.7.1 同步版本号：内置 GWQ 智能 AI 模型公网通道（零配置、自动跟随最新版、流式重试），修复 PC 端思考过程无法展开与用户消息靠左，新增对话前依赖自检与自动修复，修复本地 AI 部署与对话失败；3.7.0 的剪视频 / 改图片 / 文件管理 Agent 工具、真实品牌模型头像、新版固定外观、换行修复、API 余额阈值、记忆治理、跨端加密同步、后台定时任务与 Ctrl+K 全局搜索全部保留。</p>
+            <p class="plat-desc">与桌面端同源：模型、API、对话、权限、Computer Use 与对话迁移都一样。AppImage <b>免安装</b>，deb 给 Debian / Ubuntu，tar.gz 给其他发行版。历史版本按平台单独标注，Linux 只显示 Linux 的记录。3.8.0 同步真实算力、持续模式（右拉 1 秒进入，失败自动重试）与无限模式（交付前自检修改）；3.7.2 同步固定公网网关默认地址、移除旧内置 AG 智能体与旧配置自动迁移；3.7.1 同步版本号：内置 GWQ 智能 AI 模型公网通道（零配置、自动跟随最新版、流式重试），修复 PC 端思考过程无法展开与用户消息靠左，新增对话前依赖自检与自动修复，修复本地 AI 部署与对话失败；3.7.0 的剪视频 / 改图片 / 文件管理 Agent 工具、真实品牌模型头像、新版固定外观、换行修复、API 余额阈值、记忆治理、跨端加密同步、后台定时任务与 Ctrl+K 全局搜索全部保留。</p>
             <div class="plat-actions">
-              <a class="btn blue" href="https://aka.doubaocdn.com/s/oCYE4TnzjG" data-dl="appimage">AppImage · 117.8 MB</a>
-              <a class="btn ghost" href="https://aka.doubaocdn.com/s/f17mv8ufqd" data-dl="deb">deb · 81.6 MB</a>
-              <a class="btn ghost" href="https://aka.doubaocdn.com/s/BW6Uwm513P" data-dl="tar">tar.gz · 111.2 MB</a>
+              <a class="btn blue" href="https://aka.doubaocdn.com/s/sHIG2NSxkP" data-dl="appimage">AppImage · 117.8 MB</a>
+              <a class="btn ghost" href="https://aka.doubaocdn.com/s/vemdDLPKTp" data-dl="deb">deb · 82.2 MB</a>
+              <a class="btn ghost" href="https://aka.doubaocdn.com/s/EYTdyMcOLg" data-dl="tar">tar.gz · 111.2 MB</a>
             </div>
             <p class="plat-meta">x86_64 · AppImage / deb / tar.gz</p>
           </div>
@@ -1336,6 +1393,7 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
             <li>对话、文件 / 图片 / 视频理解、联网检索、生图生视频、群聊协作、任务与产物管理。</li>
             <li>虚拟桌面与实体键鼠接管：静默、授权、虚拟桌面三种模式；危险进程单独申请。</li>
             <li>工作模式统一 Computer Use：先截屏看屏幕，再移动 / 点击 / 输入 / 按键 / 滚动，一次一个动作；也能直接剪视频、改图片、管理文件，聊天上传的附件自动把真实本机路径交给 Agent。</li>
+            <li>3.8.0：算力 0–100 真实生效，新增持续模式（设置里开启，算力拉满右拉 1 秒进入，失败自动重试）与无限模式（交付前自检修改直到无破绽）；对话模式完整闭环，工作模式加入自检要求。</li>
             <li>3.7.2：内置 GWQ 智能 AI 模型公网网关默认地址切换为固定地址，旧临时隧道失效后无需配置即可恢复对话；移除多余且不可用的旧内置 AG 智能体，只保留可用的 GWQ 智能 AI 模型，旧配置自动迁移；公网网关首页可一键进入 AG 官网并在线简单对话。</li>
             <li>3.7.1：内置 GWQ 智能 AI 模型（公网网关）默认通道，零配置即可对话并自动跟随最新版；修复思考过程无法展开与用户消息靠左，对话前自动检查并修复本地模型 / 网关 / 隧道，本地 AI 部署与对话更稳。</li>
             <li>3.7.0：模型中心 / 选择器 / 顶栏 / 侧栏 / 底部芯片统一显示每个模型自己的真实品牌头像，未知服务商显示「?」；外观永久固定为「新版 · 纯色玻璃」；短消息单行显示、长消息到对话框一半多才折行。</li>
@@ -1369,16 +1427,17 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
             <li>加密公告：与桌面端同一套密文和解密逻辑，按手机当前选择的界面语言显示对应译文；3.1.2 起只进入通知列表，不再启动弹窗，通知详情里的网址可点击直接进入内置浏览器。</li>
             <li>内置浏览器「外部」键：底栏提供「外部」按钮，点击通过 Android 系统浏览器（ACTION_VIEW）打开当前网址。</li>
             <li>内测入口：连续快速点击当前版本号 5 次后静默弹出密码框，输入访问码解锁内测更新源；不再显示独立测试版入口。</li>
+            <li>3.8.0：手机端同步真实算力读数、算力弹窗与模型面板的连续数值调整，持续模式与无限模式在 设置 → 工作与工具 → 算力增强 中开关，输入区显示持续 / 无限标记。</li>
             <li>3.7.2：手机端同步固定公网网关默认地址、移除旧内置 AG 智能体与旧配置自动迁移，只保留可用的 GWQ 智能 AI 模型。</li>
             <li>3.7.1：手机端同步内置 GWQ 智能 AI 模型（公网网关）通道，4G 下使用同一套默认值零配置对话；选择器继续使用自绘 Windows 风格锚定下拉。</li>
             <li>3.7.0：手机端同步真实品牌专属头像、固定新版外观、约半屏宽输入框与单行短消息气泡；定时任务接入系统 AlarmManager 后台闹钟。</li>
           </ul></div>
           <div><h4>安装</h4><ol class="spec-step">
-            <li>下载 APK（约 16.6 MB，versionCode 3018，内置推理引擎，arm64-v8a 64 位）。</li>
+            <li>下载 APK（约 16.6 MB，versionCode 3019，内置推理引擎，arm64-v8a 64 位）。</li>
             <li>允许本次安装未知来源应用。</li>
             <li>安装后打开，完成引导并在设置里选择模型。</li>
           </ol></div>
-          <p class="mini">Android 8.0 及以上 · versionCode 3018 · 与 Windows / Linux 同步更新。</p>
+          <p class="mini">Android 8.0 及以上 · versionCode 3019 · 与 Windows / Linux 同步更新。</p>
         </article>
 
         <article class="spec-card rv">
@@ -1394,6 +1453,7 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
             <li>Computer Use 与对话迁移和 Windows 同源：可自动发现同网段电脑，也可导出 ZIP。</li>
             <li>本地模型 API 监听 0.0.0.0，可被同网段或已做端口映射的设备调用。</li>
             <li>加密公告与 Windows / Android 共用同一份密文，按界面语言显示 18 种译文；3.1.2 起只进入通知列表，不再启动弹窗，通知详情里的网址可点击直接进入内置浏览器。</li>
+            <li>3.8.0：Linux 端同步真实算力、持续模式与无限模式，算力读数与三端一致。</li>
             <li>3.7.2：同步固定公网网关默认地址、移除旧内置 AG 智能体与旧配置自动迁移，只保留可用的 GWQ 智能 AI 模型。</li>
             <li>3.7.1：同步内置 GWQ 智能 AI 模型公网通道、PC 思考过程与消息靠右修复、对话前依赖自检自动修复与本地 AI 部署稳定性修复。</li>
             <li>3.7.0：同步真实品牌模型头像、固定新版外观、输入框 / 气泡换行修复，以及剪视频、改图片、文件管理 Agent 工具与功能中心 API 余额阈值、记忆治理、跨端加密同步。</li>
@@ -1417,14 +1477,14 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
         <div class="sec-no">下载<b>08</b></div>
         <div>
           <h2>选一个版本，<br>装到你的机器上。</h2>
-          <p class="sec-sub" id="dlIntro"><span id="dlVerText" hidden aria-hidden="true" style="display:none">3.7.2</span>已更新至最新版，发布于 <b id="dlDateText">2027-01-02</b>。Windows 只有安装版 Setup；Android 直接装 APK；Linux 按发行版挑一种。装好之后，版本更新都在软件内完成。</p>
+          <p class="sec-sub" id="dlIntro"><span id="dlVerText" hidden aria-hidden="true" style="display:none">3.8.0</span>已更新至最新版，发布于 <b id="dlDateText">2027-01-02</b>。Windows 只有安装版 Setup；Android 直接装 APK；Linux 按发行版挑一种。装好之后，版本更新都在软件内完成。</p>
         </div>
       </div>
 
       <div class="dl-shell rv">
         <div class="dl-head">
           <b>AG 启动台</b>
-          <span id="dlVer" hidden aria-hidden="true" style="display:none">3.7.2</span>
+          <span id="dlVer" hidden aria-hidden="true" style="display:none">3.8.0</span>
           <span class="date" id="dlDate">2027-01-02 · Windows / Android / Linux</span>
         </div>
         <p class="dl-note">官网与本页随版本更新。安装包直链指向当前版本；如果软件内检查到新版本，会直接在软件里下载并显示进度，只有下载失败时才提示是否前往浏览器。</p>
@@ -1432,45 +1492,45 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
         <div class="dl-rows">
           <div class="dl-row">
             <div class="t"><b>Windows 安装版</b><span>Setup · x64 · Windows 10 / 11</span></div>
-            <div class="s"><span id="szSetup">81.0 MB</span> · <code>.exe</code> · 安装版</div>
-            <a class="btn blue sm" href="https://aka.doubaocdn.com/s/n3qPnPB5M0" data-dl="setup">下载</a>
+            <div class="s"><span id="szSetup">81.3 MB</span> · <code>.exe</code> · 安装版</div>
+            <a class="btn blue sm" href="https://aka.doubaocdn.com/s/QEmjaqrlvw" data-dl="setup">下载</a>
           </div>
           <div class="dl-row">
             <div class="t"><b>Android</b><span>APK · Android 8.0 及以上</span></div>
-            <div class="s"><span id="szApk">16.6 MB</span> · <code>.apk</code> · versionCode 3018</div>
-            <a class="btn blue sm" href="https://aka.doubaocdn.com/s/e7nanZDT83" data-dl="apk">下载</a>
+            <div class="s"><span id="szApk">16.6 MB</span> · <code>.apk</code> · versionCode 3019</div>
+            <a class="btn blue sm" href="https://aka.doubaocdn.com/s/eCV4VlMaU6" data-dl="apk">下载</a>
           </div>
           <div class="dl-row">
             <div class="t"><b>Linux AppImage</b><span>免安装 · 赋权后直接运行</span></div>
             <div class="s"><span id="szAppImage">117.8 MB</span> · <code>.AppImage</code></div>
-            <a class="btn blue sm" href="https://aka.doubaocdn.com/s/oCYE4TnzjG" data-dl="appimage">下载</a>
+            <a class="btn blue sm" href="https://aka.doubaocdn.com/s/sHIG2NSxkP" data-dl="appimage">下载</a>
           </div>
           <div class="dl-row">
             <div class="t"><b>Linux deb</b><span>Debian / Ubuntu</span></div>
-            <div class="s"><span id="szDeb">81.6 MB</span> · <code>.deb</code></div>
-            <a class="btn ghost sm" href="https://aka.doubaocdn.com/s/f17mv8ufqd" data-dl="deb">下载</a>
+            <div class="s"><span id="szDeb">82.2 MB</span> · <code>.deb</code></div>
+            <a class="btn ghost sm" href="https://aka.doubaocdn.com/s/vemdDLPKTp" data-dl="deb">下载</a>
           </div>
           <div class="dl-row">
             <div class="t"><b>Linux tar.gz</b><span>其他发行版</span></div>
             <div class="s"><span id="szTar">111.2 MB</span> · <code>.tar.gz</code></div>
-            <a class="btn ghost sm" href="https://aka.doubaocdn.com/s/BW6Uwm513P" data-dl="tar">下载</a>
+            <a class="btn ghost sm" href="https://aka.doubaocdn.com/s/EYTdyMcOLg" data-dl="tar">下载</a>
           </div>
         </div>
 
         <div class="dl-sha" id="shaBox">
           <div style="margin-bottom:10px"><button class="sha-toggle" id="shaToggle" aria-expanded="false">查看 SHA-256 校验值 ↓</button></div>
-          <div>Setup：<code id="shaSetup">9139d4c60749932e436533c5985a031b756af7cc3aea5f1a9e39e4192d20b767</code></div>
-          <div>APK：<code id="shaApk">ea72af6a4ef2a4e99397e37f397d8b54e3c2077587337e7890f292054a56c0bf</code></div>
-          <div>AppImage：<code id="shaAppImage">cf486b9ba766a980e7b0a92970ac36a22fead2442479c6eb2ecade1c5aee38bf</code></div>
-          <div>deb：<code id="shaDeb">7798e0c861fbc4ad93318430544d70a094e0b972042b022d6608d237912e3b84</code></div>
-          <div>tar.gz：<code id="shaTar">54020690e8a69a66f5f89a49246d87beabc539651dd5aa3a0f6aac2cb9299b98</code></div>
-          <div style="margin-top:12px"><a class="sha-toggle" href="https://aka.doubaocdn.com/s/4nPXRivawj" target="_blank" rel="noopener">下载 SHA256SUMS.txt ↗</a> &nbsp; <a class="sha-toggle" href="https://aka.doubaocdn.com/s/a8USYdw3qZ" target="_blank" rel="noopener">下载发布说明.txt ↗</a></div>
+          <div>Setup：<code id="shaSetup">ff2e1e3f8aee0613c56ce3352ef3c064f685d16c26cc5f8847a0ffa700184247</code></div>
+          <div>APK：<code id="shaApk">5410e1b439c3bd547271a66c99cd679cdef21ee28f07d7fde34282abf8b654ea</code></div>
+          <div>AppImage：<code id="shaAppImage">6e6291b26a0ced30f0d56fffb09e7b3348df9e0a8a3f128e903e30e4cc40227a</code></div>
+          <div>deb：<code id="shaDeb">358bc5ac092315053f8f78ed818e88b32f21170911227d5ed8531ae3a6674e9f</code></div>
+          <div>tar.gz：<code id="shaTar">bf28f70964c2d9e53984a7d22530968f6ac210da11fbf7d97270b4283feabbdf</code></div>
+          <div style="margin-top:12px"><a class="sha-toggle" href="https://aka.doubaocdn.com/s/jQg2ZTPtz7" target="_blank" rel="noopener">下载 SHA256SUMS.txt ↗</a> &nbsp; <a class="sha-toggle" href="https://aka.doubaocdn.com/s/I1d1PSTVqH" target="_blank" rel="noopener">下载发布说明.txt ↗</a></div>
         </div>
       </div>
 
       <div class="hist rv">
         <b>历史版本</b>
-        <span>3.7.2</span><span>3.7.1</span><span>3.7.0</span><span>3.6.0</span><span>3.5.0</span><span>3.2.2</span><span>3.2.0</span><span>3.1.3</span><span>3.1.2</span><span>3.1.1</span><span>3.1.0</span><span>3.0.3 Beta</span><span>3.0.2 Beta</span><span>3.0.0</span><span>2.9.8</span><span>2.9.7</span><span>2.9.6</span><span>2.9.5</span><span>2.5.17</span><span>2.5.16</span><span>2.5.15</span><span>2.5.14</span>
+        <span>3.8.0</span><span>3.7.2</span><span>3.7.1</span><span>3.7.0</span><span>3.6.0</span><span>3.5.0</span><span>3.2.2</span><span>3.2.0</span><span>3.1.3</span><span>3.1.2</span><span>3.1.1</span><span>3.1.0</span><span>3.0.3 Beta</span><span>3.0.2 Beta</span><span>3.0.0</span><span>2.9.8</span><span>2.9.7</span><span>2.9.6</span><span>2.9.5</span><span>2.5.17</span><span>2.5.16</span><span>2.5.15</span><span>2.5.14</span>
         <span style="border:0;background:none;padding-left:0">完整记录在客户端「设置 → 更新与关于 → 历史版本」，只显示当前平台的更新。</span>
       </div>
     </div>
