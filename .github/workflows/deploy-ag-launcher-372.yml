@@ -1,0 +1,55 @@
+name: Deploy AG Launcher page 3.7.2
+
+on:
+  push:
+    paths:
+      - '.deploy/ag-launcher-3.7.2'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Fetch AG Launcher 3.7.2 page
+        run: |
+          set -e
+          fetch() {
+            url="$1"; out="$2"
+            for n in 1 2 3 4 5; do
+              echo "fetch $out attempt $n"
+              if timeout 45s curl -fsSL --connect-timeout 12 --max-time 40 --retry 2 --retry-delay 2 "$url&n=$n" -o "$out.tmp"; then
+                mv "$out.tmp" "$out"; return 0
+              fi
+              sleep 2
+            done
+            return 1
+          }
+          mkdir -p AG-Launcher
+          fetch 'https://aka.doubaocdn.com/s/AtVEaafqSA?v=372' AG-Launcher/index.html
+          test "$(wc -c < AG-Launcher/index.html)" -gt 100000
+          grep -q '当前版本 3.7.2 已更新' AG-Launcher/index.html
+          grep -q 'n3qPnPB5M0' AG-Launcher/index.html
+          grep -q 'e7nanZDT83' AG-Launcher/index.html
+          grep -q 'oCYE4TnzjG' AG-Launcher/index.html
+          grep -q 'f17mv8ufqd' AG-Launcher/index.html
+          grep -q 'BW6Uwm513P' AG-Launcher/index.html
+          grep -q '4nPXRivawj' AG-Launcher/index.html
+          grep -q 'versionCode 3018' AG-Launcher/index.html
+          grep -q 'GWQ 智能 AI 模型' AG-Launcher/index.html
+          grep -q '修改 AG启动台' AG-Launcher/index.html
+          grep -q '9139d4c6' AG-Launcher/index.html
+          grep -q '已更新' AG-Launcher/index.html
+      - name: Commit page
+        run: |
+          git config user.name 'GWQdm'
+          git config user.email 'GWQdm@users.noreply.github.com'
+          git add AG-Launcher/index.html
+          if git diff --cached --quiet; then echo 'no change'; exit 0; fi
+          git commit -m 'Publish AG Launcher 3.7.2 site page'
+          git push
