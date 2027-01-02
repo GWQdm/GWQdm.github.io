@@ -7,7 +7,6 @@
 <meta name="description" content="AG 启动台是跑在本机的桌面智能体：176 个本地模型整理、139 个可一键部署、PC 桌面宠物、本地模型 API、虚拟桌面与键鼠接管、Windows / Android / Linux 三端同步。">
 <meta name="theme-color" content="#f2f2ee">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY4Y2ZmIi8+PHN0b3Agb2Zmc2V0PSIuNTUiIHN0b3AtY29sb3I9IiM4YjVjZjYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmNDcyYjYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExOCIgZmlsbD0idXJsKCNnKSIvPjxwYXRoIGQ9Ik0yNTYgNzhjMTIgMTEwIDY2IDE2NCAxNzYgMTc4LTExMCAxNC0xNjQgNjgtMTc2IDE3OC0xMi0xMTAtNjYtMTY0LTE3Ni0xNzggMTEwLTE0IDE2NC02OCAxNzYtMTc4eiIgZmlsbD0iI2ZmZiIvPjwvc3ZnPg==">
-<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
 <style>
 :root{
   --paper:#f2f2ee; --white:#ffffff; --ink:#0d0d10; --muted:#6b6b72;
@@ -150,6 +149,14 @@ h2{margin:0;font-size:clamp(34px,4.4vw,62px);line-height:1.14;letter-spacing:-.0
 .sec-sub{margin:18px 0 0;font-size:15.5px;line-height:1.9;color:#4a4a52;max-width:44em}
 .sec-sub b{font-weight:700;color:var(--ink)}
 
+/* 3.7.0 展示网格：去掉 figure 默认 40px 外边距，说明文字改为上下排版 */
+#v370 figure.shot{margin:0;width:100%}
+#v370 .shot figcaption{display:block}
+#v370 .shot figcaption b{display:block;margin-bottom:4px}
+.v370-grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px;align-items:start}
+.v370-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px;align-items:start}
+@media(max-width:1000px){.v370-grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.v370-grid4,.v370-grid2{grid-template-columns:1fr}}
 /* 能力卡片 */
 .cap-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:22px;margin-top:44px;align-items:start}
 .cap-grid>*{min-width:0}
@@ -364,13 +371,14 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
       <a href="#pet">桌宠</a>
       <a href="#migrate">对话迁移</a>
       <a href="#models">模型与 API</a>
+      <a href="#v370">3.7.0 更新</a>
       <a href="#notice">加密公告</a>
       <a href="#platforms">三端说明</a>
       <a href="#download">下载</a>
     </nav>
     <div class="nav-cta">
-      <span class="ver-chip" aria-label="当前版本 3.6.0 已更新"><span class="ver-text">最新版</span><b>3.6.0</b><i class="state-chip ok">已更新</i></span>
-      <span id="navVer" hidden aria-hidden="true" style="display:none">3.6.0</span>
+      <span class="ver-chip" aria-label="当前版本 3.7.0 已更新"><span class="ver-text">最新版</span><b>3.7.0</b><i class="state-chip ok">已更新</i></span>
+      <span id="navVer" hidden aria-hidden="true" style="display:none">3.7.0</span>
       <a class="btn blue" href="#download">下载
         <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v8m0 0l3.2-3.2M8 10L4.8 6.8M3 13h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
       </a>
@@ -386,7 +394,7 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
         <div>
           <p class="kicker"><i></i>AG 启动台 · 本地优先的桌面智能体</p>
           <h1>把电脑<br>交给 <em>AG</em>。</h1>
-          <p class="lead">AG 启动台跑在你自己的机器上。能读文件、看图片和视频、开一个虚拟桌面、接管鼠标键盘，也能把 <b>176 个本地模型</b>整理好，其中 139 个能一键部署，让这台电脑随时当 API 服务器用。3.6.0 正式版把 Windows 安装与维护做扎实：修复安装写入失败，每次安装恢复 AG 专属图标并固定归入「高效工作」；Windows 11 自带「设置 → 应用 → 安装的应用」可直接「修改 / 卸载」，修改会打开独立的「修改 AG启动台」窗口；修复正常启动却误弹崩溃窗口；同一 Windows 用户只保留一个 AG 启动台，多版本自动留最高版本、同版本只留一份。3.5.0 的功能中心（<b>长期记忆模式</b>、<b>定时任务</b>、<b>本地知识库</b>、<b>快捷指令与工作流</b>、<b>数据中心与备份</b>）与自绘控件全部保留。</p>
+          <p class="lead">AG 启动台跑在你自己的机器上。能读文件、看图片和视频、开一个虚拟桌面、接管鼠标键盘，也能把 <b>176 个本地模型</b>整理好，其中 139 个能一键部署，让这台电脑随时当 API 服务器用。3.7.0 正式版让它真正直接动手：工作模式下<b>剪视频、改图片、管理文件、操作电脑与安卓</b>；聊天里上传的附件自动把真实本机路径交给 Agent，说一句“裁剪成 200×200”“剪掉前 5 秒”就能出片。每个本地模型与 API 都换上<b>真实品牌专属头像</b>（未知显示「?」），外观永久固定为<b>「新版 · 纯色玻璃」</b>，输入框和消息气泡换行彻底修好。功能中心把 <b>API 余额阈值、费用护栏、记忆治理、跨端加密同步、操控审计回滚与后台定时任务</b>一起带上来；3.6.0 的 Windows 安装加固、独立「修改 AG启动台」窗口与同用户单安装清理全部保留。</p>
           <div class="hero-actions">
             <a class="btn blue" href="#download">下载最新版</a>
             <a class="btn ghost" href="#ability">先看看它能做什么</a>
@@ -401,10 +409,10 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
         <div class="stage">
           <div class="win">
             <span class="dots"><i></i><i></i><i></i></span>
-            <img src="https://aka.doubaocdn.com/s/pBZ52ouUXX" alt="AG 启动台桌面端高斯模糊玻璃首页：悬浮侧栏、动态问候与磨砂输入卡" width="1440" height="900" loading="eager">
+            <img src="https://aka.doubaocdn.com/s/CANRh1pWqk" alt="AG 启动台 3.7.0 桌面端新版纯色玻璃首页：悬浮侧栏、真实 DeepSeek 品牌头像、单行消息气泡与宽输入框" width="1440" height="900" loading="eager">
           </div>
           <div class="phone">
-            <img src="https://aka.doubaocdn.com/s/c6gnYwuerx" alt="AG 启动台手机端玻璃首页：居中问候与底部悬浮输入卡" width="390" height="844" loading="lazy">
+            <img src="https://aka.doubaocdn.com/s/TNDUl7cfMd" alt="AG 启动台 3.7.0 手机端新版纯色玻璃首页：DeepSeek 专属头像与约半屏宽输入框" width="780" height="1688" loading="lazy">
           </div>
           <span class="stage-tag">桌面端实机截图</span>
         </div>
@@ -484,11 +492,11 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
 
       <div class="cap-grid">
         <figure class="shot rv">
-          <img src="https://aka.doubaocdn.com/s/gM0i8YBBkd" alt="桌面端新建群聊弹窗：选择参与协作的模型、交流轮数与一键创建" width="520" height="456" loading="lazy">
+          <img src="https://aka.doubaocdn.com/s/gn2cNbGAFp" alt="桌面端新建群聊弹窗：选择参与协作的模型、交流轮数与一键创建" width="1440" height="900" loading="lazy">
           <figcaption><b>桌面端</b>新建群聊：勾选模型、选交流轮数，一键创建；第 1 位是群主，负责最后汇总。</figcaption>
         </figure>
         <figure class="shot rv d1">
-          <img src="https://aka.doubaocdn.com/s/oWvnBvpvxE" alt="手机端新建群聊底部弹层" width="400" height="833" loading="lazy">
+          <img src="https://aka.doubaocdn.com/s/JJktO3YDom" alt="手机端新建群聊底部弹层" width="824" height="1830" loading="lazy">
           <figcaption><b>手机端</b>同一个功能收进底部弹层，单手能选完，创建后直接进群。</figcaption>
         </figure>
       </div>
@@ -617,7 +625,7 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
 
       <div class="cap-grid" style="grid-template-columns:1.35fr .95fr">
         <figure class="shot rv">
-          <img src="https://aka.doubaocdn.com/s/YVk6sB1VD2" alt="设置 - AI 模型与 API：云端与内置模型列表，每个模型可单独配置" width="812" height="700" loading="lazy">
+          <img src="https://aka.doubaocdn.com/s/3s34Y8H7z7" alt="设置 - AI 模型与 API：云端与内置模型列表，每个模型可单独配置" width="1440" height="900" loading="lazy">
           <figcaption><b>设置 → AI 模型与 API</b>每个模型单独改地址、模型名、Key；内置 AG 智能体免 Key，DeepSeek V4.1 Flash 等填上 Key 就能用。</figcaption>
         </figure>
         <div class="rv d1">
@@ -682,15 +690,97 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
       <div class="api-extra">
           <div style="display:contents">
             <figure class="shot rv d2">
-              <img src="https://aka.doubaocdn.com/s/rJxKiI3VUv" alt="部署模型确认弹窗：用途、规格、硬件要求、许可与存放位置" width="1240" height="833" loading="lazy">
+              <img src="https://aka.doubaocdn.com/s/lcvJLHOWFB" alt="部署模型确认弹窗：用途、规格、硬件要求、许可与存放位置" width="1240" height="833" loading="lazy">
               <figcaption><b>部署前先看清</b>规格、体积、硬件、许可、存哪，确认了才下载。</figcaption>
             </figure>
             <figure class="shot rv d3">
-              <img src="https://aka.doubaocdn.com/s/yVVCv1LPn3" alt="API 可用性检查：网关、端口、局域网、防火墙、引擎与密钥逐项检查" width="1240" height="833" loading="lazy">
+              <img src="https://aka.doubaocdn.com/s/AtJ7Xidbnn" alt="API 可用性检查：网关、端口、局域网、防火墙、引擎与密钥逐项检查" width="1240" height="833" loading="lazy">
               <figcaption><b>可用性检查</b>六项逐条过，红了就点修复。</figcaption>
             </figure>
           </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ===== 3.7.0：外观固定新版、换行修复、Agent 直接动手与真实品牌头像 ===== -->
+  <section class="sec" id="v370">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="sec-no">新增<b>3.7.0</b></div>
+        <div>
+          <h2>每个模型有自己的脸，<br>每句话都按你的宽度来。</h2>
+          <p class="sec-sub">3.7.0 正式版把「能用」做成「顺手」：每个模型与 API 显示自己的真实品牌头像，未知服务商显示「?」；外观永久固定为新版 · 纯色玻璃，旧版外观彻底移除；输入框与消息气泡换行修好，短消息「你好」单行显示，长消息到对话框一半多才折行。更重要的是 Agent 真的能直接动手：剪视频、改图片、管理文件、操作电脑与安卓，聊天上传的附件自动把真实本机路径交给 Agent。功能中心同步上线 API 余额监控与阈值停用、费用护栏、记忆治理、跨端加密同步、操控审计回滚与后台定时任务。</p>
+        </div>
+      </div>
+
+      <div class="cap-grid">
+        <figure class="shot rv">
+          <img src="https://aka.doubaocdn.com/s/CANRh1pWqk" alt="AG 启动台 3.7.0 电脑端主对话：选择 DeepSeek 后顶栏、侧栏、底部模型芯片显示蓝色鲸鱼真实 Logo，输入框宽 690px，短消息“你好”单行显示" width="1440" height="900" loading="lazy">
+          <figcaption><b>选谁就显示谁的真实头像</b>DeepSeek 显示蓝色鲸鱼、Kimi 显示黑色 K、通义千问显示紫色标志、GLM / 文心 / OpenAI / Claude / Gemini / Grok / Mistral / 豆包 / Workbuddy 各用各的图标；模型中心、选择器、顶栏、侧栏、底部芯片与协作成员全部统一。</figcaption>
+        </figure>
+        <div class="rv d1">
+          <div class="api-copy" style="gap:18px">
+            <div style="border-top-color:var(--line)">
+              <h3 style="font-size:16px">18 套真实品牌图标，不再共用固定图标</h3>
+              <p style="color:#55555c">内置 DeepSeek、通义千问、Kimi、智谱 GLM、文心一言、OpenAI、Claude、Gemini、Grok、Mistral、豆包、Workbuddy、Ollama、Llama、LM Studio、vLLM、LocalAI 等网络真实图标；AG 自有模型用专属渐变星芒，本地记忆用记忆图标；无法识别的自定义模型显示灰色圆形「?」；手动上传头像最优先。</p>
+            </div>
+            <div style="border-top-color:var(--line)">
+              <h3 style="font-size:16px">换行修好：短消息一行，长消息到一半多才折行</h3>
+              <p style="color:#55555c">桌面端用户消息气泡最大约对话框的 76%，手机端约 84%；「你好」这类短消息单行显示，长消息超过一半多才自然折行，只有主动换行才换行。手机端输入框加宽到约屏幕 55%，长文本输入时自动增高到 113px。</p>
+            </div>
+            <div style="border-top-color:var(--line)">
+              <h3 style="font-size:16px">外观永久固定为「新版 · 纯色玻璃」</h3>
+              <p style="color:#55555c">抽屉、顶栏与设置页的新版 / 旧版切换入口全部移除；旧本地配置、状态写入、配置导入与跨端同步恢复一律强制新版；设置页固定显示「新版 · 纯色玻璃」与「默认」，右上角状态显示「未更新」。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="v370-grid4">
+        <figure class="shot rv">
+          <img src="https://aka.doubaocdn.com/s/jcc4fjyY3G" alt="电脑端模型中心：AG、DeepSeek、Kimi、Workbuddy、通义千问、GLM、文心、OpenAI、Claude、Gemini、Grok、Mistral 等真实品牌头像" width="1440" height="900" loading="lazy">
+          <figcaption><b>模型中心 · 真实品牌头像（电脑端）</b>16 个模型头像全部加载成功，白底圆角承载，Kimi / Workbuddy / AG 满铺型图标单独适配。</figcaption>
+        </figure>
+        <figure class="shot rv">
+          <img src="https://aka.doubaocdn.com/s/uUkGAkkPke" alt="设置 → 工作与工具 → Agent 能力：操作电脑 CUA、剪辑视频、编辑图片、管理文件、操作安卓、运行命令" width="1440" height="900" loading="lazy">
+          <figcaption><b>Agent 能力卡片</b>设置 → 工作与工具新增，显示本机 FFmpeg 媒体引擎是否就绪；Windows 找不到时首次使用会自动下载官方 essentials 包。</figcaption>
+        </figure>
+        <figure class="shot rv">
+          <img src="https://aka.doubaocdn.com/s/ITIfn1pUUq" alt="手机端模型中心：AG 智能体、DeepSeek、Kimi、Workbuddy 等真实品牌头像" width="780" height="1688" loading="lazy">
+          <figcaption><b>模型中心 · 真实品牌头像（手机端）</b>安卓端同样使用各自专属的真实图标，不再共用固定星芒或服务器图标。</figcaption>
+        </figure>
+        <figure class="shot rv">
+          <img src="https://aka.doubaocdn.com/s/abKwDblUYU" alt="工作模式首页：剪一段视频、改一张图片入口，点击后切到工作模式并填入提示词" width="1440" height="900" loading="lazy">
+          <figcaption><b>剪一段视频 / 改一张图片</b>首页新增两个工作入口，点一下自动切到工作模式并填入提示词；Agent 直接调用本机媒体工具执行并输出成片。</figcaption>
+        </figure>
+      </div>
+
+      <div class="v370-grid2">
+        <figure class="shot rv">
+          <img src="https://aka.doubaocdn.com/s/xvRnQu5QQ7" alt="功能中心 · API 余额与阈值：查询 API Key 账户余额，提醒线、预警线、停用线，低余额自动停用与恢复自动启用" width="1440" height="900" loading="lazy">
+          <figcaption><b>API 余额与阈值</b>直接向服务商查询每个 API Key 的账户余额；低于提醒线通知，低于停用线自动停用，充值恢复后自动重新启用；支持自定义余额查询模板。</figcaption>
+        </figure>
+        <figure class="shot rv">
+          <img src="https://aka.doubaocdn.com/s/MFIscsVLqk" alt="功能中心 · 跨端加密同步：PBKDF2-SHA256 + AES-256-GCM 端到端加密快照、本机快照与 WebDAV" width="1440" height="900" loading="lazy">
+          <figcaption><b>跨端加密同步</b>PBKDF2-SHA256 + AES-256-GCM 端到端加密快照；可勾选对话、长期记忆、项目、偏好设置与工作流，支持本机快照、WebDAV 与冲突策略。</figcaption>
+        </figure>
+        <figure class="shot rv">
+          <img src="https://aka.doubaocdn.com/s/dG7hNi6XOH" alt="功能中心 · 定时任务：后台调度、失败重试与错过补跑，Windows / Android 后台驻留" width="1440" height="900" loading="lazy">
+          <figcaption><b>后台定时任务</b>Windows 随系统登录静默驻留，到点执行并写入通知中心；Android 接入系统 AlarmManager 后台闹钟，应用被清理后由系统闹钟提醒补跑；支持错过自动补跑与失败重试。</figcaption>
+        </figure>
+        <figure class="shot rv">
+          <img src="https://aka.doubaocdn.com/s/GBinDm6hMc" alt="功能中心 · 记忆模式与记忆治理：公开 / 私密切换、首次设置私密密码、待确认、合并、有效期与自动锁定" width="1440" height="900" loading="lazy">
+          <figcaption><b>记忆模式与记忆治理</b>长期记忆公开 / 私密切换，公开无需密码；首次启用私密先设置并确认数字密码；私密锁定时不注入任何记忆；支持待确认、合并、有效期、分类与自动锁定。</figcaption>
+        </figure>
+      </div>
+
+      <ul class="safe-list rv" style="margin-top:30px">
+        <li><span class="n">1</span><div><b>Agent 直接剪视频、改图片、管理文件</b><p>新增 <code>image_edit</code>、<code>video_edit</code>、<code>media_info</code>、<code>file_ops</code> 四个工具：图片支持缩放、裁剪、旋转、翻转、压缩、转格式、调色、8 类滤镜、中文水印、叠加与拼接；视频支持截取、拼接、变速、压缩、裁剪缩放、旋转、加 / 去背景音乐、静音、提取音频、烧录字幕、加文字、抽帧、转 GIF；文件支持列目录、读文本 / 代码与 docx / xlsx / pptx / pdf、写文件、搜索、复制、移动、新建文件夹、压缩解压。</p></div></li>
+        <li><span class="n">2</span><div><b>聊天附件自动把真实本机路径交给 Agent</b><p>桌面端通过 <code>webUtils.getPathForFile</code> 记录附件真实路径并附在工作模式用户消息末尾；上传图片或视频后直接说“裁剪成 200×200”“剪掉前 5 秒”，Agent 不再反问路径。工具循环上限提升到 16 步，媒体工具超时 240 秒，工具结果回传上限提升到 6000 字符。</p></div></li>
+        <li><span class="n">3</span><div><b>费用护栏与备用模型</b><p>单次任务花费上限、月预算硬停用；主模型超时或失败自动切到备用模型并显示调用链路；余额不足被自动停用的 API Key 不参与调用，自动使用其它可用模型。</p></div></li>
+        <li><span class="n">4</span><div><b>操控审计与文件快照回滚</b><p>记录设备操控、自动停用 API Key 等操作；设备操作前建立文件快照，可从功能中心查看审计记录并回滚到指定快照。</p></div></li>
+        <li><span class="n">5</span><div><b>Windows 安装与维护能力全部保留</b><p>3.6.0 的安装前清理旧进程、目录可写检查、核心文件校验、专属紫色星芒图标、开始菜单「高效工作」分类、Windows 设置「修改 / 卸载」、独立 620×800「修改 AG启动台」窗口、启动误报修复与同用户单安装自动清点全部保留。</p></div></li>
+      </ul>
     </div>
   </section>
 
@@ -731,7 +821,7 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
       <ul class="safe-list rv" style="margin-top:30px">
         <li><span class="n">1</span><div><b>一键移动位置</b><p>选择新目录后迁移整个安装，更新桌面 / 开始菜单 / 卸载快捷方式、卸载注册表和「高效工作」分类，清理旧目录后在新位置重启；也支持从 D 盘等位置移回默认目录。</p></div></li>
         <li><span class="n">2</span><div><b>修复安装</b><p>重写专属图标、桌面与开始菜单快捷方式、卸载快捷方式、安装信息、卸载项「修改」入口与「高效工作」分类，刷新 Windows 图标与开始菜单缓存，并顺带清理重复安装。</p></div></li>
-        <li><span class="n">3</span><div><b>重新安装</b><p>读取正式版清单、下载并校验最新 3.6.0 安装包（SHA-256），退出当前程序后静默重装并重新打开；用户数据保留。</p></div></li>
+        <li><span class="n">3</span><div><b>重新安装</b><p>读取正式版清单、下载并校验最新 3.7.0 安装包（SHA-256），退出当前程序后静默重装并重新打开；用户数据保留。</p></div></li>
         <li><span class="n">4</span><div><b>打开安装目录</b><p>在资源管理器里直接定位当前安装目录，查看安装文件与图标资源。</p></div></li>
         <li><span class="n">5</span><div><b>清理旧版本残留</b><p>清理旧快捷方式、旧安装目录、重复安装副本与未完成的临时下载，不影响当前安装和用户数据。</p></div></li>
         <li><span class="n">6</span><div><b>卸载 AG启动台</b><p>打开 Windows 标准卸载向导；可以按向导卸载或取消，取消后安装目录保持完好。</p></div></li>
@@ -1016,6 +1106,7 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
 
       <div class="safe-grid">
         <ul class="safe-list rv">
+          <li><span class="n">3.7.0</span><div><b>外观永久新版 + 输入框与气泡换行修复 + Agent 直接剪视频 / 改图片 / 管理文件 + 每个模型真实品牌头像 + API 余额阈值 + 记忆治理 + 跨端加密同步 + 后台定时任务</b><p>外观永久固定为「新版 · 纯色玻璃」，旧版外观与切换入口全部移除；桌面与手机端短消息单行显示、长消息到对话框一半多才折行，手机输入框约半屏宽；新增 image_edit / video_edit / media_info / file_ops 与 FFmpeg 自动准备，聊天附件自动传真实本机路径；模型中心、选择器、顶栏、侧栏、底部芯片与协作成员统一使用 18 套网络真实品牌图标，未知显示「?」；功能中心上线 API Key 余额查询与提醒 / 预警 / 停用阈值、费用护栏与备用模型降级、记忆治理与私密锁定、PBKDF2 + AES-256-GCM 跨端加密同步、设备操控审计与文件快照回滚、Windows 与 Android 后台定时任务。</p></div></li>
           <li><span class="n">3.6.0</span><div><b>Windows 安装加固 + Windows 设置「修改 / 卸载」+ 独立「修改 AG启动台」窗口 + 启动误弹崩溃修复 + 同用户单安装清理</b><p>修复 Windows 安装写入失败：安装前结束旧进程、检查目录可写、清理旧文件，核心文件落盘后再校验主程序、app.asar 与卸载程序。每次安装恢复 AG 启动台紫色星芒专属图标，开始菜单分类固定为「高效工作」。Windows 11 自带「设置 → 应用 → 安装的应用」出现「修改 / 卸载」，点修改打开 620×800 独立「修改 AG启动台」窗口（不再嵌入主界面遮罩），内含一键移动位置、修复安装、重新安装、打开安装目录、清理旧版本残留、卸载 AG启动台 6 项维护。修复正常启动却误弹「上次启动异常退出」崩溃窗口，只有本次真实异常才显示崩溃信息。同一 Windows 用户只保留一个安装：多版本留最高版本、同版本留当前 / 最新写入的一份，其余结束进程后删除，带重试与退出后补删。</p></div></li>
           <li><span class="n">3.5.0</span><div><b>更新源统一 + 5 连击解锁内测 + 三端记忆模式（公开 / 私密）+ 功能中心 + 自绘控件</b><p>更新与关于去掉独立测试版入口，更新源统一为自绘下拉（默认正式版 / Beta 版）；快速点击当前版本号 5 次全程无提示，第 5 次静默弹出密码框，输入访问码 130929 后持久解锁内测版。功能中心上线：长期记忆模式（公开无需密码；私密首次设置并确认数字密码，仅存加盐哈希；锁定不注入对话）、定时任务、本地知识库、快捷指令与工作流、数据中心与备份；桌面端新增 Ctrl+K 命令面板。手机端所有选择控件改为 AG 自绘 Windows 风格锚定下拉，数字密码用自绘数字键盘；修复手机端点击误触发强调色切换导致设置页关闭的问题。</p></div></li>
           <li><span class="n">3.2.2</span><div><b>手机操控中心滑动 + 动画优化 + 本地模型防闪退 + 抽屉贴边 + 摄像头区域开关</b><p>安卓端修复手机操控中心弹窗无法上下滑动；关闭实时毛玻璃与长动画，滚动更跟手；本地推理引擎改独立 :engine 进程、上下文 1024、线程最多 2 个，修复思考途中闪退；思考计时每秒实时刷新，满 60 秒换算为 M 分 S 秒；对话列表抽屉左侧直角贴紧屏幕左边缘，不再悬空冲出；设置 → 通用新增「摄像头区域」，默认显示，可手动开启隐藏摄像头挖孔区域。Windows / Linux 桌面端同步 3.2.2 版本号与窄屏抽屉修复。</p></div></li>
@@ -1031,7 +1122,7 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
           <li><span class="n">4</span><div><b>权限面板</b><p>定位、摄像头、麦克风、屏幕读取、剪贴板、系统通知，六项各有开关，也能一键全部关闭。安卓端关掉后是系统级授权也一起收回。</p></div></li>
         </ul>
         <figure class="shot rv d1">
-          <img src="https://aka.doubaocdn.com/s/DvLzn1emb9" alt="设置 - 系统权限：定位、摄像头、麦克风、屏幕读取、剪贴板、系统通知，默认全部未开启" width="812" height="610" loading="lazy">
+          <img src="https://aka.doubaocdn.com/s/2nDZPPbeJv" alt="设置 - 系统权限：定位、摄像头、麦克风、屏幕读取、剪贴板、系统通知，默认全部未开启" width="1440" height="900" loading="lazy">
           <figcaption><b>设置 → 系统权限</b>默认全部关闭；打开才生效，关闭即拒绝，底部还有「一键全部关闭」。</figcaption>
         </figure>
         <div class="plat-shots two rv" style="grid-column:1/-1;margin-top:6px">
@@ -1063,15 +1154,15 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
         <div class="plat rv">
           <div>
             <div class="plat-name"><small>WINDOWS · X64</small>Windows</div>
-            <p class="plat-desc">完整能力都在这里：<b>虚拟桌面</b>、<b>实体键鼠接管</b>、<b>Computer Use 工作模式</b>、系统权限开关、软件内更新。设置里还能做<b>对话迁移</b>：同网段自动发现，或导出 ZIP 拷到另一台电脑。只提供安装版 Setup，不做免安装压缩包；装完在开始菜单就能找到，并固定归入<b>「高效工作」</b>。3.6.0 同步上线<b>Windows 设置「修改 / 卸载」</b>与独立的<b>「修改 AG启动台」</b>窗口：修复写入失败、恢复专属图标、修复启动误弹崩溃窗口，同一 Windows 用户只保留一个安装（多版本留最高、同版本留一份）；3.5.0 的功能中心（长期记忆模式、定时任务、本地知识库、快捷指令与工作流、数据中心与备份）与 <b>Ctrl+K</b> 全局搜索全部保留。</p>
+            <p class="plat-desc">完整能力都在这里：<b>虚拟桌面</b>、<b>实体键鼠接管</b>、<b>Computer Use 工作模式</b>、系统权限开关、软件内更新。设置里还能做<b>对话迁移</b>：同网段自动发现，或导出 ZIP 拷到另一台电脑。只提供安装版 Setup，不做免安装压缩包；装完在开始菜单就能找到，并固定归入<b>「高效工作」</b>。3.7.0 新增<b>工作模式 Agent 直接动手</b>：剪视频、改图片、管理文件、操作电脑与安卓，聊天附件自动传真实本机路径，Windows 首次缺失 FFmpeg 自动准备；每个模型 / API 使用真实品牌专属头像；外观永久固定为「新版 · 纯色玻璃」，短消息单行显示、输入框按半屏多宽度换行；功能中心上线 API 余额阈值、费用护栏、记忆治理、跨端加密同步与后台定时任务。3.6.0 的<b>Windows 设置「修改 / 卸载」</b>、独立<b>「修改 AG启动台」</b>窗口、安装加固与同用户单安装清理全部保留。</p>
             <div class="plat-actions">
-              <a class="btn blue" href="https://aka.doubaocdn.com/s/gfE3cFRtvJ" data-dl="setup">下载 Setup · 81.0 MB</a>
+              <a class="btn blue" href="https://aka.doubaocdn.com/s/inXn2ErnVD" data-dl="setup">下载 Setup · 81.1 MB</a>
             </div>
             <p class="plat-meta">Windows 10 / 11 · x64 · 安装版</p>
           </div>
           <div class="plat-shots">
             <figure class="shot plain">
-              <img src="https://aka.doubaocdn.com/s/s0NFyqY4GV" alt="Windows 端设置 - 更新与关于：检查更新、历史版本、反馈与协议" width="812" height="610" loading="lazy">
+              <img src="https://aka.doubaocdn.com/s/8GItAe2PdV" alt="Windows 端设置 - 更新与关于：检查更新、历史版本、反馈与协议" width="860" height="730" loading="lazy">
               <figcaption><b>更新与关于</b>检查更新、历史版本、反馈、协议都在这一页；更新包在软件内下载并显示进度。</figcaption>
             </figure>
           </div>
@@ -1080,19 +1171,19 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
         <div class="plat rv">
           <div>
             <div class="plat-name"><small>ANDROID · APK</small>Android</div>
-            <p class="plat-desc">把进度揣在兜里：任务跑到哪、卡在哪一步，手机上直接看；发一句话就能接着干，点一下就能<b>打断</b>。和桌面端是同一套对话，不用重新讲一遍背景；手机端也能通过 ZIP 导入/导出对话，换机不丢上下文。3.1.0 新增<b>本地 AI 大模型部署（仅部署）</b>：把 8 个轻量 Ollama 模型下载到手机本机存储，不提供配置与 API。3.1.1 起内置浏览器底栏新增<b>「外部」键</b>，公告网址点击后直接进内置浏览器，再点「外部」交给手机系统浏览器。3.1.2 起<b>全部弹窗改为居中悬浮四角全圆卡片</b>，加密公告只进入通知列表，不再启动时直接弹窗。3.2.0 正式版换上 <b>DSH Go 风格界面</b>，新增<b>手机操控中心</b>、无障碍读屏、悬浮操控球与 AI 多步操作手机；继续内置 <b>llama.cpp 本地推理引擎</b>（arm64-v8a），部署轻量模型后可直接离线对话。3.5.0 正式版同步上线<b>记忆模式（长期记忆、公开 / 私密切换、首次启用私密先设置并确认数字密码）</b>、<b>定时任务</b>、<b>本地知识库</b>、<b>快捷指令与工作流</b>、<b>数据中心与备份</b>；所有选择类控件改为 AG 自绘 Windows 风格锚定下拉，数字密码统一用自绘数字键盘，不调起 Android 原生选择器或底部弹层。3.6.0 与桌面端同步版本号，保留以上全部功能。</p>
+            <p class="plat-desc">把进度揣在兜里：任务跑到哪、卡在哪一步，手机上直接看；发一句话就能接着干，点一下就能<b>打断</b>。和桌面端是同一套对话，不用重新讲一遍背景；手机端也能通过 ZIP 导入/导出对话，换机不丢上下文。3.1.0 新增<b>本地 AI 大模型部署（仅部署）</b>：把 8 个轻量 Ollama 模型下载到手机本机存储，不提供配置与 API。3.1.1 起内置浏览器底栏新增<b>「外部」键</b>，公告网址点击后直接进内置浏览器，再点「外部」交给手机系统浏览器。3.1.2 起<b>全部弹窗改为居中悬浮四角全圆卡片</b>，加密公告只进入通知列表，不再启动时直接弹窗。3.2.0 正式版换上 <b>DSH Go 风格界面</b>，新增<b>手机操控中心</b>、无障碍读屏、悬浮操控球与 AI 多步操作手机；继续内置 <b>llama.cpp 本地推理引擎</b>（arm64-v8a），部署轻量模型后可直接离线对话。3.5.0 正式版同步上线<b>记忆模式（长期记忆、公开 / 私密切换、首次启用私密先设置并确认数字密码）</b>、<b>定时任务</b>、<b>本地知识库</b>、<b>快捷指令与工作流</b>、<b>数据中心与备份</b>；所有选择类控件改为 AG 自绘 Windows 风格锚定下拉，数字密码统一用自绘数字键盘，不调起 Android 原生选择器或底部弹层。3.7.0 与桌面端同步：模型中心、顶栏与底部芯片使用真实品牌专属头像；外观固定新版、约半屏宽输入框与单行短消息气泡；记忆模式增加记忆治理、私密自动锁定；定时任务接入 Android AlarmManager 后台闹钟；功能中心新增 API 余额阈值、跨端加密同步等能力。</p>
             <div class="plat-actions">
-              <a class="btn blue" href="https://aka.doubaocdn.com/s/UIzu5Cyg0I" data-dl="apk">下载 APK · 16.5 MB</a>
+              <a class="btn blue" href="https://aka.doubaocdn.com/s/4lwECsEakh" data-dl="apk">下载 APK · 16.6 MB</a>
             </div>
-            <p class="plat-meta">Android 8.0 及以上 · versionCode 3015</p>
+            <p class="plat-meta">Android 8.0 及以上 · versionCode 3016</p>
           </div>
           <div class="plat-shots phone-pair">
             <figure class="shot plain">
-              <img src="https://aka.doubaocdn.com/s/xRmGqR4DPi" alt="手机端侧栏：主对话、新建对话、新建工作任务、新建群聊、通知、下载、产物管理" width="400" height="833" loading="lazy">
+              <img src="https://aka.doubaocdn.com/s/uBDay80ZWX" alt="手机端侧栏：主对话、新建对话、新建工作任务、新建群聊、通知、下载、产物管理" width="824" height="1830" loading="lazy">
               <figcaption><b>侧栏</b>主对话固定在最上面，新建入口在下面，单手够得着。</figcaption>
             </figure>
             <figure class="shot plain">
-              <img src="https://aka.doubaocdn.com/s/rK9IyszJCj" alt="手机端设置页" width="400" height="833" loading="lazy">
+              <img src="https://aka.doubaocdn.com/s/uT7RCxVlAu" alt="手机端设置页" width="824" height="1830" loading="lazy">
               <figcaption><b>设置</b>和桌面端同一套分区，权限也能在手机上逐项关。</figcaption>
             </figure>
           </div>
@@ -1101,17 +1192,17 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
         <div class="plat rv">
           <div>
             <div class="plat-name"><small>LINUX · X64</small>Linux</div>
-            <p class="plat-desc">与桌面端同源：模型、API、对话、权限、Computer Use 与对话迁移都一样。AppImage <b>免安装</b>，deb 给 Debian / Ubuntu，tar.gz 给其他发行版。历史版本按平台单独标注，Linux 只显示 Linux 的记录。3.6.0 同步版本号，保留 3.5.0 功能中心：长期记忆模式、定时任务、本地知识库、快捷指令与工作流、数据中心与备份，以及 Ctrl+K 全局搜索。</p>
+            <p class="plat-desc">与桌面端同源：模型、API、对话、权限、Computer Use 与对话迁移都一样。AppImage <b>免安装</b>，deb 给 Debian / Ubuntu，tar.gz 给其他发行版。历史版本按平台单独标注，Linux 只显示 Linux 的记录。3.7.0 同步版本号：新增剪视频 / 改图片 / 文件管理 Agent 工具、真实品牌模型头像、新版固定外观与换行修复，功能中心上线 API 余额阈值、记忆治理、跨端加密同步与后台定时任务，保留 Ctrl+K 全局搜索与全部既有能力。</p>
             <div class="plat-actions">
-              <a class="btn blue" href="https://aka.doubaocdn.com/s/6Nj6w0zYtd" data-dl="appimage">AppImage · 117.7 MB</a>
-              <a class="btn ghost" href="https://aka.doubaocdn.com/s/lh6Bg2HC7z" data-dl="deb">deb · 81.6 MB</a>
-              <a class="btn ghost" href="https://aka.doubaocdn.com/s/VbP2erADFh" data-dl="tar">tar.gz · 111.1 MB</a>
+              <a class="btn blue" href="https://aka.doubaocdn.com/s/s2QIFTXaRl" data-dl="appimage">AppImage · 117.8 MB</a>
+              <a class="btn ghost" href="https://aka.doubaocdn.com/s/hKcguqUz0V" data-dl="deb">deb · 81.8 MB</a>
+              <a class="btn ghost" href="https://aka.doubaocdn.com/s/ScZBmHH846" data-dl="tar">tar.gz · 92.0 MB</a>
             </div>
             <p class="plat-meta">x86_64 · AppImage / deb / tar.gz</p>
           </div>
           <div class="plat-shots">
             <figure class="shot plain">
-              <img src="https://aka.doubaocdn.com/s/tlUqgZZXaK" alt="Linux 端历史版本页：只列出 Linux 平台的更新记录" width="880" height="770" loading="lazy">
+              <img src="https://aka.doubaocdn.com/s/ZvOLUqgVxq" alt="Linux 端历史版本页：只列出 Linux 平台的更新记录" width="860" height="850" loading="lazy">
               <figcaption><b>历史版本（Linux）</b>只列 Linux 的更新，Windows / Android 的记录不会混进来。</figcaption>
             </figure>
           </div>
@@ -1136,7 +1227,7 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
         <article class="spec-card rv">
           <h3>Windows 端</h3>
           <div><h4>界面</h4><ul>
-            <li><b>主界面</b>：左侧悬浮侧栏（新版 288px / 旧版 244px），中间对话区，右侧产物抽屉；输入卡在底部居中。</li>
+            <li><b>主界面</b>：左侧悬浮侧栏（固定新版 288px，旧版外观已停用），中间对话区，右侧产物抽屉；输入卡在底部居中。</li>
             <li><b>设置</b>：通用、个性化、系统权限、模型与 API、工作与工具、数据与用量、更新与关于，共 7 类；子页左上角返回分类首页。</li>
             <li><b>模型库</b>：搜索、分类筛选、优缺点 / 内存占用 / 磁盘占用、自定义安装位置、一键部署与九阶段进度。</li>
             <li><b>本地模型 API</b>：概览、模型、密钥、调用示例、公网访问五页；默认监听 0.0.0.0，同网段设备可直接访问。</li>
@@ -1145,14 +1236,15 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
           <div><h4>功能</h4><ul>
             <li>对话、文件 / 图片 / 视频理解、联网检索、生图生视频、群聊协作、任务与产物管理。</li>
             <li>虚拟桌面与实体键鼠接管：静默、授权、虚拟桌面三种模式；危险进程单独申请。</li>
-            <li>工作模式统一 Computer Use：先截屏看屏幕，再移动 / 点击 / 输入 / 按键 / 滚动，一次一个动作；模型只回空话时会从原话识别动作并执行。</li>
+            <li>工作模式统一 Computer Use：先截屏看屏幕，再移动 / 点击 / 输入 / 按键 / 滚动，一次一个动作；也能直接剪视频、改图片、管理文件，聊天上传的附件自动把真实本机路径交给 Agent。</li>
+            <li>3.7.0：模型中心 / 选择器 / 顶栏 / 侧栏 / 底部芯片统一显示每个模型自己的真实品牌头像，未知服务商显示「?」；外观永久固定为「新版 · 纯色玻璃」；短消息单行显示、长消息到对话框一半多才折行。</li>
             <li>对话迁移：设置 → 数据与用量 → 对话迁移，局域网自动发现另一台电脑，或导出 ZIP 跨网络导入；只追加、不覆盖。</li>
             <li>检查更新：启动时检查，支持 30 秒到 1 星期周期；更新包在软件内下载并显示进度。</li>
             <li>加密公告：启动与定时检查更新时顺带拉取 GitHub 上的密文，本地 AES-256-GCM 解密并按界面语言显示 18 种译文，不调用 AI，无需配置 API；3.1.2 起公告只写入通知列表，不再启动弹窗，通知详情里的网址仍可点击直达内置浏览器。</li>
             <li>内置浏览器「外部」键：底栏「下载」后新增「外部」，点击调用系统默认浏览器打开当前网址；通知详情中的网址链接也走这套跳转。</li>
           </ul></div>
           <div><h4>安装</h4><ol class="spec-step">
-            <li>下载 Setup（约 80 MB），双击运行。</li>
+            <li>下载 Setup（约 81 MB），双击运行。</li>
             <li>安装到当前用户目录，无需管理员权限，可改路径。</li>
             <li>首次启动完成 3 步引导，在「模型与 API」填模型或 API Key。</li>
           </ol></div>
@@ -1164,7 +1256,7 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
           <div><h4>界面</h4><ul>
             <li><b>侧栏</b>：主对话固定顶部；新建对话、新建工作任务、新建群聊、通知、下载、产物管理、更多、设置依次排列。</li>
             <li><b>对话</b>：消息内思考区，发送时自动展开，回复完成后自动收起，点标题可再次展开；历史消息同样可展开。</li>
-            <li><b>设置</b>：8 类纵向列表，顶部不再有横排导航；新增「大肥鱼桌宠」，首屏是外观快捷卡，子页返回分类首页。</li>
+            <li><b>设置</b>：8 类纵向列表，顶部不再有横排导航；新增「大肥鱼桌宠」，首屏是外观快捷卡，子页返回分类首页；功能中心页面在手机上同样可打开 API 余额、记忆治理与跨端同步。</li>
             <li><b>更多</b>：新建入口、通知、下载、项目管理、设置、检查更新、使用条款；弹层统一为居中悬浮的四角全圆卡片。</li>
           </ul></div>
           <div><h4>功能</h4><ul>
@@ -1175,14 +1267,15 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
             <li>本地 AI 大模型部署与离线对话：设置 → 模型与 API → 本地模型库，内置 llama.cpp 推理引擎（版本 1.0.0，已随主安装包内置，无需再下载运行环境 APK）；可选 Qwen3 / Qwen2.5 / DeepSeek-R1 / Llama 3.2 / Gemma 2 等轻量模型部署到手机本机存储，显示进度、可后台、可取消续传、可删除。部署完成后自动接入聊天模型列表，直接离线对话；不提供外部模型配置、API 与密钥，模型与对话不上传云端。</li>
             <li>加密公告：与桌面端同一套密文和解密逻辑，按手机当前选择的界面语言显示对应译文；3.1.2 起只进入通知列表，不再启动弹窗，通知详情里的网址可点击直接进入内置浏览器。</li>
             <li>内置浏览器「外部」键：底栏提供「外部」按钮，点击通过 Android 系统浏览器（ACTION_VIEW）打开当前网址。</li>
-            <li>内测入口：连续点 6 次「检查测试版」，输入访问码后重新检查内测包；没有新内测包时提示当前已是最新测试版。</li>
+            <li>内测入口：连续快速点击当前版本号 5 次后静默弹出密码框，输入访问码解锁内测更新源；不再显示独立测试版入口。</li>
+            <li>3.7.0：手机端同步真实品牌专属头像、固定新版外观、约半屏宽输入框与单行短消息气泡；定时任务接入系统 AlarmManager 后台闹钟。</li>
           </ul></div>
           <div><h4>安装</h4><ol class="spec-step">
-            <li>下载 APK（约 16.5 MB，versionCode 3015，内置推理引擎，arm64-v8a 64 位）。</li>
+            <li>下载 APK（约 16.6 MB，versionCode 3016，内置推理引擎，arm64-v8a 64 位）。</li>
             <li>允许本次安装未知来源应用。</li>
             <li>安装后打开，完成引导并在设置里选择模型。</li>
           </ol></div>
-          <p class="mini">Android 8.0 及以上 · versionCode 3015 · 与 Windows / Linux 同步更新。</p>
+          <p class="mini">Android 8.0 及以上 · versionCode 3016 · 与 Windows / Linux 同步更新。</p>
         </article>
 
         <article class="spec-card rv">
@@ -1198,6 +1291,7 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
             <li>Computer Use 与对话迁移和 Windows 同源：可自动发现同网段电脑，也可导出 ZIP。</li>
             <li>本地模型 API 监听 0.0.0.0，可被同网段或已做端口映射的设备调用。</li>
             <li>加密公告与 Windows / Android 共用同一份密文，按界面语言显示 18 种译文；3.1.2 起只进入通知列表，不再启动弹窗，通知详情里的网址可点击直接进入内置浏览器。</li>
+            <li>3.7.0：同步真实品牌模型头像、固定新版外观、输入框 / 气泡换行修复，以及剪视频、改图片、文件管理 Agent 工具与功能中心 API 余额阈值、记忆治理、跨端加密同步。</li>
             <li>内置浏览器「外部」键：底栏「外部」按钮调用系统默认浏览器打开当前网址。</li>
           </ul></div>
           <div><h4>安装</h4><ol class="spec-step">
@@ -1218,60 +1312,60 @@ footer{margin-top:110px;border-top:1px solid var(--ink);padding:42px 0 56px;back
         <div class="sec-no">下载<b>08</b></div>
         <div>
           <h2>选一个版本，<br>装到你的机器上。</h2>
-          <p class="sec-sub" id="dlIntro"><span id="dlVerText" hidden aria-hidden="true" style="display:none">3.6.0</span>已更新至最新版，发布于 <b id="dlDateText">2027-01-01</b>。Windows 只有安装版 Setup；Android 直接装 APK；Linux 按发行版挑一种。装好之后，版本更新都在软件内完成。</p>
+          <p class="sec-sub" id="dlIntro"><span id="dlVerText" hidden aria-hidden="true" style="display:none">3.7.0</span>已更新至最新版，发布于 <b id="dlDateText">2027-01-02</b>。Windows 只有安装版 Setup；Android 直接装 APK；Linux 按发行版挑一种。装好之后，版本更新都在软件内完成。</p>
         </div>
       </div>
 
       <div class="dl-shell rv">
         <div class="dl-head">
           <b>AG 启动台</b>
-          <span id="dlVer" hidden aria-hidden="true" style="display:none">3.6.0</span>
-          <span class="date" id="dlDate">2027-01-01 · Windows / Android / Linux</span>
+          <span id="dlVer" hidden aria-hidden="true" style="display:none">3.7.0</span>
+          <span class="date" id="dlDate">2027-01-02 · Windows / Android / Linux</span>
         </div>
         <p class="dl-note">官网与本页随版本更新。安装包直链指向当前版本；如果软件内检查到新版本，会直接在软件里下载并显示进度，只有下载失败时才提示是否前往浏览器。</p>
 
         <div class="dl-rows">
           <div class="dl-row">
             <div class="t"><b>Windows 安装版</b><span>Setup · x64 · Windows 10 / 11</span></div>
-            <div class="s"><span id="szSetup">81.0 MB</span> · <code>.exe</code> · 安装版</div>
-            <a class="btn blue sm" href="https://aka.doubaocdn.com/s/gfE3cFRtvJ" data-dl="setup">下载</a>
+            <div class="s"><span id="szSetup">81.1 MB</span> · <code>.exe</code> · 安装版</div>
+            <a class="btn blue sm" href="https://aka.doubaocdn.com/s/inXn2ErnVD" data-dl="setup">下载</a>
           </div>
           <div class="dl-row">
             <div class="t"><b>Android</b><span>APK · Android 8.0 及以上</span></div>
-            <div class="s"><span id="szApk">16.5 MB</span> · <code>.apk</code> · versionCode 3015</div>
-            <a class="btn blue sm" href="https://aka.doubaocdn.com/s/UIzu5Cyg0I" data-dl="apk">下载</a>
+            <div class="s"><span id="szApk">16.6 MB</span> · <code>.apk</code> · versionCode 3016</div>
+            <a class="btn blue sm" href="https://aka.doubaocdn.com/s/4lwECsEakh" data-dl="apk">下载</a>
           </div>
           <div class="dl-row">
             <div class="t"><b>Linux AppImage</b><span>免安装 · 赋权后直接运行</span></div>
-            <div class="s"><span id="szAppImage">117.7 MB</span> · <code>.AppImage</code></div>
-            <a class="btn blue sm" href="https://aka.doubaocdn.com/s/6Nj6w0zYtd" data-dl="appimage">下载</a>
+            <div class="s"><span id="szAppImage">117.8 MB</span> · <code>.AppImage</code></div>
+            <a class="btn blue sm" href="https://aka.doubaocdn.com/s/s2QIFTXaRl" data-dl="appimage">下载</a>
           </div>
           <div class="dl-row">
             <div class="t"><b>Linux deb</b><span>Debian / Ubuntu</span></div>
-            <div class="s"><span id="szDeb">81.6 MB</span> · <code>.deb</code></div>
-            <a class="btn ghost sm" href="https://aka.doubaocdn.com/s/lh6Bg2HC7z" data-dl="deb">下载</a>
+            <div class="s"><span id="szDeb">81.8 MB</span> · <code>.deb</code></div>
+            <a class="btn ghost sm" href="https://aka.doubaocdn.com/s/hKcguqUz0V" data-dl="deb">下载</a>
           </div>
           <div class="dl-row">
             <div class="t"><b>Linux tar.gz</b><span>其他发行版</span></div>
-            <div class="s"><span id="szTar">111.1 MB</span> · <code>.tar.gz</code></div>
-            <a class="btn ghost sm" href="https://aka.doubaocdn.com/s/VbP2erADFh" data-dl="tar">下载</a>
+            <div class="s"><span id="szTar">92.0 MB</span> · <code>.tar.gz</code></div>
+            <a class="btn ghost sm" href="https://aka.doubaocdn.com/s/ScZBmHH846" data-dl="tar">下载</a>
           </div>
         </div>
 
         <div class="dl-sha" id="shaBox">
           <div style="margin-bottom:10px"><button class="sha-toggle" id="shaToggle" aria-expanded="false">查看 SHA-256 校验值 ↓</button></div>
-          <div>Setup：<code id="shaSetup">c85a8765d176df404d0d6667c217f058b4cb270a6e44c12650f687e4adde4bd5</code></div>
-          <div>APK：<code id="shaApk">1a33001fcb451b4768c7c3b3e7e310fc76ccd3e330babf2919edd315a348c02c</code></div>
-          <div>AppImage：<code id="shaAppImage">33513e03ab8a20189f218eda74fd55f6e12bb9453c110e8cd046c17a8dd062ba</code></div>
-          <div>deb：<code id="shaDeb">079b749620c61ee3eff01f438c3bc99a4bdc2ba67017e168884c1644b99607cb</code></div>
-          <div>tar.gz：<code id="shaTar">554f1eac71599c7a950c818faf9e04d7e51eb59fcfc9e4b92cf726fafcd782ec</code></div>
-          <div style="margin-top:12px"><a class="sha-toggle" href="https://aka.doubaocdn.com/s/B3FmddLmXp" target="_blank" rel="noopener">下载 SHA256SUMS.txt ↗</a> &nbsp; <a class="sha-toggle" href="https://aka.doubaocdn.com/s/20uG3RUaow" target="_blank" rel="noopener">下载发布说明.txt ↗</a></div>
+          <div>Setup：<code id="shaSetup">9448d51ee24eaf41b0e227c72c9110f684483b97a0512661e6fd989d576cfd23</code></div>
+          <div>APK：<code id="shaApk">c40d3d26dfdb576428bf1f3ec8f2e6e0a5780e8bdc9ea86fee66414841381a98</code></div>
+          <div>AppImage：<code id="shaAppImage">a0072c06518d56d046bc661673f6b91821637bede76577c8b195658d536322ac</code></div>
+          <div>deb：<code id="shaDeb">638bf5286702b66d925cf9a409f86d5d4cc25cb6b08470fd108ca3a3f06b242e</code></div>
+          <div>tar.gz：<code id="shaTar">45b50ebfe24d5c0167fb90193a52f12423ff03292c62729d87715f0341e3539a</code></div>
+          <div style="margin-top:12px"><a class="sha-toggle" href="https://aka.doubaocdn.com/s/8bXuBWLxUw" target="_blank" rel="noopener">下载 SHA256SUMS.txt ↗</a> &nbsp; <a class="sha-toggle" href="https://aka.doubaocdn.com/s/aKJ0YWVul7" target="_blank" rel="noopener">下载发布说明.txt ↗</a></div>
         </div>
       </div>
 
       <div class="hist rv">
         <b>历史版本</b>
-        <span>3.2.2</span><span>3.2.0</span><span>3.1.3</span><span>3.1.2</span><span>3.1.1</span><span>3.1.0</span><span>3.0.3 Beta</span><span>3.0.2 Beta</span><span>3.0.0</span><span>2.9.8</span><span>2.9.7</span><span>2.9.6</span><span>2.9.5</span><span>2.5.17</span><span>2.5.16</span><span>2.5.15</span><span>2.5.14</span>
+        <span>3.7.0</span><span>3.6.0</span><span>3.5.0</span><span>3.2.2</span><span>3.2.0</span><span>3.1.3</span><span>3.1.2</span><span>3.1.1</span><span>3.1.0</span><span>3.0.3 Beta</span><span>3.0.2 Beta</span><span>3.0.0</span><span>2.9.8</span><span>2.9.7</span><span>2.9.6</span><span>2.9.5</span><span>2.5.17</span><span>2.5.16</span><span>2.5.15</span><span>2.5.14</span>
         <span style="border:0;background:none;padding-left:0">完整记录在客户端「设置 → 更新与关于 → 历史版本」，只显示当前平台的更新。</span>
       </div>
     </div>
